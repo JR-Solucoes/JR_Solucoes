@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de vendas (demonstração) | JR Soluções</title><meta name="robots" content="noindex">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="demo.css">
+<style>
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+label{font-weight:600}select{min-height:46px;padding:8px 14px;border:1px solid #8492A8;border-radius:10px;background:#fff;margin-left:8px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);margin:32px 0;border-block:1px solid var(--linha)}
+.kpis div{padding:18px 24px}.kpis div:first-child{padding-left:0}.kpis div+div{border-left:1px solid var(--linha)}
+.kpis dt{color:var(--suave)}.kpis dd{margin:0;font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;letter-spacing:-.02em}
+.kpis small{color:var(--suave);font-size:.95rem}
+.dois{display:grid;grid-template-columns:1.5fr 1fr;gap:56px}h2{font-size:1.25rem;margin-bottom:18px}
+.barras{display:flex;gap:4px;height:270px;border-bottom:1px solid #8492A8}
+.barras button{position:relative;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;padding:0;border:0;background:none;cursor:default}
+.barras i{width:min(44px,70%);background:#2A66B0;border-radius:4px 4px 0 0}.barras button:hover i,.barras button:focus i{background:var(--azul)}
+.barras span{font-size:.9rem;font-weight:600}
+.barras em{display:none;position:absolute;top:0;z-index:2;padding:6px 10px;border-radius:8px;background:var(--azul);color:#fff;font-style:normal;font-size:.9rem;white-space:nowrap}
+.barras button:hover em,.barras button:focus em{display:block}
+.barras button:first-child em{left:0}.barras button:last-child em{right:0}
+.dias{display:flex;gap:4px;padding-top:6px;color:var(--suave)}.dias span{flex:1;text-align:center}
+table{width:100%;border-collapse:collapse}th,td{padding:11px 0;border-bottom:1px solid var(--linha);text-align:left}td:not(:first-child),th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}th{color:var(--suave);font-weight:600}
+@media(max-width:800px){.dois{grid-template-columns:1fr;gap:40px}.kpis{grid-template-columns:1fr}.kpis div,.kpis div:first-child{padding:14px 0}.kpis div+div{border-left:0;border-top:1px solid var(--linha)}}
+</style></head><body>
+<div class="faixa"><div class="largura"><span>Demonstração com dados fictícios</span><a href="../index.html#exemplos">Voltar para JR Soluções</a></div></div>
+<main class="largura"><div class="cab"><div><h1>Vendas da loja</h1><p class="sub">Atualizado a partir de uma planilha simples.</p></div><label>Período<select id="sem"><option value="1">Esta semana</option><option value="0">Semana passada</option></select></label></div>
+<dl class="kpis" id="kpis"></dl>
+<div class="dois"><div><h2>Vendas por dia, em reais</h2><div class="barras" id="barras"></div><div class="dias" id="dias" aria-hidden="true"></div></div>
+<div><h2>Produtos mais vendidos</h2><table><thead><tr><th>Produto</th><th>Qtd.</th><th>Total</th></tr></thead><tbody id="prod"></tbody></table></div></div></main>
+<script>
+const dias=["Seg","Ter","Qua","Qui","Sex","Sáb"];
+const semanas=[{v:[410,380,520,490,760,980],prod:[["Camiseta",24,1200],["Bermuda",15,1050],["Boné",18,720],["Outros",19,570]],n:[7,6,9,9,13,17]},{v:[460,430,505,610,890,1120],prod:[["Camiseta",28,1400],["Bermuda",17,1190],["Boné",20,800],["Outros",20,625]],n:[8,7,9,10,15,19]}];
+const reais=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}),soma=a=>a.reduce((x,y)=>x+y,0),$=i=>document.getElementById(i);
+function desenhar(){const i=+$("sem").value,s=semanas[i],t=soma(s.v),n=soma(s.n),m=Math.max(...s.v),ant=i&&soma(semanas[i-1].v);
+const melhor=s.v.indexOf(m);
+$("kpis").innerHTML=`<div><dt>Total vendido</dt><dd>${reais(t)}</dd><small>${ant?`${((t/ant-1)*100).toFixed(0)}% acima da semana passada`:"Semana de comparação"}</small></div><div><dt>Valor médio por venda</dt><dd>${reais(t/n)}</dd><small>${n} vendas</small></div><div><dt>Melhor dia</dt><dd>${["Segunda","Terça","Quarta","Quinta","Sexta","Sábado"][melhor]}</dd><small>${reais(m)} vendidos</small></div>`;
+$("barras").innerHTML=s.v.map((v,k)=>`<button aria-label="${dias[k]}: ${reais(v)}, ${s.n[k]} vendas"><em>${dias[k]}: ${s.n[k]} vendas</em><span>${v.toLocaleString("pt-BR")}</span><i style="height:${v/m*78}%"></i></button>`).join("");
+$("dias").innerHTML=dias.map(d=>`<span>${d}</span>`).join("");
+$("prod").innerHTML=s.prod.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td>${reais(p[2])}</td></tr>`).join("")}
+$("sem").onchange=desenhar;desenhar();
+</script></body></html>

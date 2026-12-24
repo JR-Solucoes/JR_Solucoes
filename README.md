@@ -1,0 +1,18 @@
+# JR Soluções
+
+Site de divulgação: sites, automações e serviços digitais. HTML, CSS e JavaScript puros, sem instalação.
+
+## Mudar informações
+
+- `config.js`: número do WhatsApp e último dia da promoção. Depois dessa data o preço promocional some sozinho. Se mudar a data, troque também o "31/01/2027" escrito em `index.html`; se mudar o número, troque também os que aparecem em `index.html`.
+- `index.html`: textos, preços, planos e exemplos.
+- `base.css`: cores, em `:root`.
+- `exemplos/`: demonstrações de cardápio, painel e automação, com dados fictícios.
+
+## Publicar no GitHub Pages
+
+Settings > Pages > Deploy from a branch > `main` > `/ (root)` > Save. Endereço: https://jr-solucoes.github.io/JR_Solucoes/
+
+## Créditos
+
+Fonte Figtree (licença em `fonts/`). As imagens das barbearias são capturas dos modelos em Modelo_barbearia, Modelo_barbearia2 e Modelo_barbearia3; as fotos são do Unsplash e do Pexels, com origem indicada nesses repositórios.

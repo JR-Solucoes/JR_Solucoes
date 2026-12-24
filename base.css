@@ -1,0 +1,20 @@
+@font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --azul:#0F2747; --azul-2:#1B3D6B; --verde:#14753F; --verde-claro:#7FDB9A;
+  --texto:#13233A; --suave:#51607A; --linha:#D6DDE7; --painel:#F3F6FA; --branco:#fff;
+  --fonte:"Figtree","Segoe UI",Calibri,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 var(--fonte);color:var(--texto);background:var(--branco)}
+h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--verde)}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+[hidden]{display:none!important}
+.largura{width:min(1120px,100% - 40px);margin-inline:auto}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:10px;background:var(--verde);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:background .15s}
+.botao:hover{background:#0E5C31}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automação de cobranças (demonstração) | JR Soluções</title><meta name="robots" content="noindex">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="demo.css">
+<style>
+.dois{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;margin-top:36px;align-items:start}h2{font-size:1.25rem;margin-bottom:12px}
+label{display:block;font-size:1.25rem;font-weight:800;margin-bottom:6px}.dica{color:var(--suave);margin-bottom:12px}
+textarea{width:100%;height:270px;padding:14px;border:1px solid #8492A8;border-radius:10px;font:1rem/1.7 ui-monospace,Consolas,monospace}
+.botao{margin-top:16px}table{width:100%;border-collapse:collapse;margin-bottom:12px}th,td{padding:10px 0;border-bottom:1px solid var(--linha);text-align:left}td:not(:first-child),th:not(:first-child){text-align:right}
+.msg{margin-top:12px;padding:16px;border-radius:10px;background:var(--painel);white-space:pre-line}.vazio{color:var(--suave)}#saida h2:not(:first-child){margin-top:28px}
+@media(max-width:800px){.dois{grid-template-columns:1fr;gap:36px}}
+</style></head><body>
+<div class="faixa"><div class="largura"><span>Demonstração com nomes fictícios. Nada é enviado nem salvo.</span><a href="../index.html#automacoes">Voltar para JR Soluções</a></div></div>
+<main class="largura"><h1>Da lista bagunçada à cobrança pronta</h1><p class="sub">A automação arruma os nomes, tira linhas repetidas, soma por cliente e escreve as mensagens.</p>
+<div class="dois"><div><label for="ent">Sua lista</label><p class="dica" id="dica">Uma linha por compra: nome; valor; pago ou aberto. Pode editar.</p>
+<textarea id="ent" aria-describedby="dica" spellcheck="false">ana souza; 45,90; aberto
+CARLOS lima; 120; pago
+Ana Souza ; 30,00; aberto
+bruno reis; 80,5; aberto
+bruno reis; 80,5; aberto
+Carlos Lima; 65; aberto
+marta dias; 210,00; pago</textarea><button class="botao" id="rodar">Rodar automação</button></div>
+<div id="saida" aria-live="polite"><h2>Resultado</h2><p class="vazio">Clique em "Rodar automação" para ver a lista organizada aqui.</p></div></div></main>
+<script>
+const reais=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const nomeBonito=s=>s.trim().replace(/\s+/g," ").toLocaleLowerCase("pt-BR").replace(/(^|\s)\p{L}/gu,l=>l.toLocaleUpperCase("pt-BR"));
+const numero=s=>{s=s.replace(/[R$\s]/g,"");return /^\d+([.,]\d+)*$/.test(s)?Number(s.includes(",")?s.replace(/\./g,"").replace(",","."):s):NaN};
+document.getElementById("rodar").onclick=()=>{
+const vistos=new Set(),cli=new Map();let rep=0,erro=0;
+for(const l of document.getElementById("ent").value.split("\n")){if(!l.trim())continue;
+const [a="",b="",c=""]=l.split(";"),n=nomeBonito(a),v=numero(b),st=c.trim().toLowerCase();
+if(!n||!Number.isFinite(v)||!["pago","aberto"].includes(st)){erro++;continue}
+const k=n+v+st;if(vistos.has(k)){rep++;continue}vistos.add(k);
+const r=cli.get(n)||{pago:0,aberto:0};r[st]+=v;cli.set(n,r)}
+const lista=[...cli].sort((x,y)=>y[1].aberto-x[1].aberto||x[0].localeCompare(y[0])),dev=lista.filter(x=>x[1].aberto>0),tot=dev.reduce((s,x)=>s+x[1].aberto,0);
+document.getElementById("saida").innerHTML=`<h2>${reais(tot)} a receber de ${dev.length} ${dev.length==1?"cliente":"clientes"}</h2><table><thead><tr><th>Cliente</th><th>Pago</th><th>Em aberto</th></tr></thead><tbody>${lista.map(([n,r])=>`<tr><td>${esc(n)}</td><td>${reais(r.pago)}</td><td>${reais(r.aberto)}</td></tr>`).join("")}</tbody></table><p class="vazio">Linhas repetidas removidas: ${rep}. Linhas que não consegui ler: ${erro}.</p>${dev.length?`<h2>Mensagens prontas</h2>${dev.map(([n,r])=>`<div class="msg">Olá, ${esc(n.split(" ")[0])}! Tudo bem? Consta em aberto o valor de ${reais(r.aberto)}. Se já pagou, pode desconsiderar esta mensagem.</div>`).join("")}`:""}`};
+</script></body></html>

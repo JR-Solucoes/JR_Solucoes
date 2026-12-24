@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio digital (demonstração) | JR Soluções</title><meta name="robots" content="noindex">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="demo.css">
+<style>
+:root{--tom:#A62B1F}
+body{background:#FFF6E6;color:#33150F}
+.sub{color:#6E4A3E}
+h1{color:var(--tom);font-weight:900;font-size:clamp(2.2rem,6vw,3.6rem)}
+.grade{display:grid;grid-template-columns:1.7fr 1fr;gap:56px;align-items:start;margin-top:32px}
+h2{font-size:1.35rem;margin:28px 0 4px}h2:first-child{margin-top:0}
+.item{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #E6D2B4}
+.item div:first-child{flex:1}.item p{color:#6E4A3E;font-size:.97rem;line-height:1.4}
+.valor{font-weight:700;white-space:nowrap}
+.qtd{display:flex;align-items:center}.qtd output{min-width:28px;text-align:center;font-weight:700}
+.qtd button{width:44px;height:44px;border:1px solid var(--tom);border-radius:50%;background:none;color:var(--tom);font-size:1.3rem;line-height:1;cursor:pointer}
+.qtd button:hover{background:var(--tom);color:#fff}
+.pedido{position:sticky;top:24px;background:#fff;border-radius:14px;padding:24px}
+.pedido li{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.total{display:flex;justify-content:space-between;margin:14px 0 18px;padding-top:14px;border-top:1px solid #E6D2B4;font-weight:800;font-size:1.25rem}
+.pedido .botao{width:100%;background:var(--tom)}.pedido .botao:hover{background:#7E1F16}.pedido .botao:disabled{background:#E9DDD0;color:#6E4A3E;cursor:default}
+pre{margin-top:16px;padding:14px;border-radius:10px;background:#E4F6DC;color:#17341C;font:inherit;white-space:pre-wrap}
+:focus-visible{outline-color:var(--tom)}
+@media(max-width:800px){.grade{grid-template-columns:1fr;gap:32px}.item{flex-wrap:wrap;gap:4px 16px}.item div:first-child{flex:1 0 100%}.valor{margin-right:auto}.pedido{position:static}}
+</style></head><body>
+<div class="faixa"><div class="largura"><span>Demonstração com marca e preços fictícios</span><a href="../index.html#exemplos">Voltar para JR Soluções</a></div></div>
+<main class="largura"><h1>Lancheria Chapa Quente</h1><p class="sub">Escolha os itens e veja o pedido pronto para o WhatsApp.</p>
+<div class="grade"><div id="itens"></div>
+<aside class="pedido" aria-label="Seu pedido"><h2>Seu pedido</h2><ul id="lista"></ul><div class="total"><span>Total</span><span id="total" aria-live="polite"></span></div><button class="botao" id="enviar" disabled>Ver mensagem do pedido</button><div id="msg" role="status"></div></aside></div></main>
+<script>
+const cardapio={Lanches:[["Xis salada","Hambúrguer, queijo, ovo, alface e tomate",24],["Xis coração","Coração de frango, queijo, milho e ervilha",29],["Torrada completa","Pão de fôrma, presunto, queijo e ovo",16]],Porções:[["Batata frita","Porção de 400 g",22],["Polenta frita","Com queijo ralado",19]],Bebidas:[["Refrigerante lata","350 ml",6],["Suco de laranja","Natural, 400 ml",10]]};
+const reais=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),$=i=>document.getElementById(i),qtd={},preco={};
+for(const [cat,its] of Object.entries(cardapio)){$("itens").insertAdjacentHTML("beforeend",`<h2>${cat}</h2>`);
+for(const [n,d,v] of its){qtd[n]=0;preco[n]=v;$("itens").insertAdjacentHTML("beforeend",`<div class="item"><div><b>${n}</b><p>${d}</p></div><span class="valor">${reais(v)}</span><div class="qtd"><button data-n="${n}" data-d="-1" aria-label="Tirar ${n}">−</button><output>0</output><button data-n="${n}" data-d="1" aria-label="Adicionar ${n}">+</button></div></div>`)}}
+const escolhidos=()=>Object.keys(qtd).filter(n=>qtd[n]),soma=()=>escolhidos().reduce((s,n)=>s+qtd[n]*preco[n],0);
+function mostrar(){const e=escolhidos();$("lista").innerHTML=e.length?e.map(n=>`<li><span>${qtd[n]}x ${n}</span><span>${reais(qtd[n]*preco[n])}</span></li>`).join(""):"<li>Nenhum item ainda.</li>";$("total").textContent=reais(soma());$("enviar").disabled=!e.length;$("msg").innerHTML=""}
+$("itens").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const n=b.dataset.n;qtd[n]=Math.max(0,qtd[n]+ +b.dataset.d);b.parentNode.querySelector("output").textContent=qtd[n];mostrar()};
+$("enviar").onclick=()=>{$("msg").innerHTML=`<pre>Olá! Quero pedir:\n${escolhidos().map(n=>`${qtd[n]}x ${n}`).join("\n")}\nTotal: ${reais(soma())}</pre><p>No site real, esta mensagem abre no WhatsApp da lancheria.</p>`};
+mostrar();
+</script></body></html>
