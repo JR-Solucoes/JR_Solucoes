@@ -272,7 +272,8 @@ footer .marca{color:#fff}footer a:not(.marca){color:#fff;text-underline-offset:4
   .passos{gap:36px 20px}
 }
 
-@media(max-width:350px){.preco{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 24px}.preco span{max-width:none}.topo .largura{column-gap:6px}.topo .marca{font-size:1.02rem}.topo .marca svg{width:32px;height:32px}.topo .botao{padding:8px 11px;font-size:.88rem}}
+@media(max-width:389px){.topo .largura{column-gap:6px}.topo .marca{gap:6px;font-size:1.05rem}.topo .marca svg{width:32px;height:32px}.topo .botao{padding:8px 12px;font-size:.88rem}}
+@media(max-width:350px){.preco{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 24px}.preco span{max-width:none}.topo .marca{gap:5px;font-size:.95rem}.topo .marca svg{width:28px;height:28px}.topo .botao{padding:8px 10px;font-size:.84rem}}
 
 /* Movimento */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

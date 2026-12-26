@@ -1,4 +1,4 @@
-# JR Soluções
+# JR Soluções Dev
 
 Site de divulgação: sites, aplicativos, automações e serviços digitais. HTML, CSS e JavaScript puros, sem instalação.
 
