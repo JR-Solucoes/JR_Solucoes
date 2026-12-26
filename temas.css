@@ -1,4 +1,0 @@
-/* Três opções de cor. A escolhida vai para :root e as outras saem. */
-:root,[data-cor="1"]{--marca:#2536F5;--sobre-marca:#fff;--realce:#D2F94C;--sobre-realce:#0C1038;--tinta:#0C1038;--claro:#E8ECFF;--link:#2536F5}
-[data-cor="2"]{--marca:#FF6A2B;--sobre-marca:#35061F;--realce:#FFC4DA;--sobre-realce:#35061F;--tinta:#35061F;--claro:#FFEFE6;--link:#B23A06}
-[data-cor="3"]{--marca:#CBB5FF;--sobre-marca:#052F2D;--realce:#FF8465;--sobre-realce:#052F2D;--tinta:#052F2D;--claro:#E4F3EC;--link:#0A6A60}
