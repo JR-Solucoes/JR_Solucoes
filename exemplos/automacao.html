@@ -34,4 +34,5 @@ const k=n+v+st;if(vistos.has(k)){rep++;continue}vistos.add(k);
 const r=cli.get(n)||{pago:0,aberto:0};r[st]+=v;cli.set(n,r)}
 const lista=[...cli].sort((x,y)=>y[1].aberto-x[1].aberto||x[0].localeCompare(y[0])),dev=lista.filter(x=>x[1].aberto>0),tot=dev.reduce((s,x)=>s+x[1].aberto,0);
 document.getElementById("saida").innerHTML=`<h2>${reais(tot)} a receber de ${dev.length} ${dev.length==1?"cliente":"clientes"}</h2><table><thead><tr><th>Cliente</th><th>Pago</th><th>Em aberto</th></tr></thead><tbody>${lista.map(([n,r])=>`<tr><td>${esc(n)}</td><td>${reais(r.pago)}</td><td>${reais(r.aberto)}</td></tr>`).join("")}</tbody></table><p class="vazio">Linhas repetidas removidas: ${rep}. Linhas que não consegui ler: ${erro}.</p>${dev.length?`<h2>Mensagens prontas</h2>${dev.map(([n,r])=>`<div class="msg">Olá, ${esc(n.split(" ")[0])}! Tudo bem? Consta em aberto o valor de ${reais(r.aberto)}. Se já pagou, pode desconsiderar esta mensagem.</div>`).join("")}`:""}`};
-</script></body></html>
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b80daadeba8140079448a4d7ef35f409"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
