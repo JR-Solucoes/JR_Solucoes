@@ -76,14 +76,19 @@
 <section class="auto" id="automacoes"><div class="largura">
   <h2>O que você repete toda semana pode rodar sozinho</h2>
   <p class="intro">Automações de planilhas, e-mails e rotinas de trabalho. O valor depende do projeto: você conta como faz hoje e recebe um orçamento.</p>
-  <div class="cena"><div class="bagunca">ana souza; 45,90; aberto<br>CARLOS lima; 65; aberto<br>Ana Souza ; 30,00; aberto<br>bruno reis; 80,5; aberto<br>bruno reis; 80,5; aberto</div>
-    <div class="limpo"><h3>R$ 221,40 a receber</h3><table><tr><td>Bruno Reis</td><td>R$ 80,50</td></tr><tr><td>Ana Souza</td><td>R$ 75,90</td></tr><tr><td>Carlos Lima</td><td>R$ 65,00</td></tr></table></div></div>
-  <ul class="antes">
-    <li><b>Colar a lista e receber tudo separado e somado</b><span>Em vez de copiar pedidos do WhatsApp para a planilha</span></li>
-    <li><b>Mensagens prontas com nome, valor e vencimento</b><span>Em vez de escrever o mesmo e-mail para cada cliente</span></li>
-    <li><b>Um relatório único, montado com um clique</b><span>Em vez de juntar várias planilhas no fim do mês</span></li>
-    <li><b>Aviso de contas a vencer e estoque baixo</b><span>Em vez de lembrar tudo de cabeça</span></li>
+  </div>
+  <ul class="trilho" id="trilho" tabindex="0" aria-label="Exemplos de tarefas automatizadas">
+    <li class="tarefa t1"><h3>Pedido de orçamento respondido na hora</h3><p>O cliente preenche no site e recebe a resposta sem você parar o serviço.</p><ol class="passo"><li><b>Cliente preenche</b><div class="tela"><div class="par"><small>Nome</small><p class="campo">Paula Nunes</p></div><div class="par"><small>Serviço</small><p class="campo">Pintura da sala</p></div></div></li><li><b>Planilha anota</b><div class="tela"><table><tr><td>Rui Alves</td><td>Portão</td></tr><tr><td>Lia Prado</td><td>Telhado</td></tr><tr class="nova"><td>Paula Nunes</td><td>Pintura</td></tr></table></div></li><li><b>E-mail sai sozinho</b><div class="tela"><small>Para Paula Nunes</small><p class="msg">Olá, Paula! Recebi seu pedido de pintura da sala e já vou preparar o orçamento.</p><p class="feito"><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Enviado</p></div></li></ol></li>
+    <li class="tarefa t2"><h3>Lembrete antes de a conta vencer</h3><p>Ninguém esquece de pagar, e você não precisa ficar cobrando.</p><ol class="passo"><li><b>Data chega perto</b><div class="tela"><p class="dia">28</p><p class="msg"><strong>Carlos Lima</strong><br>R$ 65,00 vence em 3 dias</p></div></li><li><b>Lembrete é enviado</b><div class="tela"><small>Para Carlos Lima</small><p class="msg">Olá, Carlos! Passando para lembrar: R$ 65,00 vence no dia 28.</p><p class="feito"><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Enviado</p></div></li><li><b>Controle se atualiza</b><div class="tela"><table><tr><td>Ana Souza</td><td>Pago</td></tr><tr><td>Bruno Reis</td><td>Pago</td></tr><tr class="nova"><td>Carlos Lima</td><td>Avisado</td></tr></table></div></li></ol></li>
+    <li class="tarefa t3"><h3>Relatório pronto toda segunda, às 8h</h3><p>As planilhas da semana viram um resumo que já chega no seu e-mail.</p><ol class="passo"><li><b>Planilhas da semana</b><div class="tela"><p class="campo">vendas-loja</p><p class="campo">vendas-entrega</p><p class="campo">despesas</p></div></li><li><b>Tudo somado</b><div class="tela"><div class="soma"><span>Vendas</span><i style="width:100%"></i><strong>R$ 4.015</strong><span>Despesas</span><i style="width:32%"></i><strong>R$ 1.280</strong><span>Sobrou</span><i style="width:68%"></i><strong>R$ 2.735</strong></div></div></li><li><b>Resumo no e-mail</b><div class="tela"><small>Segunda, 8h</small><p class="msg">Bom dia! Segue o resumo da semana.</p><p class="campo">resumo-da-semana.pdf</p><p class="feito"><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Recebido</p></div></li></ol></li>
   </ul>
+  <div class="largura">
+  <div class="controle" hidden>
+    <button type="button" class="anda" data-passo="-1" aria-label="Exemplo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="anda" data-passo="1" aria-label="Próximo exemplo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button type="button" class="pausa">Pausar</button>
+  </div>
+  <p class="nota">Exemplos com nomes e valores fictícios.</p>
   <div class="acoes"><a class="botao r" href="exemplos/automacao.html">Testar uma automação</a><a class="liso" data-zap="Olá! Quero automatizar uma tarefa do meu trabalho. Posso explicar como faço hoje?" href="https://wa.me/5551997738848">Contar minha rotina</a></div>
 </div></section>
 

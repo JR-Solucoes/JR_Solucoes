@@ -52,8 +52,62 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   andar();
 }
 
+// Carrossel de automações: anda sozinho enquanto está na tela e para quando a pessoa mexe.
+const trilho = document.getElementById("trilho");
+const tarefas = [...trilho.children];
+const pausa = document.querySelector(".pausa");
+const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let tarefaAtual = -1, tocando = !semMovimento, naTela = false, relogio;
+
+const agendar = () => {
+  clearTimeout(relogio);
+  if (tocando && naTela) relogio = setTimeout(() => irPara(tarefaAtual + 1), 7000);
+};
+const destacar = (n) => {
+  if (n === tarefaAtual) return;
+  tarefaAtual = n;
+  tarefas.forEach((t, i) => t.classList.toggle("ativa", i === n));
+  agendar();
+};
+const irPara = (n) => {
+  const i = (n + tarefas.length) % tarefas.length;
+  trilho.scrollTo({ left: tarefas[i].offsetLeft - tarefas[0].offsetLeft, behavior: semMovimento ? "auto" : "smooth" });
+};
+const tocar = (sim) => {
+  tocando = sim;
+  pausa.textContent = sim ? "Pausar" : "Continuar";
+  agendar();
+};
+const maisPerto = () => {
+  // no fim da rolagem, o último exemplo é sempre o atual
+  if (trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 4) return tarefas.length - 1;
+  const d = tarefas.map((t) => Math.abs(t.offsetLeft - tarefas[0].offsetLeft - trilho.scrollLeft));
+  return d.indexOf(Math.min(...d));
+};
+trilho.classList.add("anima");
+document.querySelector(".controle").hidden = false;
+pausa.hidden = semMovimento;
+trilho.addEventListener("scroll", () => destacar(maisPerto()), { passive: true });
+trilho.addEventListener("pointerdown", () => tocar(false));
+trilho.addEventListener("focusin", () => tocar(false));
+trilho.addEventListener("wheel", (ev) => { if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) tocar(false); }, { passive: true });
+pausa.addEventListener("click", () => tocar(!tocando));
+document.querySelectorAll(".anda").forEach((b) => b.addEventListener("click", () => {
+  tocar(false);
+  irPara(tarefaAtual + Number(b.dataset.passo));
+}));
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([e]) => {
+    naTela = e.isIntersecting;
+    if (naTela && tarefaAtual < 0) destacar(0);
+    agendar();
+  }, { threshold: 0.35 }).observe(trilho);
+} else {
+  destacar(0);
+}
+
 // Animações: cada item aparece quando entra na tela, em sequência dentro do grupo.
-const grupos = ["section h2, section .intro", ".mosaico > *", ".vitrine li", ".planos > li", ".cena > *", ".antes li", ".servicos li", ".passos li", "details", "form"];
+const grupos = ["section h2, section .intro", ".mosaico > *", ".vitrine li", ".planos > li", ".trilho", ".servicos li", ".passos li", "details", "form"];
 const surgir = (e) => {
   e.classList.add("visivel");
   // devolve o elemento ao estado normal para não atrapalhar outros efeitos
@@ -70,7 +124,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   document.querySelectorAll(grupos.join(",")).forEach((e) => {
     if (e.getBoundingClientRect().top < innerHeight) return; // já está na tela
     e.classList.add("surge");
-    if (e.matches(".bagunca, .servicos li")) e.classList.add("lado");
+    if (e.matches(".servicos li")) e.classList.add("lado");
     obs.observe(e);
   });
   // navegação por teclado: nunca deixar o foco em algo invisível
