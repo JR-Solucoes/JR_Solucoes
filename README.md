@@ -1,6 +1,6 @@
 # JR Soluções
 
-Site de divulgação: sites, automações e serviços digitais. HTML, CSS e JavaScript puros, sem instalação.
+Site de divulgação: sites, aplicativos, automações e serviços digitais. HTML, CSS e JavaScript puros, sem instalação.
 
 ## Mudar informações
 
