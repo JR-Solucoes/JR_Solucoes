@@ -20,6 +20,24 @@ document.getElementById("pedido").addEventListener("submit", (ev) => {
   window.location.href = linkZap(texto);
 });
 
+// Destaca no menu a parte da página que está na tela.
+const menu = [...document.querySelectorAll(".topo nav a")];
+const barra = document.querySelector(".topo nav");
+const partes = [...document.querySelectorAll("section")];
+let parteAtual = null;
+const marcarMenu = () => {
+  const atual = partes.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.45).pop() || null;
+  if (atual === parteAtual) return;
+  parteAtual = atual;
+  menu.forEach((l) => l.removeAttribute("aria-current"));
+  const link = atual && menu.find((l) => l.hash === `#${atual.id}`);
+  if (!link) return;
+  link.setAttribute("aria-current", "true");
+  barra.scrollTo({ left: link.offsetLeft - barra.clientWidth / 2 + link.offsetWidth / 2 });
+};
+addEventListener("scroll", marcarMenu, { passive: true });
+marcarMenu();
+
 // Animações: cada item aparece quando entra na tela, em sequência dentro do grupo.
 const grupos = ["section h2, section .intro", ".lista li", ".vitrine li", ".planos tr", ".antes li", ".servicos li", ".passos li", "details", "form > *"];
 const surgir = (e) => {

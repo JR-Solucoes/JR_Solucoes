@@ -41,7 +41,6 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem)}
 .colunas .botao{margin-top:28px}
 
 /* Exemplos */
-.exemplos{background:var(--painel)}
 .vitrine{display:grid;grid-template-columns:repeat(6,1fr);gap:40px 28px;margin-top:40px}
 .vitrine li{grid-column:span 2}
 .vitrine .grande{grid-column:span 6;display:grid;grid-template-columns:1.7fr 1fr;gap:32px;align-items:center}
@@ -93,7 +92,6 @@ table{width:100%;border-collapse:collapse}
 .passos li::before{content:counter(p);position:absolute;left:0;top:0;width:34px;height:34px;display:grid;place-items:center;border:2px solid var(--verde);border-radius:50%;color:var(--verde);font-weight:800}
 .passos b{display:block;font-size:1.1rem}
 .passos span{color:var(--suave)}
-.fluxo{background:var(--painel)}
 .fluxo .colunas{grid-template-columns:1fr 1fr}
 .fluxo h2{margin-bottom:28px}
 details{border-top:1px solid var(--linha)}
@@ -114,15 +112,52 @@ footer{background:var(--azul);color:#DCE5F1;padding:28px 0}
 footer .largura{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
 footer a{color:#fff}
 
+/* Cada parte tem fundo próprio e entra como uma folha sobre a anterior */
+:root{--folha:44px}
+.capa{padding-bottom:calc(96px + var(--folha))}
+section{position:relative;margin-top:calc(-1*var(--folha));padding-bottom:calc(88px + var(--folha));border-radius:var(--folha) var(--folha) 0 0;background:#fff}
+section:last-of-type{padding-bottom:88px}
+.oferta{background:var(--verde-claro);color:var(--azul)}
+.oferta .intro,.oferta .nota,.oferta .lista span{color:#1C3A4A}
+.oferta .lista li{border-color:#4FAE6E}
+.oferta .botao{background:var(--azul)}
+.oferta .botao:hover{background:var(--azul-2)}
+.oferta :focus-visible{outline-color:var(--azul)}
+.mensal{background:#D6E5F8}
+.mensal .intro{color:#3B4C66}
+.mensal .rolagem{background:#fff;border-radius:20px;padding:12px 20px}
+.auto{background:var(--azul)}
+.outros{background:#FFE9BF}
+.outros .servicos{grid-template-columns:repeat(4,1fr);gap:44px 36px;margin-top:44px}
+.outros .servicos li{padding:0;border:0}
+.outros .servicos p{color:#5B4A2A}
+.outros svg{width:44px;margin-left:-6px;height:44px;margin-bottom:10px;fill:none;stroke:var(--azul);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.fale{background:var(--verde);color:#fff}
+.fale .intro,.fale .dados dd{color:#E2F4E8}
+.fale .dados a{color:#fff}
+.fale form{padding:32px;border-radius:20px;background:#fff;color:var(--texto)}
+.fale .dados :focus-visible{outline-color:#fff}
+
+/* Menu mostra em que parte da página a pessoa está */
+.topo nav a[aria-current]{color:var(--verde-claro);font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+
 @media(max-width:900px){
   section{padding:64px 0}
-  .topo nav{display:none}
-  .capa{padding:40px 0 64px}
+  :root{--folha:30px}
+  section{padding-bottom:calc(64px + var(--folha));scroll-margin-top:100px}
+  section:last-of-type{padding-bottom:64px}
+  .topo .largura{flex-wrap:wrap;gap:0 16px;padding-top:8px}
+  .topo nav{order:3;width:calc(100% + 40px);margin-inline:-20px;padding-inline:20px;gap:22px;overflow-x:auto;scrollbar-width:none}
+  .topo nav a{white-space:nowrap}
+  .outros .servicos{grid-template-columns:1fr 1fr;gap:36px 24px}
+  .fale form{padding:24px 20px}
+  .mensal .rolagem{padding:8px 16px}
+  .capa{padding:40px 0 calc(56px + var(--folha))}
   .capa .largura,.colunas,.fluxo .colunas{grid-template-columns:1fr;gap:44px}
   .vitrine{grid-template-columns:1fr;gap:36px}
   .vitrine li,.vitrine .meia,.vitrine .grande{grid-column:auto}
   .vitrine .grande{grid-template-columns:1fr;gap:16px}
-  .servicos,.antes li{grid-template-columns:1fr}
+  .antes li{grid-template-columns:1fr}
   .curva{display:none}
   /* no celular: nome do item em cima, os três planos lado a lado */
   .planos,.planos thead,.planos tbody{display:block}
@@ -138,13 +173,19 @@ footer a{color:#fff}
   .planos td a{padding:10px 0}
 }
 
+@media(max-width:460px){
+  .outros .servicos{grid-template-columns:1fr;gap:28px}
+  .outros .servicos li{display:grid;grid-template-columns:44px 1fr;column-gap:16px}
+  .outros svg{grid-row:span 2;margin:0}
+}
+
 /* Animações: só para quem não pediu menos movimento no aparelho */
 @media(prefers-reduced-motion:no-preference){
   /* abertura: a curva se desenha e as telas entram */
-  .js .curva path{stroke-dasharray:1;animation:desenhar 1.8s .2s ease-out both}
+  .js .curva{animation:desenhar 1.8s .2s ease-out both}
   .js .telas>img:first-child{animation:subir .8s ease-out both}
   .js .telas .celular{animation:subir .8s .35s ease-out both}
-  @keyframes desenhar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes desenhar{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
   @keyframes subir{from{opacity:0;transform:translateY(40px)}}
 
   /* ao descer a página */
