@@ -4,7 +4,7 @@ Site de divulgação: sites, automações e serviços digitais. HTML, CSS e Java
 
 ## Mudar informações
 
-- `config.js`: número do WhatsApp e último dia da promoção. Depois dessa data o preço promocional some sozinho. Se mudar a data, troque também o "31/01/2027" escrito em `index.html`; se mudar o número, troque também os que aparecem em `index.html`.
+- `config.js`: número do WhatsApp e último dia da promoção. Depois dessa data o site passa a mostrar sozinho o valor normal, R$ 250. Se mudar a data, troque também o "31/01/2027" escrito em `index.html`; se mudar o número, troque também os que aparecem em `index.html`.
 - `index.html`: textos, preços, planos e exemplos.
 - `style.css`: visual da página principal; as cores ficam na primeira linha.
 - `base.css`: visual das páginas de `exemplos/`.
