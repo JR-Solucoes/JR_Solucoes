@@ -189,7 +189,7 @@ footer .marca{color:#fff}footer a:not(.marca){color:#fff;text-underline-offset:4
   .passos{gap:36px 20px}
 }
 
-@media(max-width:350px){.topo .largura{column-gap:6px}.topo .marca{font-size:1.02rem}.topo .marca svg{width:32px;height:32px}.topo .botao{padding:8px 11px;font-size:.88rem}}
+@media(max-width:350px){.preco{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 24px}.preco span{max-width:none}.topo .largura{column-gap:6px}.topo .marca{font-size:1.02rem}.topo .marca svg{width:32px;height:32px}.topo .botao{padding:8px 11px;font-size:.88rem}}
 
 /* Movimento */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
