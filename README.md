@@ -9,6 +9,10 @@ Site de divulgação: sites, automações e serviços digitais. HTML, CSS e Java
 - `base.css`: cores, em `:root`.
 - `exemplos/`: demonstrações de cardápio, painel e automação, com dados fictícios.
 
+## Contador de visitas
+
+Cloudflare Web Analytics, instalado antes de `</body>` em `index.html` e nas páginas de `exemplos/`. Os números ficam em dash.cloudflare.com, em Web Analytics.
+
 ## Publicar no GitHub Pages
 
 Settings > Pages > Deploy from a branch > `main` > `/ (root)` > Save. Endereço: https://jr-solucoes.github.io/JR_Solucoes/

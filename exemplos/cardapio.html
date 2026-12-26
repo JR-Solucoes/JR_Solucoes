@@ -37,4 +37,5 @@ function mostrar(){const e=escolhidos();$("lista").innerHTML=e.length?e.map(n=>`
 $("itens").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const n=b.dataset.n;qtd[n]=Math.max(0,qtd[n]+ +b.dataset.d);b.parentNode.querySelector("output").textContent=qtd[n];mostrar()};
 $("enviar").onclick=()=>{$("msg").innerHTML=`<pre>Olá! Quero pedir:\n${escolhidos().map(n=>`${qtd[n]}x ${n}`).join("\n")}\nTotal: ${reais(soma())}</pre><p>No site real, esta mensagem abre no WhatsApp da lancheria.</p>`};
 mostrar();
-</script></body></html>
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b80daadeba8140079448a4d7ef35f409"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
