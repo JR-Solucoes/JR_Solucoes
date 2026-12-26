@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://jr-solucoes.github.io/JR_Solucoes/img/compartilhar.jpg">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -33,7 +34,7 @@
 
 <main>
 <div class="capa" id="inicio">
-  <svg class="curva" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 97C40 97 88 74 102 4"/></svg>
+  <svg class="curva" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-2 97C40 97 88 74 102 4"/></svg>
   <div class="largura">
     <div>
       <h1>Seu negócio com site próprio.</h1>
@@ -58,7 +59,7 @@
   <div class="largura colunas">
     <div>
       <h2><span data-promo>O que vem no site de R$ 80</span><span data-pos-promo hidden>O que vem no site básico</span></h2>
-      <p class="intro">Tudo o que um negócio pequeno precisa para ser encontrado e receber contato.</p>
+      <p class="intro">Tudo o que um negócio precisa para ser encontrado e receber contato.</p>
       <p class="nota" data-promo>Promoção válida para pedidos feitos até 31/01/2027.</p>
       <p class="nota" data-pos-promo hidden>A promoção terminou. Consulte o valor atual pelo WhatsApp.</p>
       <a class="botao" data-zap="Olá! Quero saber mais sobre o site básico." href="https://wa.me/5551997738848">Pedir pelo WhatsApp</a>
@@ -69,7 +70,7 @@
         <li><b>Funciona bem no celular</b><span>E também no computador e no tablet.</span></li>
         <li><b>Botão de WhatsApp e mapa</b><span>O cliente chama ou traça a rota com um toque.</span></li>
         <li><b>Até 5 fotos</b><span>Suas ou de bancos de imagens gratuitos.</span></li>
-        <li><b>1 rodada de ajustes</b><span>Você vê o site pronto e pede as mudanças.</span></li>
+        <li><b>3 rodadas de ajustes</b><span>Você vê o site pronto e pede as mudanças.</span></li>
       </ul>
       <p class="nota">Endereço próprio (como seunegocio.com.br) é opcional e pago à parte, direto ao registro do domínio.</p>
     </div>
@@ -89,7 +90,7 @@
       <li class="meia"><a href="https://jr-solucoes.github.io/Modelo_barbearia3/" target="_blank" rel="noopener"><img src="img/barbearia3.jpg" width="1280" height="800" loading="lazy" alt=""><h3>Barbearia Na Régua</h3><p>Visual colorido, com clube de assinatura.</p><span class="ver">Abrir o site</span></a></li>
       <li><a href="exemplos/cardapio.html"><img src="img/cardapio.jpg" width="1280" height="800" loading="lazy" alt=""><h3>Cardápio digital</h3><p>O cliente monta o pedido e o total sai na hora.</p><span class="ver">Fazer um pedido teste</span></a></li>
       <li><a href="exemplos/painel.html"><img src="img/painel.jpg" width="1280" height="800" loading="lazy" alt=""><h3>Painel de vendas</h3><p>Os números da semana em uma tela só.</p><span class="ver">Abrir o painel</span></a></li>
-      <li><a href="img/arte.jpg"><img src="img/arte.jpg" width="1080" height="1080" loading="lazy" alt=""><h3>Arte para redes sociais</h3><p>Post de promoção pronto para Instagram e WhatsApp.</p><span class="ver">Ver a arte inteira</span></a></li>
+      <li><a href="img/arte.jpg"><img class="arte" src="img/arte.jpg" width="1080" height="1080" loading="lazy" alt=""><h3>Arte para redes sociais</h3><p>Post de padaria pronto para Instagram e WhatsApp.</p><span class="ver">Ver a arte inteira</span></a></li>
     </ul>
   </div>
 </section>
@@ -97,7 +98,7 @@
 <section id="planos">
   <div class="largura">
     <h2>Planos mensais para manter o site atualizado</h2>
-    <p class="intro">Opcionais. Você manda a mudança pelo WhatsApp e eu atualizo.</p>
+    <p class="intro">Opcionais. Você manda a mudança pelo WhatsApp e a atualização é entregue no mesmo dia.</p>
     <div class="rolagem">
       <table class="planos">
         <thead><tr><td></td>
@@ -105,12 +106,14 @@
           <th scope="col">Intermediário<b>R$ 100 <small>por mês</small></b></th>
           <th scope="col">Avançado<b>R$ 150 <small>por mês</small></b></th></tr></thead>
         <tbody>
-          <tr><th scope="row">Pequenas alterações por mês</th><td>Até 2</td><td>Até 5</td><td>Até 10</td></tr>
+          <tr><th scope="row">Atualizações por semana</th><td>2</td><td>4</td><td>10</td></tr>
+          <tr><th scope="row">Entrega no mesmo dia</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
           <tr><th scope="row">Cuidado para o site seguir no ar</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
-          <tr><th scope="row">Troca de fotos e promoções</th><td class="nao">Não</td><td>Sim</td><td>Sim</td></tr>
+          <tr><th scope="row">Troca de fotos e promoções</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
           <tr><th scope="row">Perfil da Empresa no Google atualizado</th><td class="nao">Não</td><td>Sim</td><td>Sim</td></tr>
-          <tr><th scope="row">Seção nova no site</th><td class="nao">Não</td><td class="nao">Não</td><td>1 por mês</td></tr>
-          <tr><th scope="row">Relatório de visitas e prioridade</th><td class="nao">Não</td><td class="nao">Não</td><td>Sim</td></tr>
+          <tr><th scope="row">Seções novas no site</th><td class="nao">Não</td><td>2</td><td>4</td></tr>
+          <tr><th scope="row">Relatório de visitas</th><td class="nao">Não</td><td>Sim</td><td>Sim</td></tr>
+          <tr><th scope="row">Prioridade no atendimento</th><td class="nao">Não</td><td class="nao">Não</td><td>Sim</td></tr>
           <tr><th scope="row">Contratar</th>
             <td><a data-zap="Olá! Tenho interesse no plano Básico, de R$ 50 por mês." href="https://wa.me/5551997738848" aria-label="Quero o plano Básico">Quero este</a></td>
             <td><a data-zap="Olá! Tenho interesse no plano Intermediário, de R$ 100 por mês." href="https://wa.me/5551997738848" aria-label="Quero o plano Intermediário">Quero este</a></td>
