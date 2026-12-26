@@ -31,15 +31,29 @@ const marcarMenu = () => {
   parteAtual = atual;
   menu.forEach((l) => l.removeAttribute("aria-current"));
   const link = atual && menu.find((l) => l.hash === `#${atual.id}`);
-  if (!link) return;
+  if (!link) {
+    if (!atual) barra.scrollTo({ left: 0 });
+    return;
+  }
   link.setAttribute("aria-current", "true");
   barra.scrollTo({ left: link.offsetLeft - barra.clientWidth / 2 + link.offsetWidth / 2 });
 };
 addEventListener("scroll", marcarMenu, { passive: true });
 marcarMenu();
 
+// A fita de sites da abertura anda para o lado conforme a página desce.
+const fita = document.querySelector(".fita");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const andar = () => {
+    const sobra = fita.scrollWidth - innerWidth;
+    fita.style.transform = `translateX(${-Math.min(scrollY * 0.6, sobra)}px)`;
+  };
+  addEventListener("scroll", andar, { passive: true });
+  andar();
+}
+
 // Animações: cada item aparece quando entra na tela, em sequência dentro do grupo.
-const grupos = ["section h2, section .intro", ".lista li", ".vitrine li", ".planos tr", ".antes li", ".servicos li", ".passos li", "details", "form > *"];
+const grupos = ["section h2, section .intro", ".mosaico > *", ".vitrine li", ".planos > li", ".cena > *", ".antes li", ".servicos li", ".passos li", "details", "form"];
 const surgir = (e) => {
   e.classList.add("visivel");
   // devolve o elemento ao estado normal para não atrapalhar outros efeitos
@@ -56,7 +70,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   document.querySelectorAll(grupos.join(",")).forEach((e) => {
     if (e.getBoundingClientRect().top < innerHeight) return; // já está na tela
     e.classList.add("surge");
-    if (e.matches(".antes li, .passos li")) e.classList.add("lado");
+    if (e.matches(".bagunca, .servicos li")) e.classList.add("lado");
     obs.observe(e);
   });
   // navegação por teclado: nunca deixar o foco em algo invisível
