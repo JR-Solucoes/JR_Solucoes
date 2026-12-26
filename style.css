@@ -25,10 +25,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .topo .largura{display:flex;align-items:center;gap:20px;min-height:76px}
 .marca{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--tinta);text-decoration:none;font:700 1.4rem/1 "Funnel",Arial,sans-serif;letter-spacing:-.03em;white-space:nowrap}
 .marca svg{width:44px;height:44px}
-.topo nav{display:flex;gap:4px}
-.topo nav a{padding:10px 14px;border-radius:99px;color:var(--tinta);font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s}
-.topo nav a:hover{background:var(--claro)}
-.topo nav a[aria-current]{background:var(--tinta);color:#fff}
+.menu{display:flex;gap:4px}
+.menu a{padding:10px 14px;border-radius:99px;color:var(--tinta);font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s}
+.menu a:hover{background:var(--claro)}
+.menu a[aria-current]{background:var(--tinta);color:#fff}
+/* abas de Sites: flutuam abaixo do topo enquanto essa parte está na tela */
+.abas{position:absolute;top:calc(100% + 10px);left:50%;translate:-50% 0;display:flex;gap:2px;padding:4px;border-radius:99px;background:#fff;box-shadow:0 6px 24px rgb(12 16 56/.18)}
+.abas a{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;color:var(--tinta);font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s}
+.abas a:hover{background:var(--claro)}
+.abas a[aria-current]{background:var(--realce)}
 .topo .botao{min-height:46px;padding:8px 20px;background:var(--marca);color:var(--sobre-marca)}
 
 .marca .j{fill:var(--tinta)}.marca .r{fill:var(--marca)}
@@ -195,14 +200,13 @@ footer{background:var(--tinta);color:#fff;padding:36px 0}
 footer .largura{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px}
 footer .marca{color:#fff}footer a:not(.marca){color:#fff;text-underline-offset:4px}
 
-@media(min-width:961px) and (max-width:1120px){.topo .largura{gap:12px}.topo nav{gap:0}.topo nav a{padding:10px 8px;font-size:1rem}.topo .botao{white-space:nowrap}}
 @media(max-width:960px){
   :root{--folha:32px;--r:24px}
   .largura{width:calc(100% - 40px)}
   section{scroll-margin-top:112px}
   .topo .largura{flex-wrap:wrap;gap:0 12px;padding-top:8px;min-height:0}
-  .topo nav{order:3;width:calc(100% + 40px);margin:6px -20px 0;padding:0 14px 8px;overflow-x:auto;scrollbar-width:none}
-  .topo nav a{padding:8px 12px}
+  .menu{order:3;width:calc(100% + 40px);margin:6px -20px 0;padding:0 14px 8px;overflow-x:auto;scrollbar-width:none}
+  .menu a{padding:8px 12px}
   .mosaico{grid-template-columns:1fr 1fr;gap:14px}
   .mosaico>*{padding:22px}
   .m1,.m5,.m6{grid-column:span 2}
@@ -256,10 +260,13 @@ footer .marca{color:#fff}footer a:not(.marca){color:#fff;text-underline-offset:4
   .total{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.total strong{font-size:1.300rem}
 }
 @media(max-width:520px){
+  .menu{justify-content:space-between;gap:0;padding-inline:10px}.menu a{padding:10px min(2.1vw,9px);font-size:clamp(.875rem,3.75vw,.94rem)}
+  .abas a{padding:0 min(4vw,18px)}
+  .capa .acoes{column-gap:min(4.2vw,18px)}.capa .botao{padding-inline:min(5.4vw,26px)}
   .m2 img{width:100%}
   .topo .marca{gap:8px;font-size:1.2rem}.topo .marca svg{width:38px;height:38px}
   .topo .botao{min-height:44px;padding:8px 14px;font-size:.95rem}
-  .preco{width:100%}
+  .preco{width:100%;gap:18px;padding:20px 22px}
   .m2{grid-row:span 2}
   .m6{flex-direction:column!important;align-items:stretch}
   .passos{gap:36px 20px}

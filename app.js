@@ -20,23 +20,28 @@ document.getElementById("pedido").addEventListener("submit", (ev) => {
   window.location.href = linkZap(texto);
 });
 
-// Destaca no menu a parte da página que está na tela.
-const menu = [...document.querySelectorAll(".topo nav a")];
-const barra = document.querySelector(".topo nav");
+// Destaca no menu a parte da página que está na tela. Sites tem três partes, com abas próprias.
+const menu = document.querySelector(".menu");
+const abas = document.querySelector(".abas");
 const partes = [...document.querySelectorAll("section")];
-let parteAtual = null;
+let parteAtual;
+const destacarLink = (lista, hash) => {
+  let atual = null;
+  lista.querySelectorAll("a").forEach((l) => {
+    if (l.hash === hash) (atual = l).setAttribute("aria-current", "true");
+    else l.removeAttribute("aria-current");
+  });
+  return atual;
+};
 const marcarMenu = () => {
   const atual = partes.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.45).pop() || null;
   if (atual === parteAtual) return;
   parteAtual = atual;
-  menu.forEach((l) => l.removeAttribute("aria-current"));
-  const link = atual && menu.find((l) => l.hash === `#${atual.id}`);
-  if (!link) {
-    if (!atual) barra.scrollTo({ left: 0 });
-    return;
-  }
-  link.setAttribute("aria-current", "true");
-  barra.scrollTo({ left: link.offsetLeft - barra.clientWidth / 2 + link.offsetWidth / 2 });
+  const hash = atual ? `#${atual.id}` : "";
+  abas.hidden = !destacarLink(abas, hash);
+  const link = destacarLink(menu, abas.hidden ? hash : "#promocao");
+  if (link) menu.scrollTo({ left: link.offsetLeft - menu.clientWidth / 2 + link.offsetWidth / 2 });
+  else if (!atual) menu.scrollTo({ left: 0 });
 };
 addEventListener("scroll", marcarMenu, { passive: true });
 marcarMenu();
