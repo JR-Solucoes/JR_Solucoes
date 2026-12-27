@@ -15,6 +15,10 @@ Site de divulgação: sites, aplicativos, automações e serviços digitais. HTM
 
 Cloudflare Web Analytics, instalado antes de `</body>` em `index.html` e nas páginas de `exemplos/`. Os números ficam em dash.cloudflare.com, em Web Analytics.
 
+## Google Search Console
+
+A linha `google-site-verification` no início de `index.html` comprova que o site é seu. Não apague.
+
 ## Publicar no GitHub Pages
 
 Settings > Pages > Deploy from a branch > `main` > `/ (root)` > Save. Endereço: https://jr-solucoes.github.io/JR_Solucoes/
