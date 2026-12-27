@@ -17,7 +17,7 @@ Depois de 31/01/2027, troque a terceira linha por "Site básico por R$ 250" e ar
 
 ## Ordem de publicação
 
-Publique do 01 ao 09. Para o perfil não nascer vazio, poste os três primeiros no mesmo dia e depois dois ou três por semana. O vídeo de divulgação pode sair logo depois do 03, como Reel, e ser fixado no topo do perfil.
+Publique do 01 ao 10. Para o perfil não nascer vazio, poste os três primeiros no mesmo dia e depois dois ou três por semana. O vídeo de divulgação pode sair logo depois do 03, como Reel, e ser fixado no topo do perfil.
 
 ### 01-apresentacao
 
@@ -130,3 +130,17 @@ Só uma dica: para mostrar seus produtos e o seu trabalho, foto real é sempre m
 Tem outra dúvida? Escreva aqui nos comentários.
 
 #pequenosnegocios #criacaodesites #sapiranga #empreendedorismo
+
+### 10-demonstracao
+
+Quanto tempo seu cliente espera por um orçamento?
+
+Neste teste, o robô pergunta nome, cidade, medidas, material e data, faz a conta e anota o pedido. Você só confirma.
+
+Quer ver funcionando? Entre no link da bio, vá até Automações e toque em "Testar um orçamento automático". Não precisa de cadastro.
+
+O exemplo é de coberturas, com marca e preços fictícios. No seu negócio, entram as suas perguntas e os seus valores.
+
+Trabalha com o quê? Conte nos comentários que eu digo como ficaria.
+
+#automacao #whatsappbusiness #orcamento #pequenosnegocios #sapiranga
