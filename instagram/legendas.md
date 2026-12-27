@@ -145,7 +145,7 @@ Como você faz orçamento hoje? Conte nos comentários ou chame no WhatsApp: (51
 
 #automacao #whatsappbusiness #orcamento #pequenosnegocios #sapiranga
 
-### Vídeo: video-demonstracao.mp4 (Stories, 17 segundos)
+### Vídeo: video-demonstracao.mp4 (Stories, 15 segundos)
 
 Coloque a figurinha de Link no espaço livre abaixo de "Quero ver funcionando".
 

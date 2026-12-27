@@ -64,9 +64,33 @@ function lerData(s){s=limpo(s);const hoje=new Date();hoje.setHours(0,0,0,0);let 
   if(m<0||m>11)return null;let dt=new Date(a||hoje.getFullYear(),m,d);if(!a&&dt<hoje)dt=new Date(hoje.getFullYear()+1,m,d);
   return dt.getMonth()!==m||dt.getDate()!==d||dt<hoje?null:`${d} de ${MESES[m]} de ${dt.getFullYear()}`}
 
+const ENTORNO = new Set("oi oie ola opa e ai bom boa dia tarde noite tudo bem o a os as no na em de do da um uma meu minha nome eh me chamo eu sou moro fico aqui cidade obra servico fica vai ser seria para pra rs sc pr sp".split(" "));
+// Separa nome e cidade escritos juntos: "Marcos, Novo Hamburgo", "sou de Canoas, meu nome é Ana" ou só um dos dois.
+function lerInicio(s, cidades) {
+  s = s.normalize("NFC").trim();
+  const r = {}, plano = limpo(s);
+  for (const c of Object.keys(cidades).sort((a, b) => b.length - a.length)) {
+    const i = ` ${plano} `.replace(/[^a-z0-9]/g, " ").indexOf(` ${limpo(c)} `);
+    if (i < 0 || plano.length !== s.length) continue;
+    r.cidade = c; r.km = cidades[c]; s = s.slice(0, i) + "," + s.slice(i + c.length);
+    break;
+  }
+  const partes = s.split(/[,;.!?\n\/]|\s[-–]\s|\s(?:em|(?:sou|aqui) d[eo]|cidade)\s/i).map(p => {
+    const t = p.split(/\s+/).filter(Boolean), sobra = x => ENTORNO.has(limpo(x));
+    while (t.length && sobra(t[0])) t.shift();
+    while (t.length && sobra(t.at(-1))) t.pop();
+    return t.join(" ");
+  }).filter(p => /\p{L}{2}/u.test(p) && !/\d/.test(p) && !/orcamento|preco|valor|quanto|cobertura/.test(limpo(p)));
+  if (partes[0]) r.nome = partes[0].slice(0, 40).replace(/(^|\s)\p{L}/gu, l => l.toUpperCase()).replace(/ (D[aeo]s?|E)(?= )/g, l => l.toLowerCase());
+  if (!r.cidade && partes[1]) r.cidade = partes[1].slice(0, 40);
+  return r;
+}
+
 // Cada passo: a pergunta, os botões e como entender a resposta. ler() devolve um texto quando precisa perguntar de novo.
 const PASSOS={
-  nome:{campo:"Nome",p:()=>"Qual é o seu nome?",ler(s){if(/^((oi+e?|ola|opa|e ai|bom dia|boa tarde|boa noite|tudo bem|tudo bom)[\s,!.?]*)+$/.test(limpo(s)))return "Olá! Para começar, qual é o seu nome?";s=s.replace(/^(oi|olá|ola)[,!. ]+/i,"").replace(/^(meu nome (é|e)|me chamo|eu sou|sou)\s+/i,"").replace(/^(o|a)\s+/i,"").trim();if(!/\p{L}{2}/u.test(s))return "Não entendi o nome. Pode escrever de novo?";d.nome=s.slice(0,40).replace(/(^|\s)\p{L}/gu,l=>l.toUpperCase())}},
+  nome:{campo:"Nome",p:()=>"Qual é o seu nome e em qual cidade você precisa do serviço?",ler(s){const r=lerInicio(s,CIDADES);if(r.cidade&&(r.nome||r.km)){d.cidade=r.cidade;d.km=r.km??null}
+    if(!r.nome)return r.cidade?`Certo, ${d.cidade}! E qual é o seu nome?`:d.cidade?"Não entendi o nome. Pode escrever de novo?":"Para começar, me diga o seu nome e a cidade. Exemplo: Marcos, Novo Hamburgo";
+    d.nome=r.nome;if(d.cidade){antes=`Prazer, ${d.nome.split(" ")[0]}! `;prox=d.km?"medidas":"km"}}},
   cidade:{campo:"Cidade",p:()=>`Prazer, ${d.nome.split(" ")[0]}! Em qual cidade vai ser a obra?`,op:["Sapiranga","Novo Hamburgo","Campo Bom"],ler(s){const l=limpo(s),c=Object.keys(CIDADES).find(c=>l.includes(limpo(c)));if(c){d.cidade=c;d.km=CIDADES[c];return}
     if(!/\p{L}{3}/u.test(s))return "Não entendi a cidade. Pode escrever o nome dela?";d.cidade=s.replace(/^(em|de|moro em|sou de)\s+/i,"").slice(0,40);d.km=null}},
   km:{p:()=>`Ainda não tenho ${d.cidade} na minha lista. Quantos quilômetros fica de Sapiranga, mais ou menos?`,ler(s){const n=numeros(s)[0];if(!(n>=1&&n<=500))return "Preciso de um número entre 1 e 500. Exemplo: 40";d.km=n}},
@@ -88,7 +112,7 @@ const PASSOS={
   fim:{p:()=>null,op:["Fazer outro orçamento"],ler(){recomecar();return false}}
 };
 const ORDEM=["nome","cidade","medidas","pilares","material","tinta","data"];
-let d,passo,prox,largura,editando,fila,vez=0,total;
+let d,passo,antes="",prox,largura,editando,fila,vez=0,total;
 
 function conta(){const v=k=>PRECOS[k][1],m2=d.larg*d.comp;const itens=[[`${MATERIAL[d.mat]}, ${num(m2)} m²`,m2*v(d.mat)],[`${d.pil} pilares`,d.pil*v("pilar")],[`Tinta ${TINTA[d.tinta].toLowerCase()}`,m2*v(d.tinta)],[`Deslocamento, ${num(d.km*2)} km ida e volta`,d.km*2*v("km")]].map(([n,x])=>[n,Math.round(x*100)/100]);
   return{itens,total:itens.reduce((s,i)=>s+i[1],0)}}
@@ -102,7 +126,7 @@ function soltar(){const minha=vez;$("op").replaceChildren();$("online").textCont
   const p=el("div","b n pts");p.setAttribute("aria-hidden","true");p.append(el("i"),el("i"),el("i"));por(p);
   setTimeout(()=>{if(minha!==vez)return;p.remove();const x=fila.shift();por(typeof x==="string"?el("div","b n",x):x);soltar()},650)}
 function botoes(){for(const o of PASSOS[passo].op||[]){const b=el("button","",o);b.type="button";b.onclick=()=>responder(o);$("op").append(b)}$("log").scrollTop=$("log").scrollHeight}
-function ir(k){passo=k;if(k==="fechar")fala(orcamento());else{const p=PASSOS[k].p();if(p)fala(p)}}
+function ir(k){passo=k;if(k==="fechar")fala(orcamento());else{const p=PASSOS[k].p();if(p)fala(antes+p)}antes=""}
 function responder(s){s=s.trim();if(!s||fila.length)return;por(el("div","b c",s));prox=null;const erro=PASSOS[passo].ler(s);if(erro===false)return;
   if(erro)fala(erro);else if(prox)ir(prox);
   else if(passo==="cidade"&&d.km===null)ir("km");
