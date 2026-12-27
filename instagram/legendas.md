@@ -144,3 +144,12 @@ O exemplo é de coberturas, com marca e preços fictícios. No seu negócio, ent
 Trabalha com o quê? Conte nos comentários que eu digo como ficaria.
 
 #automacao #whatsappbusiness #orcamento #pequenosnegocios #sapiranga
+
+### Vídeo: video-demonstracao.mp4 (Stories, 17 segundos)
+
+Coloque a figurinha de Link no espaço livre abaixo de "Toque e teste você mesmo".
+
+- Endereço: https://jr-solucoes.github.io/JR_Solucoes/exemplos/orcamento.html
+- Texto da figurinha: Testar agora
+
+Sem a figurinha, o "toque" não leva a lugar nenhum: não publique sem ela. Depois, guarde nos Destaques com o nome "Teste".

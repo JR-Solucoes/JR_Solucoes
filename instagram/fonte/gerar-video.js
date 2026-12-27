@@ -1,4 +1,4 @@
-// node gerar-video.js divulgacao   ou   node gerar-video.js automacao   (precisa do Playwright e do ffmpeg)
+// node gerar-video.js divulgacao   (ou automacao, ou demonstracao)   (precisa do Playwright e do ffmpeg)
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),os=require('os'),{execFileSync}=require('child_process');
 const FPS=30,N=4,nome='video-'+(process.argv[2]||'divulgacao');
 (async()=>{const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'video-')),b=await chromium.launch();
