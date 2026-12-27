@@ -65,13 +65,15 @@ Chame no WhatsApp: (51) 99773-8848
 
 ### Vídeo: video-automacao.mp4 (Reel, no mesmo dia ou depois do 04)
 
-O mesmo cliente, a mesma mensagem, às 21:14. Muda só quem responde primeiro.
+21:14: chega um pedido de orçamento. 21:16: negócio fechado.
 
-Com automação, a pergunta de sempre tem resposta na hora e o pedido fica anotado para você. Também dá para automatizar lembrete de conta e resumo de planilhas.
+O atendimento automático pergunta nome, cidade, medidas, pilares, material, tinta e data, calcula o valor com as suas regras de preço e deixa o pedido anotado para você.
 
-O que você repete toda semana? Conte nos comentários ou chame no WhatsApp: (51) 99773-8848. O valor depende da tarefa e é combinado antes. (Conversa ilustrativa, com nome fictício.)
+O exemplo é de coberturas, mas dá para adaptar às perguntas do seu negócio. Conte como você faz orçamento hoje: (51) 99773-8848.
 
-#automacao #whatsappbusiness #pequenosnegocios #sapiranga
+(Conversa ilustrativa, com nome e valores fictícios. A automação é orçada conforme o projeto.)
+
+#automacao #whatsappbusiness #cobertura #policarbonato #sapiranga
 
 ### 04-automacao
 
