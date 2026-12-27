@@ -15,6 +15,9 @@ header .num{font-size:56px;line-height:1.1}header p{font-size:38px;margin-top:4p
 </style><body>
 <header><i><svg viewBox="0 0 24 24" fill="none" stroke="#0C1038" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11 12 4l10 7M5 10v10M19 10v10"/></svg></i><div><div class="num">Sua empresa</div><p>Atendimento automático</p></div><div class="num" id="hora">21:14</div></header>
 <div id="chat"></div>
+<div id="contato" style="position:absolute;z-index:3;inset:0;background:var(--azul);color:#fff;visibility:hidden"><h1 style="position:absolute;left:80px;top:460px;width:900px;font-size:150px">Quer um atendimento assim?</h1>
+<p class="x" style="position:absolute;left:80px;top:985px;font-size:58px">Chame no WhatsApp</p><p class="num x" style="position:absolute;left:80px;top:1070px;font-size:112px;color:var(--lima)">(51) 99773-8848</p>
+<img class="x" src="../../logo/jr-solucoes-fundo-escuro.svg" style="position:absolute;left:68px;top:1270px;height:92px"></div>
 <script src="anima.js"></script><script>
 // [quem, texto, segundos até a próxima mensagem]; c = cliente, n = resposta automática
 const M=[
@@ -38,7 +41,7 @@ const M=[
 ['f','<div class="num">Pedido anotado</div><p>Marcos, Novo Hamburgo, 20 de janeiro<br>Policarbonato, 4 x 6 m<br>4 pilares, tinta epóxi</p>',3]];
 let a=-.5;const chat=$('#chat');
 const E=M.map(([q,x,d],i)=>{const m=document.createElement('div');m.className='m';m.innerHTML=q=='f'?`<div class="fim">${x}</div>`:`<div class="bolha ${q}${x.includes('class="l"')?' orc':''}">${x}</div>`+(q=='n'?'<div class="pts"><b></b><b></b><b></b></div>':'');chat.append(m);const o={m,q,a,b:m.firstChild,pt:m.querySelector('.pts')};a+=d;return o});
-window.DUR=Math.round(a*2)/2;
+const FIM=a;window.DUR=Math.round((a+3.5)*2)/2; // 3,5 s de tela de contato
 const AREA=1130,esc=E[8].a;
 document.fonts.ready.then(()=>{E.forEach(o=>o.h=o.m.offsetHeight);seek(0)});
 window.seek=t=>{let alt=0;
@@ -47,6 +50,8 @@ window.seek=t=>{let alt=0;
   if(o.q=='f')sobe(o.b,t,o.a,60);else balao(o.b,t,o.a)});
  chat.style.transform=`translateY(${-Math.max(0,alt-AREA)}px)`;
  const e=$('#esc');e.style.background=t>=esc-.35?'#D2F94C':'';e.style.color=t>=esc-.35?'#0C1038':'';
+ const k=p(t,FIM,.65,vai),c=$('#contato');c.style.visibility=t>=FIM?'visible':'hidden';c.style.transform=`translateY(${(1-k)*1920}px)`;c.style.borderRadius=`${(1-k)*160}px ${(1-k)*160}px 0 0`;
+ entra($('#contato h1'),t,FIM+.3);document.querySelectorAll('.x').forEach((x,i)=>sobe(x,t,FIM+.7+i*.15));
  $('#hora').textContent=t<E[4].a?'21:14':t<E[10].a?'21:15':'21:16';
 };
 </script></body></html>
