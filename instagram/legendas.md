@@ -13,11 +13,11 @@ Bio:
 > Site básico por R$ 80 até 31/01/2027
 > 👇 Veja exemplos e peça o seu
 
-Depois de 31/01/2027, troque a terceira linha por "Site básico por R$ 250" e arquive o post 02 e o vídeo.
+Depois de 31/01/2027, troque a terceira linha por "Site básico por R$ 250" e arquive o post 02 e o vídeo de divulgação.
 
 ## Ordem de publicação
 
-Publique do 01 ao 09. Para o perfil não nascer vazio, poste os três primeiros no mesmo dia e depois dois ou três por semana. O vídeo pode sair logo depois do 03, como Reel, e ser fixado no topo do perfil.
+Publique do 01 ao 09. Para o perfil não nascer vazio, poste os três primeiros no mesmo dia e depois dois ou três por semana. O vídeo de divulgação pode sair logo depois do 03, como Reel, e ser fixado no topo do perfil.
 
 ### 01-apresentacao
 
@@ -57,11 +57,21 @@ Todos abrem no link da bio, é só clicar e testar. São demonstrações, com ma
 
 Seu cliente está no celular. E o seu negócio?
 
-Site básico por R$ 80 em pedidos feitos até 31/01/2027. Automação de WhatsApp é orçada à parte, conforme a sua rotina.
+Site básico por R$ 80 em pedidos feitos até 31/01/2027.
 
 Chame no WhatsApp: (51) 99773-8848
 
 #sapiranga #valedosinos #pequenosnegocios #marketingdigital
+
+### Vídeo: video-automacao.mp4 (Reel, no mesmo dia ou depois do 04)
+
+O mesmo cliente, a mesma mensagem, às 21:14. Muda só quem responde primeiro.
+
+Com automação, a pergunta de sempre tem resposta na hora e o pedido fica anotado para você. Também dá para automatizar lembrete de conta e resumo de planilhas.
+
+O que você repete toda semana? Conte nos comentários ou chame no WhatsApp: (51) 99773-8848. O valor depende da tarefa e é combinado antes. (Conversa ilustrativa, com nome fictício.)
+
+#automacao #whatsappbusiness #pequenosnegocios #sapiranga
 
 ### 04-automacao
 

@@ -13,7 +13,7 @@ Site de divulgação: sites, aplicativos, automações e serviços digitais. HTM
 
 ## Instagram
 
-Em `instagram/`: imagens em `posts/`, o vídeo e os textos em `legendas.md`. Para mudar uma arte, edite `fonte/posts.html` ou `fonte/video.html` e rode `node gerar-posts.js` ou `node gerar-video.js` (precisa do Playwright; o vídeo também usa o ffmpeg).
+Em `instagram/`: imagens em `posts/`, os vídeos e os textos em `legendas.md`. Para mudar uma arte, edite `fonte/posts.html` ou os arquivos `fonte/video-*.html` e rode `node gerar-posts.js` ou `node gerar-video.js divulgacao` (ou `automacao`; precisa do Playwright, e os vídeos também usam o ffmpeg).
 
 ## Contador de visitas
 

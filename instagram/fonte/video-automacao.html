@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="marca.css"><style>
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:var(--azul)}
+.cena{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+h1,.hora,.obs{position:absolute;left:80px;width:900px}h1 span{display:inline-block;white-space:pre}
+.lado h1{top:260px;font-size:124px;white-space:nowrap}
+.hora{top:410px;font-size:300px;font-variant-numeric:tabular-nums}
+.obs{top:715px;font-size:50px;font-weight:600}
+.bolha{position:absolute;font-size:50px;max-width:800px;padding:32px 44px}
+.bolha.c{max-width:none;white-space:nowrap}
+.tarefa{position:absolute;left:80px;width:900px;padding:52px 56px;border-radius:52px;background:#fff}
+.tarefa p{font-size:52px;line-height:1.3}.tarefa p span{background:linear-gradient(var(--tinta),var(--tinta)) 0 56%/0 6px no-repeat}
+.tarefa .num{font-size:88px;line-height:1;color:var(--azul);margin-top:28px;letter-spacing:-.04em}
+</style><body>
+<div class="cena" id="a" style="background:var(--azul);color:#fff"><h1 style="top:500px;font-size:176px">O mesmo cliente, sem e com automação</h1></div>
+<div class="cena lado" id="b" style="background:var(--tinta);color:#fff"><h1>Hoje</h1><div class="num hora">21:14</div><p class="obs">Você só vê a mensagem no outro dia.</p>
+<div class="bolha c" style="left:80px;top:840px;color:var(--tinta)">Oi! Vocês fazem pintura de sala?</div><div class="bolha n" style="right:100px;top:1000px">Bom dia! Fazemos, sim.</div><div class="bolha c" style="left:80px;top:1150px;color:var(--tinta)">Obrigada, mas já fechei com outro.</div></div>
+<div class="cena lado" id="c" style="background:var(--lima)"><h1>Com automação</h1><div class="num hora">21:14</div><p class="obs">A resposta sai na hora.</p>
+<div class="bolha c" style="left:80px;top:840px">Oi! Vocês fazem pintura de sala?</div><div class="bolha n" style="right:100px;top:990px">Fazemos, sim! Qual é o seu nome e o tamanho da sala?</div><div class="bolha c" style="left:80px;top:1205px">Paula, 20 m²</div>
+<div id="ped" style="position:absolute;left:80px;top:1360px;width:900px;padding:40px 48px;border-radius:44px;background:var(--tinta);color:#fff"><div class="num" style="font-size:68px">Pedido anotado</div><p style="font-size:46px;margin-top:14px">Paula, pintura de sala, 20 m²</p></div></div>
+<div class="cena" id="d" style="background:var(--claro)"><h1 style="top:260px;font-size:128px">Outras tarefas que saem da sua mão</h1>
+<div class="tarefa" id="d1" style="top:720px"><p><span>Cobrar cliente por cliente</span></p><div class="num">O lembrete sai 3 dias antes</div></div>
+<div class="tarefa" id="d2" style="top:1140px"><p><span>Somar planilhas toda segunda</span></p><div class="num">O resumo chega às 8h no e-mail</div></div></div>
+<div class="cena" id="e" style="background:var(--azul);color:#fff"><h1 style="top:420px;font-size:168px">O que você repete toda semana?</h1><p class="x" style="position:absolute;left:80px;top:1030px;font-size:58px">Conte no WhatsApp e receba um orçamento.</p><p class="num x" style="position:absolute;left:80px;top:1225px;font-size:112px;color:var(--lima)">(51) 99773-8848</p>
+<img class="x" src="../../logo/jr-solucoes-fundo-escuro.svg" style="position:absolute;left:74px;top:1400px;height:76px"></div>
+<script src="anima.js"></script><script>
+window.DUR=25;
+const C=[['#a',0],['#b',2.4],['#c',9.6],['#d',16.2],['#e',21]],hora=m=>`${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(Math.floor(m)%60).padStart(2,'0')}`;
+window.seek=t=>{cenas(C,t);
+ entra($('#a h1'),t,-.6);
+ const B=document.querySelectorAll('#b .bolha'),K=document.querySelectorAll('#c .bolha');
+ entra($('#b h1'),t,2.7);balao(B[0],t,3.4);
+ $('#b .hora').textContent=hora(1274+676*p(t,4.4,1.5,vai));sobe($('#b .obs'),t,4.6,40);
+ balao(B[1],t,6.1);balao(B[2],t,7.2);
+ entra($('#c h1'),t,9.9);balao(K[0],t,10.6);sobe($('#c .obs'),t,11.1,40);balao(K[1],t,11.2);
+ $('#c .hora').textContent=t<12.4?'21:14':'21:15';balao(K[2],t,12.4);sobe($('#ped'),t,13.4);
+ entra($('#d h1'),t,16.4);
+ [['#d1',16.9],['#d2',18.4]].forEach(([s,a])=>{sobe($(s),t,a);$(s+' span').style.backgroundSize=`${p(t,a+.6,.4)*100}% 6px`;sobe($(s+' .num'),t,a+.9,30)});
+ entra($('#e h1'),t,21.3);document.querySelectorAll('.x').forEach((x,i)=>sobe(x,t,22+i*.2));
+};seek(0);
+</script></body></html>
