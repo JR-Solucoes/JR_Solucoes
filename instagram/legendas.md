@@ -133,23 +133,23 @@ Tem outra dúvida? Escreva aqui nos comentários.
 
 ### 10-demonstracao
 
-Quanto tempo seu cliente espera por um orçamento?
+Quantas vezes por semana você faz as mesmas perguntas para montar um orçamento?
 
-Neste teste, o robô pergunta nome, cidade, medidas, material e data, faz a conta e anota o pedido. Você só confirma.
+Eu crio a automação que faz isso por você: pergunta, calcula com os seus preços e deixa o pedido anotado. Você só confirma.
 
 Quer ver funcionando? Entre no link da bio, vá até Automações e toque em "Testar um orçamento automático". Não precisa de cadastro.
 
-O exemplo é de coberturas, com marca e preços fictícios. No seu negócio, entram as suas perguntas e os seus valores.
+O exemplo é de uma empresa de coberturas, com marca e preços fictícios. No seu negócio, entram as suas perguntas e os seus valores.
 
-Trabalha com o quê? Conte nos comentários que eu digo como ficaria.
+Como você faz orçamento hoje? Conte nos comentários ou chame no WhatsApp: (51) 99773-8848
 
 #automacao #whatsappbusiness #orcamento #pequenosnegocios #sapiranga
 
 ### Vídeo: video-demonstracao.mp4 (Stories, 17 segundos)
 
-Coloque a figurinha de Link no espaço livre abaixo de "Toque e teste você mesmo".
+Coloque a figurinha de Link no espaço livre abaixo de "Quero ver funcionando".
 
 - Endereço: https://jr-solucoes.github.io/JR_Solucoes/exemplos/orcamento.html
 - Texto da figurinha: Testar agora
 
-Sem a figurinha, o "toque" não leva a lugar nenhum: não publique sem ela. Depois, guarde nos Destaques com o nome "Teste".
+Não publique sem a figurinha: é ela que leva ao teste. Depois, guarde nos Destaques com o nome "Automação".
