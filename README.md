@@ -11,6 +11,10 @@ Site de divulgação: sites, aplicativos, automações e serviços digitais. HTM
 - `logo/`: logo em SVG, PNG e PDF.
 - `exemplos/`: demonstrações de cardápio, painel e automação, com dados fictícios.
 
+## Instagram
+
+Em `instagram/`: imagens em `posts/`, o vídeo e os textos em `legendas.md`. Para mudar uma arte, edite `fonte/posts.html` ou `fonte/video.html` e rode `node gerar-posts.js` ou `node gerar-video.js` (precisa do Playwright; o vídeo também usa o ffmpeg).
+
 ## Contador de visitas
 
 Cloudflare Web Analytics, instalado antes de `</body>` em `index.html` e nas páginas de `exemplos/`. Os números ficam em dash.cloudflare.com, em Web Analytics.
