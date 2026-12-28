@@ -13,27 +13,27 @@ function precoSite(agora = new Date()) {
 const SERVICOS = {
   site: {
     nome: "Site básico",
-    oferta: () => `Faço sites de uma página com serviços, fotos, mapa e botão direto para o WhatsApp. ${precoSite()}`,
+    oferta: () => `Faço sites que apresentam o negócio de forma profissional, com serviços, fotos, preços e mapa. O cliente encontra tudo em um só lugar e chama vocês no WhatsApp com um toque, sem precisar perguntar o básico. ${precoSite()}`,
     pergunta: "Posso enviar um exemplo, sem compromisso?",
   },
   cardapio: {
     nome: "Cardápio com QR Code",
-    oferta: () => "Faço cardápio e catálogo digital: o cliente aponta a câmera para o QR Code, monta o pedido no celular e já vê o total.",
+    oferta: () => "Faço cardápio digital com QR Code: o cliente vê os produtos, monta o pedido e já sabe o total, tudo pelo celular. Vocês atendem mais rápido e mudam itens e preços sem precisar imprimir de novo.",
     pergunta: "Posso enviar um exemplo para vocês testarem?",
   },
   agenda: {
     nome: "Agendamento de horários",
-    oferta: () => "Faço agenda online: o cliente escolhe o horário pelo celular, sem aquela troca de mensagens para achar uma vaga.",
-    pergunta: "Hoje vocês marcam os horários pelo WhatsApp mesmo?",
+    oferta: () => "Faço agenda online: o cliente vê os horários livres, marca sozinho pelo celular e recebe a confirmação. Vocês não precisam parar o atendimento para responder mensagens e procurar uma vaga.",
+    pergunta: "Hoje vocês marcam os horários um por um pelo WhatsApp?",
   },
   estoque: {
     nome: "Aplicativo de estoque e vendas",
-    oferta: () => "Faço aplicativos simples para controlar estoque e vendas pelo celular, com aviso quando um produto está acabando.",
+    oferta: () => "Faço aplicativos sob medida para controlar estoque e vendas pelo celular. Cada venda dá baixa no produto, o total do dia sai somado e um aviso mostra o que está acabando, sem caderno nem conta no fim do dia.",
     pergunta: "Hoje vocês controlam isso em caderno, planilha ou sistema?",
   },
   lembretes: {
     nome: "Lembretes de pagamento",
-    oferta: () => "Faço automações que avisam o cliente pelo WhatsApp antes de a mensalidade vencer, sem ninguém precisar ficar cobrando.",
+    oferta: () => "Faço uma automação que avisa cada cliente pelo WhatsApp antes de a mensalidade vencer e mostra quem já pagou. Vocês economizam tempo e não precisam cobrar um por um.",
     pergunta: "Hoje vocês fazem esses avisos um por um?",
   },
   orcamento: {
@@ -48,17 +48,17 @@ const SERVICOS = {
   },
   planilha: {
     nome: "Planilhas e painéis",
-    oferta: () => "Faço planilhas e painéis sob medida, com vendas, despesas e metas em gráficos fáceis de ler.",
+    oferta: () => "Faço planilhas e painéis sob medida que juntam vendas, despesas e metas em uma tela só. Vocês lançam os dados, e os totais e gráficos se atualizam sozinhos, sem horas montando relatório.",
     pergunta: "Posso enviar um exemplo, sem compromisso?",
   },
   google: {
     nome: "Perfil da Empresa no Google",
-    oferta: () => "Eu organizo o Perfil da Empresa no Google, com horário, fotos, telefone e link certos para quem procura no Maps.",
-    pergunta: "Posso explicar como funciona?",
+    oferta: () => "Eu organizo o Perfil da Empresa no Google, com horário, fotos, telefone e link corretos. Quem procura vocês no Maps encontra a informação certa e já consegue ligar, chamar ou traçar a rota.",
+    pergunta: "Posso mostrar o que dá para melhorar no perfil de vocês?",
   },
   artes: {
     nome: "Artes para redes sociais",
-    oferta: () => "Faço artes para Instagram e WhatsApp: posts, promoções, avisos e tabelas de preço.",
+    oferta: () => "Faço artes profissionais para Instagram e WhatsApp, como posts, promoções, avisos e tabelas de preço. Vocês recebem tudo pronto para publicar, com a cara do negócio, sem perder tempo montando.",
     pergunta: "Posso enviar um exemplo, sem compromisso?",
   },
 };
