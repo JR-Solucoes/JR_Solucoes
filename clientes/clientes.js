@@ -119,6 +119,18 @@ function conteudoEmpresa(e, { ramo, cidade, retorno = false, aoMudar = () => {} 
 
   const links = el("div", { className: "links" }, linkSeguro(e.googleMapsUri, "Ver no Google Maps"), site === "sem" ? null : linkSeguro(e.websiteUri, "Abrir site"));
   if (e.nationalPhoneNumber) links.append(el("a", { href: "tel:" + (e.internationalPhoneNumber || e.nationalPhoneNumber).replace(/[^\d+]/g, ""), textContent: "Ligar" }));
+  if (!retorno && site !== "proprio") {
+    // Abre a pesquisa comum do Google: não usa a chave nem gasta consultas.
+    const pesquisa = `${e.displayName?.text || ""} ${cidade || ""} site`;
+    const achei = el("button", { type: "button", textContent: "Já tem site" });
+    achei.addEventListener("click", () => {
+      servico = servicoDoRamo(ramo, e.primaryType);
+      escolha.value = servico;
+      escrever();
+      achei.textContent = "Certo, troquei o serviço";
+    });
+    caixa.append(el("div", { className: "links" }, linkSeguro("https://www.google.com/search?q=" + encodeURIComponent(pesquisa.trim()), "Conferir se tem site"), achei));
+  }
   if (!retorno) {
     const outra = el("button", { type: "button", textContent: "Outra versão do texto" });
     outra.addEventListener("click", () => { versao++; escrever(); });
