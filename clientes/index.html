@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://places.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Clientes JR</title>
+<meta name="theme-color" content="#0C1038">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../logo/foto-de-perfil.png">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="clientes.css">
+</head>
+<body>
+<main>
+  <section id="tela-buscar">
+    <form id="busca" class="busca">
+      <h1>Buscar clientes</h1>
+      <label>Ramo
+        <input name="ramo" list="ramos" required maxlength="80" autocomplete="off" placeholder="Ex.: barbearia">
+      </label>
+      <datalist id="ramos"><option>Barbearia<option>Salão de beleza<option>Restaurante<option>Pizzaria<option>Padaria<option>Loja de roupas<option>Pet shop<option>Oficina mecânica<option>Clínica odontológica<option>Academia<option>Pintor<option>Contabilidade</datalist>
+      <div class="dupla">
+        <label>Cidade ou bairro <input name="cidade" required maxlength="80" autocomplete="off"></label>
+        <label>Quantas <input name="qtd" type="number" inputmode="numeric" min="1" max="60" required></label>
+      </div>
+      <button class="botao">Buscar empresas</button>
+    </form>
+    <p id="aviso-busca" class="aviso" role="status"></p>
+    <div id="resultados"></div>
+    <button id="mais-resultados" class="botao claro largo" hidden>Mostrar mais</button>
+    <p class="fonte" id="fonte-busca" hidden>Dados das empresas: <span translate="no">Google Maps</span></p>
+  </section>
+
+  <section id="tela-contatos" hidden>
+    <h1>Contatos</h1>
+    <div id="filtros" class="filtros" role="group" aria-label="Filtrar contatos"></div>
+    <p id="aviso-contatos" class="aviso" role="status"></p>
+    <div id="lista-contatos"></div>
+    <button id="mais-contatos" class="botao claro largo" hidden>Mostrar mais</button>
+    <p class="fonte" id="fonte-contatos" hidden>Dados das empresas: <span translate="no">Google Maps</span></p>
+  </section>
+
+  <section id="tela-ajustes" hidden>
+    <h1>Ajustes</h1>
+    <form id="ajustes">
+      <label>Chave do Google
+        <input name="chave" type="password" autocomplete="off" spellcheck="false" placeholder="Começa com AIza">
+      </label>
+      <p class="dica">Fica guardada só neste celular. Não envie a chave para ninguém.</p>
+      <label>Como você se apresenta
+        <input name="apresentacao" maxlength="120">
+      </label>
+      <button class="botao">Salvar</button>
+      <p id="aviso-ajustes" class="aviso" role="status"></p>
+    </form>
+
+    <h2>Uso neste mês</h2>
+    <ul id="uso" class="uso"></ul>
+    <p class="dica">O app para sozinho antes de passar da faixa grátis do Google. A contagem vale para este celular.</p>
+
+    <h2>Cópia de segurança</h2>
+    <p class="dica">Os contatos ficam só neste celular. Se limpar os dados do navegador, eles somem. Guarde uma cópia de vez em quando.</p>
+    <div class="acoes">
+      <button id="exportar" class="botao claro" type="button">Salvar cópia</button>
+      <label class="botao claro">Restaurar cópia<input id="importar" type="file" accept="application/json,.json" class="oculto"></label>
+    </div>
+    <p id="aviso-copia" class="aviso" role="status"></p>
+
+    <details id="guia">
+      <summary>Como criar a chave do Google</summary>
+      <p>É mais fácil no computador. Os nomes dos botões podem mudar um pouco.</p>
+      <ol>
+        <li>Entre em <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> e crie um projeto chamado <b>Clientes JR</b>.</li>
+        <li>Em <b>Faturamento</b>, cadastre o cartão e ligue a conta ao projeto.</li>
+        <li>Em <b>APIs e serviços &gt; Biblioteca</b>, procure <b>Places API (New)</b> e toque em <b>Ativar</b>.</li>
+        <li>Em <b>APIs e serviços &gt; Credenciais</b>, escolha <b>Criar credenciais &gt; Chave de API</b>.</li>
+        <li>Na chave, em <b>Restrições de aplicativo</b>, escolha <b>Sites</b> e adicione <code>https://jr-solucoes.github.io/*</code></li>
+        <li>Em <b>Restrições de API</b>, marque só <b>Places API (New)</b> e salve.</li>
+        <li>Na página da Places API (New), abra <b>Cotas</b> e limite <b>SearchTextRequest por dia</b> a <b>30</b> e <b>GetPlaceRequest por dia</b> a <b>100</b>.</li>
+        <li>Em <b>Faturamento &gt; Orçamentos e alertas</b>, crie um alerta de valor baixo, como R$ 5.</li>
+        <li>Copie a chave, cole no campo acima e toque em <b>Salvar</b>.</li>
+      </ol>
+    </details>
+  </section>
+</main>
+<nav class="abas" aria-label="Telas">
+  <button data-tela="buscar" aria-current="page">Buscar</button>
+  <button data-tela="contatos">Contatos</button>
+  <button data-tela="ajustes">Ajustes</button>
+</nav>
+<script src="../config.js"></script>
+<script src="mensagens.js"></script>
+<script src="clientes.js"></script>
+</body>
+</html>

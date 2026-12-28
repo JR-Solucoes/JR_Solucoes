@@ -1,0 +1,340 @@
+"use strict";
+const API = "https://places.googleapis.com/v1/places";
+const CAMPOS = ["id", "displayName", "formattedAddress", "primaryType", "businessStatus", "googleMapsUri", "rating", "userRatingCount", "websiteUri", "nationalPhoneNumber", "internationalPhoneNumber"];
+// Abaixo das faixas grátis mensais do Google (1.000, 1.000 e 5.000).
+const LIMITES = { busca: 900, detalhe: 900, nome: 4500 };
+const ROTULO_USO = { busca: "Consultas de busca", detalhe: "Contatos abertos", nome: "Nomes carregados" };
+const STATUS = { conferir: "Confirmar envio", enviado: "Enviado", respondeu: "Respondeu", fechou: "Fechou", sem: "Sem interesse" };
+const DIAS_RETORNO = 3;
+const POR_VEZ = 10;
+
+const $ = (s) => document.querySelector(s);
+const ler = (k, padrao) => { try { return JSON.parse(localStorage.getItem("clientesjr:" + k)) ?? padrao; } catch { return padrao; } };
+const gravar = (k, v) => localStorage.setItem("clientesjr:" + k, JSON.stringify(v));
+
+// O Google não permite guardar os dados das empresas: só o código (id) vai para
+// o celular, junto com o que é seu (status, datas, anotações e a busca feita).
+const contatos = ler("contatos", {});
+const salvarContatos = () => gravar("contatos", contatos);
+const apresentacao = () => ler("apresentacao", "Aqui é da JR Soluções Dev, de Sapiranga/RS.");
+const memoria = new Map(); // dados do Google, só enquanto o app está aberto
+
+function el(tag, props = {}, ...filhos) {
+  const { data, ...resto } = props;
+  const e = Object.assign(document.createElement(tag), resto);
+  Object.assign(e.dataset, data);
+  e.append(...filhos.filter((f) => f != null));
+  return e;
+}
+function avisar(alvo, texto, erro = false) {
+  const p = $(alvo);
+  p.textContent = texto;
+  p.classList.toggle("erro", erro);
+}
+
+/* Google */
+const mesAtual = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}`; };
+function usoDoMes() {
+  const u = ler("uso", null);
+  return u?.mes === mesAtual() ? u : { mes: mesAtual(), busca: 0, detalhe: 0, nome: 0 };
+}
+function contar(tipo) {
+  const u = usoDoMes();
+  if (u[tipo] >= LIMITES[tipo]) throw new Error("O app parou para não passar da faixa grátis do Google neste mês. Volta a funcionar no dia 1º.");
+  u[tipo]++;
+  gravar("uso", u);
+}
+async function google(caminho, campos, corpo) {
+  const chave = ler("chave", "");
+  if (!chave) throw new Error("Falta a chave do Google. Abra Ajustes e veja como criar.");
+  contar(corpo ? "busca" : campos.length > 2 ? "detalhe" : "nome");
+  let r;
+  try {
+    r = await fetch(API + caminho, {
+      method: corpo ? "POST" : "GET",
+      headers: { "X-Goog-Api-Key": chave, "X-Goog-FieldMask": campos.join(","), ...(corpo && { "Content-Type": "application/json" }) },
+      body: corpo && JSON.stringify(corpo),
+    });
+  } catch { throw new Error("Sem conexão com o Google. Confira a internet e tente de novo."); }
+  if (r.ok) return r.json();
+  const { error = {} } = await r.json().catch(() => ({}));
+  const motivo = error.details?.find((d) => d.reason)?.reason || "";
+  if (motivo === "API_KEY_INVALID") throw new Error("O Google não reconheceu a chave. Confira em Ajustes.");
+  if (motivo === "API_KEY_HTTP_REFERRER_BLOCKED") throw new Error("A chave não aceita este site. No Google, confira a restrição de sites da chave.");
+  if (motivo === "SERVICE_DISABLED" || motivo === "API_KEY_SERVICE_BLOCKED") throw new Error("A Places API (New) não está ativa para esta chave. Confira os passos 3 e 6 do guia em Ajustes.");
+  if (motivo === "BILLING_DISABLED") throw new Error("O faturamento não está ligado ao projeto no Google. Confira o passo 2 do guia em Ajustes.");
+  if (r.status === 429) throw new Error("O limite de consultas no Google foi atingido. Tente mais tarde ou amanhã.");
+  if (r.status === 404) throw new Error("Esta empresa não está mais no Google.");
+  throw new Error(`O Google recusou o pedido (${r.status}). ${error.message || ""}`.trim());
+}
+
+/* Cartão da empresa, usado na busca e em Contatos */
+function selo(texto, classe = "") { return el("span", { className: classe, textContent: texto }); }
+function linkSeguro(url, texto) {
+  return /^https?:\/\//i.test(url || "") ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer", textContent: texto }) : null;
+}
+
+function conteudoEmpresa(e, { ramo, cidade, retorno = false, aoMudar = () => {} }) {
+  const caixa = el("div");
+  const zap = numeroZap(e);
+  const site = tipoDeSite(e.websiteUri);
+  let servico = contatos[e.id]?.servico || sugerirServico(e, ramo);
+  let versao = [...e.id].reduce((s, c) => s + c.charCodeAt(0), 0) % 3;
+
+  caixa.append(
+    el("p", { className: "dados", textContent: [e.nationalPhoneNumber || "Sem telefone", e.formattedAddress].filter(Boolean).join(" | ") }),
+    el("div", { className: "selos" },
+      site === "sem" ? selo("Sem site", "bom") : site === "rede" ? selo("Só rede social ou link", "bom") : selo("Tem site"),
+      e.rating ? selo(`Nota ${e.rating.toLocaleString("pt-BR")} (${e.userRatingCount || 0})`) : null,
+      zap?.fixo ? selo("Fixo: pode não ter WhatsApp", "alerta") : null,
+      zap ? null : selo("Sem número para WhatsApp", "alerta")));
+
+  const texto = el("textarea", { maxLength: 2000 });
+  const escolha = el("select", {}, ...Object.entries(SERVICOS).map(([id, s]) => el("option", { value: id, textContent: s.nome, selected: id === servico })));
+  const abrir = zap && el("a", { className: "botao", target: "_blank", rel: "noopener", textContent: "Abrir WhatsApp" });
+  const ligarLink = () => { if (abrir) abrir.href = `https://wa.me/${zap.numero}?text=${encodeURIComponent(texto.value)}`; };
+  const escrever = () => {
+    texto.value = retorno ? criarRetorno({ servico, apresentacao: apresentacao() }) : criarMensagem({ empresa: e, servico, apresentacao: apresentacao(), versao });
+    ligarLink();
+  };
+  texto.addEventListener("input", ligarLink);
+  escolha.addEventListener("change", () => { servico = escolha.value; escrever(); });
+
+  const copiar = el("button", { type: "button", className: "botao claro", textContent: "Copiar" });
+  copiar.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(texto.value); copiar.textContent = "Copiado"; }
+    catch { texto.select(); copiar.textContent = "Texto selecionado"; }
+    setTimeout(() => (copiar.textContent = "Copiar"), 1800);
+  });
+
+  const confere = el("div");
+  const perguntar = () => confere.replaceChildren(perguntaEnvio(e.id, retorno, () => { confere.replaceChildren(estadoAtual(e.id)); aoMudar(); }));
+  abrir?.addEventListener("click", () => {
+    const hoje = Date.now();
+    if (retorno) contatos[e.id].retornoAberto = hoje;
+    else contatos[e.id] = { ...contatos[e.id], status: contatos[e.id]?.status || "conferir", quando: contatos[e.id]?.quando || hoje, servico, ramo, cidade };
+    salvarContatos();
+    perguntar();
+  });
+
+  const links = el("div", { className: "links" }, linkSeguro(e.googleMapsUri, "Ver no Google Maps"), site === "sem" ? null : linkSeguro(e.websiteUri, "Abrir site"));
+  if (e.nationalPhoneNumber) links.append(el("a", { href: "tel:" + (e.internationalPhoneNumber || e.nationalPhoneNumber).replace(/[^\d+]/g, ""), textContent: "Ligar" }));
+  if (!retorno) {
+    const outra = el("button", { type: "button", textContent: "Outra versão do texto" });
+    outra.addEventListener("click", () => { versao++; escrever(); });
+    links.append(outra);
+    caixa.append(el("label", {}, "Serviço para oferecer", escolha));
+  }
+  caixa.append(el("label", {}, retorno ? "Segunda mensagem" : "Mensagem", texto), el("div", { className: "acoes" }, abrir, copiar), confere, links);
+  escrever();
+  return caixa;
+}
+
+function estadoAtual(id) {
+  return el("p", { className: "conferir", textContent: contatos[id] ? "Salvo em Contatos: " + STATUS[contatos[id].status] : "Certo, não ficou marcado como enviado." });
+}
+
+function perguntaEnvio(id, retorno, depois) {
+  const responder = (texto, classe, acao) => {
+    const b = el("button", { type: "button", className: "botao " + classe, textContent: texto });
+    b.addEventListener("click", () => { acao(); salvarContatos(); depois(); });
+    return b;
+  };
+  return el("div", { className: "conferir" }, "Você enviou a mensagem?", el("div", { className: "acoes" },
+    responder("Sim, enviei", "", () => {
+      if (retorno) { contatos[id].retorno = Date.now(); delete contatos[id].retornoAberto; }
+      else if (contatos[id].status === "conferir") Object.assign(contatos[id], { status: "enviado", quando: Date.now() });
+    }),
+    responder("Não enviei", "claro", () => {
+      if (retorno) delete contatos[id].retornoAberto;
+      else if (contatos[id]?.status === "conferir") delete contatos[id];
+    })));
+}
+
+/* Buscar */
+let achados = [], mostrados = 0, buscaFeita = {};
+
+function mostrarResultados(quantos) {
+  for (const e of achados.slice(mostrados, mostrados + quantos))
+    $("#resultados").append(el("article", { className: "empresa" }, el("h2", { textContent: e.displayName?.text || "Empresa sem nome" }), conteudoEmpresa(e, buscaFeita)));
+  mostrados = Math.min(mostrados + quantos, achados.length);
+  $("#mais-resultados").hidden = mostrados >= achados.length;
+  $("#mais-resultados").textContent = `Mostrar mais (${achados.length - mostrados})`;
+}
+
+const formBusca = $("#busca");
+const ultima = ler("ultima", { ramo: "", cidade: "Sapiranga, RS", qtd: 20 });
+for (const k in ultima) if (formBusca.elements[k]) formBusca.elements[k].value = ultima[k];
+
+formBusca.addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const d = new FormData(formBusca);
+  const ramo = d.get("ramo").trim(), cidade = d.get("cidade").trim(), qtd = Number(d.get("qtd"));
+  if (!ramo || !cidade) return avisar("#aviso-busca", "Preencha o ramo e a cidade.", true);
+  gravar("ultima", { ramo, cidade, qtd });
+  buscaFeita = { ramo, cidade };
+  achados = []; mostrados = 0;
+  $("#resultados").replaceChildren();
+  $("#mais-resultados").hidden = $("#fonte-busca").hidden = true;
+  const botao = formBusca.querySelector("button");
+  botao.disabled = true;
+  avisar("#aviso-busca", "Buscando no Google...");
+
+  // Lê até 60 empresas (3 consultas) para escolher as melhores.
+  const todas = new Map();
+  let falha = "", pagina;
+  try {
+    for (let i = 0; i < 3; i++) {
+      const r = await google(":searchText", [...CAMPOS.map((c) => "places." + c), "nextPageToken"],
+        { textQuery: `${ramo} em ${cidade}`, languageCode: "pt-BR", regionCode: "BR", pageSize: 20, ...(pagina && { pageToken: pagina }) });
+      for (const e of r.places || []) todas.set(e.id, e);
+      pagina = r.nextPageToken;
+      if (!pagina) break;
+    }
+  } catch (e) { falha = e.message; }
+  botao.disabled = false;
+  if (falha && !todas.size) return avisar("#aviso-busca", falha, true);
+
+  const abertas = [...todas.values()].filter((e) => !e.businessStatus || e.businessStatus === "OPERATIONAL");
+  achados = abertas.filter((e) => !contatos[e.id]).sort((a, b) => pontos(b) - pontos(a));
+  achados.forEach((e) => memoria.set(e.id, e));
+  const repetidas = abertas.length - achados.length;
+  mostrarResultados(qtd);
+  $("#fonte-busca").hidden = !achados.length;
+  let t = achados.length ? `${mostrados} ${mostrados === 1 ? "empresa" : "empresas"}, com as sem site primeiro.` : "Nenhuma empresa nova nesta busca. Tente outra cidade, um bairro ou outro nome para o ramo.";
+  if (repetidas) t += ` ${repetidas} já ${repetidas === 1 ? "está" : "estão"} em Contatos e não ${repetidas === 1 ? "aparece" : "aparecem"} aqui.`;
+  if (achados.length && achados.length < qtd) t += " O Google não trouxe mais. Para achar outras, busque por bairro.";
+  if (falha) t += " A busca parou no meio: " + falha;
+  avisar("#aviso-busca", t);
+});
+$("#mais-resultados").addEventListener("click", () => mostrarResultados(POR_VEZ));
+
+/* Contatos */
+let filtro = "retornar", contatosVisiveis = POR_VEZ, desenho = 0;
+const precisaRetorno = (c) => c.status === "enviado" && !c.retorno && Date.now() - c.quando >= DIAS_RETORNO * 864e5;
+const FILTROS = {
+  retornar: ["Chamar de novo", precisaRetorno],
+  ...Object.fromEntries(Object.entries(STATUS).map(([k, nome]) => [k, [nome, (c) => c.status === k]])),
+  todos: ["Todos", () => true],
+};
+const dia = (t) => new Date(t).toLocaleDateString("pt-BR");
+
+function desenharFiltros() {
+  const lista = Object.values(contatos);
+  $("#filtros").replaceChildren(...Object.entries(FILTROS).map(([k, [nome, regra]]) => {
+    const b = el("button", { type: "button", textContent: `${nome} (${lista.filter(regra).length})` });
+    b.setAttribute("aria-pressed", k === filtro);
+    b.addEventListener("click", () => { filtro = k; contatosVisiveis = POR_VEZ; desenharContatos(); });
+    return b;
+  }));
+}
+
+function cartaoContato(id) {
+  const c = contatos[id];
+  const titulo = el("h2", { textContent: memoria.get(id)?.displayName?.text || "Carregando nome..." });
+  const situacao = el("select", {}, ...Object.entries(STATUS).map(([k, n]) => el("option", { value: k, textContent: n, selected: k === c.status })));
+  situacao.addEventListener("change", () => { c.status = situacao.value; salvarContatos(); desenharFiltros(); });
+  const nota = el("input", { value: c.nota || "", maxLength: 300, placeholder: "Ex.: ligar na sexta" });
+  nota.addEventListener("change", () => { c.nota = nota.value.trim(); salvarContatos(); });
+  const area = el("div");
+  const datas = `${c.ramo || "Contato"} | ${c.cidade || ""} | ${dia(c.quando)}${c.retorno ? " | segunda mensagem em " + dia(c.retorno) : ""}`;
+  const cartao = el("article", { className: "empresa" }, titulo, el("p", { className: "dados", textContent: datas }));
+
+  if (c.status === "conferir" || c.retornoAberto) cartao.append(perguntaEnvio(id, !!c.retornoAberto, desenharContatos));
+
+  const abrir = el("button", { type: "button", className: "botao claro", textContent: precisaRetorno(c) ? "Preparar segunda mensagem" : "Ver telefone e mensagem" });
+  abrir.addEventListener("click", async () => {
+    abrir.disabled = true;
+    try {
+      let e = memoria.get(id);
+      if (!e?.formattedAddress) { e = { ...(await google("/" + encodeURIComponent(id) + "?languageCode=pt-BR&regionCode=BR", CAMPOS)), id }; memoria.set(id, e); }
+      titulo.textContent = e.displayName?.text || "Empresa sem nome";
+      area.replaceChildren(conteudoEmpresa(e, { ramo: c.ramo, cidade: c.cidade, retorno: precisaRetorno(c), aoMudar: desenharFiltros }));
+      abrir.hidden = true;
+    } catch (erro) { area.replaceChildren(el("p", { className: "aviso erro", textContent: erro.message })); abrir.disabled = false; }
+  });
+  const apagar = el("button", { type: "button", textContent: "Apagar contato" });
+  apagar.addEventListener("click", () => {
+    if (!confirm("Apagar este contato? A empresa poderá aparecer de novo nas buscas.")) return;
+    delete contatos[id]; salvarContatos(); desenharContatos();
+  });
+  cartao.append(el("label", {}, "Situação", situacao), el("label", {}, "Anotação", nota), el("div", { className: "acoes" }, abrir), area, el("div", { className: "links" }, apagar));
+  return { id, titulo, cartao };
+}
+
+async function desenharContatos() {
+  const vez = ++desenho;
+  desenharFiltros();
+  const ids = Object.keys(contatos).filter((id) => FILTROS[filtro][1](contatos[id])).sort((a, b) => contatos[b].quando - contatos[a].quando);
+  const cartoes = ids.slice(0, contatosVisiveis).map(cartaoContato);
+  $("#lista-contatos").replaceChildren(...cartoes.map((c) => c.cartao));
+  $("#mais-contatos").hidden = ids.length <= contatosVisiveis;
+  $("#fonte-contatos").hidden = !ids.length;
+  avisar("#aviso-contatos", ids.length ? "" : !Object.keys(contatos).length ? "Quando você abrir o WhatsApp de uma empresa, ela aparece aqui." : filtro === "retornar" ? `Ninguém para chamar de novo. Quem não responder em ${DIAS_RETORNO} dias aparece aqui.` : "Nenhum contato nesta situação.");
+  for (const { id, titulo } of cartoes) {
+    if (memoria.has(id)) continue;
+    if (vez !== desenho) return;
+    try {
+      const e = await google("/" + encodeURIComponent(id) + "?languageCode=pt-BR&regionCode=BR", ["id", "displayName"]);
+      memoria.set(id, { ...e, id });
+      titulo.textContent = e.displayName?.text || "Empresa sem nome";
+    } catch (erro) {
+      titulo.textContent = "Nome não carregado";
+      avisar("#aviso-contatos", erro.message, true);
+    }
+  }
+}
+$("#mais-contatos").addEventListener("click", () => { contatosVisiveis += POR_VEZ; desenharContatos(); });
+
+/* Ajustes */
+const formAjustes = $("#ajustes");
+function desenharAjustes() {
+  formAjustes.elements.chave.value = ler("chave", "");
+  formAjustes.elements.apresentacao.value = apresentacao();
+  $("#guia").open = !ler("chave", "");
+  const u = usoDoMes();
+  $("#uso").replaceChildren(...Object.keys(LIMITES).map((k) => el("li", {}, el("span", { textContent: ROTULO_USO[k] }), el("b", { textContent: `${u[k]} de ${LIMITES[k].toLocaleString("pt-BR")}` }))));
+}
+formAjustes.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  gravar("chave", formAjustes.elements.chave.value.trim());
+  const a = formAjustes.elements.apresentacao.value.trim();
+  if (a) gravar("apresentacao", a); else localStorage.removeItem("clientesjr:apresentacao");
+  desenharAjustes();
+  avisar("#aviso-ajustes", "Salvo.");
+});
+$("#exportar").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify({ app: "clientesjr", contatos }, null, 1)], { type: "application/json" }));
+  el("a", { href: url, download: `contatos-jr-${new Date().toISOString().slice(0, 10)}.json` }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  avisar("#aviso-copia", "Cópia salva nos downloads. A chave do Google não vai junto.");
+});
+$("#importar").addEventListener("change", async (ev) => {
+  const arquivo = ev.target.files[0];
+  if (!arquivo) return;
+  try {
+    const c = JSON.parse(await arquivo.text());
+    if (c.app !== "clientesjr" || typeof c.contatos !== "object" || !c.contatos) throw 0;
+    const validos = Object.entries(c.contatos).filter(([, v]) => v && STATUS[v.status] && Number.isFinite(v.quando) && (!v.servico || Object.hasOwn(SERVICOS, v.servico)));
+    let novos = 0;
+    for (const [id, v] of validos) if (!Object.hasOwn(contatos, id)) { contatos[id] = v; novos++; }
+    salvarContatos();
+    avisar("#aviso-copia", `Contatos restaurados: ${novos}. Os que já estavam no celular não mudaram.`);
+  } catch { avisar("#aviso-copia", "Este arquivo não é uma cópia do app.", true); }
+  ev.target.value = "";
+});
+
+/* Telas */
+function irPara(tela) {
+  for (const b of document.querySelectorAll(".abas button")) {
+    const ativa = b.dataset.tela === tela;
+    ativa ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+    $("#tela-" + b.dataset.tela).hidden = !ativa;
+  }
+  if (tela === "contatos") desenharContatos();
+  if (tela === "ajustes") desenharAjustes();
+  scrollTo(0, 0);
+}
+document.querySelector(".abas").addEventListener("click", (ev) => { const t = ev.target.dataset.tela; if (t) irPara(t); });
+navigator.storage?.persist?.();
+if (!ler("chave", "")) irPara("ajustes");

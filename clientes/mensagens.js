@@ -1,0 +1,134 @@
+// Regras do app: qual serviço oferecer e o que escrever. Mude os textos aqui.
+const normal = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/_/g, " ");
+
+// Até o último dia da promoção (config.js) a mensagem cita R$ 80; depois, R$ 250.
+function precoSite(agora = new Date()) {
+  const [a, m, d] = CONFIG.fimPromocao.split("-");
+  return agora <= new Date(`${CONFIG.fimPromocao}T23:59:59-03:00`)
+    ? `O site básico está por R$ 80 em pedidos feitos até ${d}/${m}/${a}.`
+    : "O site básico custa R$ 250.";
+}
+
+// oferta: segunda parte da primeira mensagem. pergunta: como ela termina.
+const SERVICOS = {
+  site: {
+    nome: "Site básico",
+    oferta: () => `Faço sites de uma página com serviços, fotos, mapa e botão direto para o WhatsApp. ${precoSite()}`,
+    pergunta: "Posso mandar um exemplo para vocês verem?",
+  },
+  cardapio: {
+    nome: "Cardápio com QR Code",
+    oferta: () => "Faço cardápio e catálogo digital: o cliente aponta a câmera para o QR Code, monta o pedido no celular e já vê o total.",
+    pergunta: "Posso mandar um exemplo para vocês testarem?",
+  },
+  agenda: {
+    nome: "Agendamento de horários",
+    oferta: () => "Faço agenda online: o cliente escolhe o horário pelo celular, sem aquela troca de mensagens para achar uma vaga.",
+    pergunta: "Hoje vocês marcam os horários pelo WhatsApp mesmo?",
+  },
+  estoque: {
+    nome: "Aplicativo de estoque e vendas",
+    oferta: () => "Faço aplicativos simples para controlar estoque e vendas pelo celular, com aviso quando um produto está acabando.",
+    pergunta: "Hoje vocês controlam isso em caderno, planilha ou sistema?",
+  },
+  lembretes: {
+    nome: "Lembretes de pagamento",
+    oferta: () => "Faço automações que avisam o cliente pelo WhatsApp antes de a mensalidade vencer, sem ninguém precisar ficar cobrando.",
+    pergunta: "Hoje vocês fazem esses avisos um por um?",
+  },
+  orcamento: {
+    nome: "Pedido de orçamento pelo WhatsApp",
+    oferta: () => "Faço formulários de orçamento: o cliente preenche o que precisa e o pedido chega organizado no WhatsApp de vocês.",
+    pergunta: "Posso mostrar como funciona?",
+  },
+  respostas: {
+    nome: "Respostas automáticas no WhatsApp",
+    oferta: () => "Faço automações de WhatsApp que respondem as perguntas de sempre e anotam o pedido do cliente, até fora do horário.",
+    pergunta: "Posso mostrar como funciona?",
+  },
+  planilha: {
+    nome: "Planilhas e painéis",
+    oferta: () => "Faço planilhas e painéis sob medida, com vendas, despesas e metas em gráficos fáceis de ler.",
+    pergunta: "Posso mandar um exemplo para vocês verem?",
+  },
+  google: {
+    nome: "Perfil da Empresa no Google",
+    oferta: () => "Eu organizo o Perfil da Empresa no Google, com horário, fotos, telefone e link certos para quem procura no Maps.",
+    pergunta: "Posso explicar como funciona?",
+  },
+  artes: {
+    nome: "Artes para redes sociais",
+    oferta: () => "Faço artes para Instagram e WhatsApp: posts, promoções, avisos e tabelas de preço.",
+    pergunta: "Posso mandar um exemplo para vocês verem?",
+  },
+};
+
+// Primeiro ramo que combinar vence. Vale para empresas que já têm site.
+const RAMOS = [
+  [/auto ?pecas|loja|store|shop(?!.*pet)|boutique|mercad|market|farmac|pharmacy|papelaria|otica|calcad|roupa|moveis|ferragem|material de construcao|agropecuaria|floricultura|joalheria/, "estoque", /pet ?shop|pet store|barber|coffee/],
+  [/restaurante?|pizz|lanch|hamburg|burger|padaria|bakery|confeitaria|doceria|sorvet|acai|cafe|coffee|bares|\bbar\b|churrasc|sushi|marmit|comida|food|bistro|pastel|gastro/, "cardapio"],
+  [/barbe|barber|salao|cabel|hair|beleza|beauty|estetic|manicure|unha|nail|spa\b|massag|depila|tatua|tattoo|clinic|dent|odonto|medic|doctor|psicolog|fisio|nutri|veterin|\bpet|oficina|mecanic|car repair|lava ?(jato|car)|car wash|otorrino|quadra/, "agenda"],
+  [/academia|gym|fitness|escola|school|curso|crossfit|pilates|yoga|danca|idioma|creche|condominio|provedor/, "lembretes"],
+  [/pint(or|ura)|pedreir|constru|eletric|encan|hidraul|marcen|serralh|vidrac|gesso|telhad|reforma|jardin|mudanca|frete|grafica|evento|buffet|fotograf|dedetiz|refrigera|ar condicionado|limpeza/, "orcamento"],
+  [/contab|contador|account|escritorio financeiro|transportadora|distribuidora|industria|fabrica/, "planilha"],
+];
+
+function servicoDoRamo(ramo, tipoGoogle) {
+  for (const texto of [normal(ramo), normal(tipoGoogle)])
+    for (const [regra, servico, exceto] of RAMOS)
+      if (texto && regra.test(texto) && !(exceto && exceto.test(texto))) return servico;
+  return "respostas";
+}
+
+const REDES = /(^|\.)(instagram|facebook|fb|linktr|linktree|wa|whatsapp|tiktok|ifood|beacons|bio|goomer|anota|youtube|x|twitter)\.(com|com\.br|ee|me|link|ai|app|net)$/;
+
+// "sem" site, só "rede" social ou site "proprio"
+function tipoDeSite(url) {
+  if (!url) return "sem";
+  try { return REDES.test(new URL(url).hostname) ? "rede" : "proprio"; } catch { return "sem"; }
+}
+
+// Número para o wa.me. fixo: true quando não é celular, que pode não ter WhatsApp.
+function numeroZap(empresa) {
+  const site = empresa.websiteUri || "";
+  if (/(wa\.me|whatsapp\.com)\//.test(site)) {
+    const achado = site.match(/(?:wa\.me\/|phone=)\+?(55\d{10,11})(?!\d)/);
+    if (achado) return { numero: achado[1], fixo: false };
+  }
+  const n = (empresa.internationalPhoneNumber || "").replace(/\D/g, "");
+  if (/^55[1-9]\d9\d{8}$/.test(n)) return { numero: n, fixo: false };
+  if (/^55[1-9]\d[2-5]\d{7}$/.test(n)) return { numero: n, fixo: true };
+  return null;
+}
+
+function sugerirServico(empresa, ramo) {
+  return tipoDeSite(empresa.websiteUri) === "proprio" ? servicoDoRamo(ramo, empresa.primaryType) : "site";
+}
+
+function criarMensagem({ empresa, servico, apresentacao, versao = 0 }) {
+  const nome = empresa.displayName?.text || "a empresa de vocês";
+  const s = SERVICOS[servico];
+  const site = tipoDeSite(empresa.websiteUri);
+  let gancho = [
+    `Encontrei o perfil de vocês no Google (${nome}).`,
+    `Vi ${nome} no Google Maps e quis fazer contato.`,
+    `Estava procurando empresas do ramo e cheguei em ${nome}.`,
+  ][versao % 3];
+  if (servico === "site" && site === "sem") gancho += " Não achei um site no perfil.";
+  if (servico === "site" && site === "rede") gancho += " Vi que o link do perfil não leva para um site próprio.";
+  const ola = ["Olá!", "Oi, tudo bem?", "Olá, tudo bem?"][versao % 3];
+  return `${ola} ${apresentacao}\n\n${gancho}\n\n${s.oferta()}\n\n${s.pergunta} Se não tiver interesse, é só avisar que não chamo mais.`;
+}
+
+function criarRetorno({ servico, apresentacao }) {
+  const s = SERVICOS[servico] || SERVICOS.site;
+  return `Olá! ${apresentacao}\n\nMandei uma mensagem há alguns dias sobre ${s.nome.replace(/^./, (l) => l.toLowerCase())} e queria saber se faz sentido para vocês.\n\nSe quiser, mando um exemplo sem compromisso. Se não for o momento, tudo bem, não chamo mais.`;
+}
+
+// Sem site primeiro; depois quem tem celular e melhor avaliação.
+function pontos(e) {
+  const zap = numeroZap(e);
+  const site = { sem: 200, rede: 150, proprio: 0 }[tipoDeSite(e.websiteUri)];
+  const contato = zap ? (zap.fixo ? 0 : 40) : -1000;
+  return site + contato + (e.rating || 0) * Math.log10(1 + (e.userRatingCount || 0));
+}

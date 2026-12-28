@@ -11,6 +11,14 @@ Site de divulgação: sites, aplicativos, automações e serviços digitais. HTM
 - `logo/`: logo em SVG, PNG e PDF.
 - `exemplos/`: demonstrações de cardápio, painel e automação, com dados fictícios.
 
+## Aplicativo Clientes JR
+
+Pasta `clientes/`: busca empresas no Google (Places API), sugere um serviço e prepara a mensagem de WhatsApp. Não tem servidor nem contador de visitas.
+
+- `clientes/mensagens.js`: textos das mensagens e qual serviço combina com cada ramo. O preço do site segue a data de `config.js`.
+- `clientes/clientes.js`: busca, contatos e limites de uso.
+- A chave do Google e os contatos ficam só no celular. Nunca coloque a chave neste repositório, que é público.
+
 ## Contador de visitas
 
 Cloudflare Web Analytics, instalado antes de `</body>` em `index.html` e nas páginas de `exemplos/`. Os números ficam em dash.cloudflare.com, em Web Analytics.

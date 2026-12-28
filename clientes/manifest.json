@@ -1,0 +1,13 @@
+{
+  "name": "Clientes JR",
+  "short_name": "Clientes JR",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0C1038",
+  "icons": [
+    { "src": "../logo/foto-de-perfil.png", "sizes": "1080x1080", "type": "image/png" }
+  ]
+}
