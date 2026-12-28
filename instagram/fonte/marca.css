@@ -1,0 +1,11 @@
+@font-face{font-family:Funnel;src:url(../../fonts/funnel.woff2);font-weight:300 800}
+@font-face{font-family:Figtree;src:url(../../fonts/figtree.woff2);font-weight:300 900}
+:root{--azul:#2536F5;--lima:#D2F94C;--tinta:#0C1038;--claro:#E8ECFF}
+*{box-sizing:border-box;margin:0}
+body{font:500 36px/1.35 Figtree;color:var(--tinta)}
+h1,.num{font-family:Funnel;font-weight:700;letter-spacing:-.045em;line-height:.95}
+.fone{position:absolute;border-radius:74px;border:16px solid #05071c;background:#05071c;overflow:hidden;box-shadow:0 40px 90px rgb(5 7 28/.35)}
+.fone img{display:block;width:100%;border-radius:58px}
+.bolha{width:fit-content;max-width:760px;padding:26px 36px;border-radius:40px;font-size:42px;line-height:1.25}
+.bolha.c{background:#fff;border-bottom-left-radius:8px}
+.bolha.n{background:var(--azul);color:#fff;border-bottom-right-radius:8px;margin-left:auto}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamento automático (demonstração) | JR Soluções Dev</title><meta name="robots" content="noindex">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="demo.css">
+<style>
+.dois{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;margin-top:32px;align-items:start}
+.zap{display:flex;flex-direction:column;height:min(700px,82vh);height:min(700px,82dvh);min-height:480px;border-radius:24px;overflow:hidden;background:#EFEAE2;color:#111B21}
+.topo{display:flex;align-items:center;gap:12px;padding:9px 8px 9px 16px;background:#008069;color:#fff}
+.topo div{flex:1;min-width:0}.topo h2{font:600 1.0625rem/1.3 system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:0}.topo p{font-size:.85rem;line-height:1.3}
+.foto{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#D9FDD3;color:#00594A;font-weight:700}
+.topo button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}.topo button:hover{background:#00594A}
+.topo :focus-visible{outline-color:#fff;outline-offset:-3px}.zap #log:focus-visible{outline-color:#008069;outline-offset:-3px}
+#log{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:3px;overscroll-behavior:contain}
+.b{position:relative;max-width:85%;margin-top:7px;padding:7px 10px 8px;border-radius:0 10px 10px;box-shadow:0 1px 1px rgb(17 27 33/.14);overflow-wrap:anywhere;font-size:1rem;line-height:1.4}
+.b::before{content:"";position:absolute;top:0;left:-7px;width:8px;height:10px;background:inherit;clip-path:polygon(0 0,100% 0,100% 100%)}
+.b.n{align-self:flex-start;background:#fff}.b.c{align-self:flex-end;border-radius:10px 0 10px 10px;background:#D9FDD3}.b.c::before{left:auto;right:-7px;clip-path:polygon(0 0,100% 0,0 100%)}
+.h{float:right;margin:7px 0 -4px 10px;font-size:.72rem;color:#5B686F;white-space:nowrap}.h svg{width:16px;height:11px;margin-left:3px;vertical-align:-1px}
+.b strong{display:block;font-size:1.5rem;line-height:1.2;margin:4px 0 8px}
+.b dl{min-width:min(290px,60vw)}.b dl div{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-top:1px solid #E4E6E7}.b dd{margin:0;font-weight:700;white-space:nowrap}
+.b .obs{margin-top:8px}
+.pts{display:flex;gap:5px;padding:14px}.pts i{width:7px;height:7px;border-radius:50%;background:#5B686F;animation:p 1s infinite}.pts i:nth-child(2){animation-delay:.15s}.pts i:nth-child(3){animation-delay:.3s}
+@keyframes p{50%{opacity:.25}}
+#op{display:grid;gap:3px;width:85%}#op:empty{display:none}
+#op button{min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:#fff;color:#007A64;box-shadow:0 1px 1px rgb(17 27 33/.14);font-weight:700;cursor:pointer}#op button:hover{background:#F3FBF1}#op :focus-visible,#f :focus-visible{outline-color:#008069}
+#f{display:flex;gap:8px;padding:8px 10px}
+#f input{flex:1;min-width:0;min-height:46px;padding:0 18px;border:0;border-radius:99px;background:#fff}
+#f button{display:grid;place-items:center;flex:none;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#008069;cursor:pointer}#f button:hover{background:#00594A}
+.dono h2{font-size:1.5rem}.dono h2:not(:first-child){margin-top:36px}.dono>p{margin-top:6px;color:var(--suave)}
+.preco{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--linha)}.preco label{flex:1}
+.preco input{width:104px;min-height:44px;padding:0 12px;border:1px solid #8492A8;border-radius:10px;text-align:right;font-weight:700}
+.preco input:invalid{border:2px solid #B3261E}
+#pedidos li{margin-top:12px;padding:16px 20px;border-radius:16px;background:var(--verde-claro)}#pedidos b{display:flex;justify-content:space-between;gap:12px;font-size:1.1rem}#pedidos b span{overflow-wrap:anywhere}#pedidos b span:last-child{white-space:nowrap}
+@media(max-width:860px){.dois{grid-template-columns:1fr;gap:40px}}
+@media(prefers-reduced-motion:reduce){.pts i{animation:none}}
+</style></head><body>
+<div class="faixa"><div class="largura"><span>Demonstração com marca e preços fictícios. Nada é enviado nem salvo.</span><a href="../index.html#automacoes">Voltar para JR Soluções Dev</a></div></div>
+<main class="largura"><h1>Orçamento de cobertura, sem esperar resposta</h1><p class="sub">Converse como se você fosse o cliente. O atendimento pergunta, faz a conta e deixa o pedido anotado para o dono.</p>
+<div class="dois">
+<section class="zap" aria-label="Conversa"><div class="topo"><span class="foto" aria-hidden="true">C</span><div><h2>Coberturas do Vale</h2><p id="online">online</p></div><button id="novo" type="button" aria-label="Recomeçar conversa" title="Recomeçar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 3.5v5h5"/></svg></button></div>
+<div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Mensagens"><div id="op"></div></div>
+<form id="f" autocomplete="off"><input id="txt" aria-label="Sua mensagem" placeholder="Mensagem" maxlength="120" enterkeyhint="send"><button aria-label="Enviar"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 20.5 21.5 12 3 3.5V10l12 2-12 2z"/></svg></button></form></section>
+<section class="dono" aria-label="O que o dono vê"><h2>Pedidos anotados</h2><p id="vazio">Feche um orçamento na conversa e ele aparece aqui, para o dono confirmar.</p><ul id="pedidos"></ul>
+<h2>Tabela de preços</h2><p>O dono muda aqui e o próximo orçamento já sai com o valor novo.</p><div id="precos"></div></section>
+</div></main>
+<script>
+// Valores de exemplo, em reais. Troque pelos reais do negócio.
+const PRECOS={
+  policarbonato:["Policarbonato, por m²",260],aluzinco:["Aluzinco, por m²",190],forro:["Aluzinco com forro, por m²",290],
+  pilar:["Pilar, cada",320],esmalte:["Tinta esmalte, por m²",25],epoxi:["Tinta epóxi, por m²",45],km:["Deslocamento, por km",5]};
+// Distância aproximada até a empresa, em km (só ida). Cidade fora da lista: o atendimento pergunta.
+const CIDADES={"Sapiranga":3,"Campo Bom":10,"Araricá":8,"Nova Hartz":12,"Dois Irmãos":18,"Parobé":18,"Novo Hamburgo":20,"Taquara":25,"Ivoti":25,"Estância Velha":25,"São Leopoldo":28,"Igrejinha":33,"Canoas":45,"Porto Alegre":60};
+const MATERIAL={policarbonato:"Policarbonato",aluzinco:"Aluzinco",forro:"Aluzinco com forro"},TINTA={esmalte:"Esmalte",epoxi:"Epóxi"};
+const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+
+const $=i=>document.getElementById(i),reais=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),num=v=>v.toLocaleString("pt-BR",{maximumFractionDigits:2});
+const limpo=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const numeros=s=>(s.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>+x.replace(",","."));
+const POR_EXTENSO=["zero","um","dois","tres","quatro","cinco","seis","sete","oito","nove","dez"];
+
+function lerData(s){s=limpo(s);const hoje=new Date();hoje.setHours(0,0,0,0);let d,m,a;
+  let r=s.match(/(\d{1,2})\s*[\/.-]\s*(\d{1,2})(?:\s*[\/.-]\s*(\d{4}|\d{2}))?/);
+  if(r){d=+r[1];m=+r[2]-1;a=r[3]&&(+r[3]<100?2000+ +r[3]:+r[3])}
+  else{r=s.match(/(\d{1,2})\s*(?:de\s*)?([a-z]{3,})(?:\s*(?:de\s*)?(\d{4}))?/);if(!r)return null;d=+r[1];m=MESES.findIndex(x=>limpo(x).startsWith(r[2].slice(0,3)));a=r[3]&&+r[3]}
+  if(m<0||m>11)return null;let dt=new Date(a||hoje.getFullYear(),m,d);if(!a&&dt<hoje)dt=new Date(hoje.getFullYear()+1,m,d);
+  return dt.getMonth()!==m||dt.getDate()!==d||dt<hoje?null:`${d} de ${MESES[m]} de ${dt.getFullYear()}`}
+
+const ENTORNO = new Set("oi oie ola opa e ai bom boa dia tarde noite tudo bem o a os as no na em de do da um uma meu minha nome eh me chamo eu sou moro fico aqui cidade obra servico fica vai ser seria para pra rs sc pr sp".split(" "));
+// Separa nome e cidade escritos juntos: "Marcos, Novo Hamburgo", "sou de Canoas, meu nome é Ana" ou só um dos dois.
+function lerInicio(s, cidades) {
+  s = s.normalize("NFC").trim();
+  const r = {}, plano = limpo(s);
+  for (const c of Object.keys(cidades).sort((a, b) => b.length - a.length)) {
+    const i = ` ${plano} `.replace(/[^a-z0-9]/g, " ").indexOf(` ${limpo(c)} `);
+    if (i < 0 || plano.length !== s.length) continue;
+    r.cidade = c; r.km = cidades[c]; s = s.slice(0, i) + "," + s.slice(i + c.length);
+    break;
+  }
+  const partes = s.split(/[,;.!?\n\/]|\s[-–]\s|\s(?:em|(?:sou|aqui) d[eo]|cidade)\s/i).map(p => {
+    const t = p.split(/\s+/).filter(Boolean), sobra = x => ENTORNO.has(limpo(x));
+    while (t.length && sobra(t[0])) t.shift();
+    while (t.length && sobra(t.at(-1))) t.pop();
+    return t.join(" ");
+  }).filter(p => /\p{L}{2}/u.test(p) && !/\d/.test(p) && !/orcamento|preco|valor|quanto|cobertura/.test(limpo(p)));
+  if (partes[0]) r.nome = partes[0].slice(0, 40).replace(/(^|\s)\p{L}/gu, l => l.toUpperCase()).replace(/ (D[aeo]s?|E)(?= )/g, l => l.toLowerCase());
+  if (!r.cidade && partes[1]) r.cidade = partes[1].slice(0, 40);
+  return r;
+}
+
+// Cada passo: a pergunta, os botões e como entender a resposta. ler() devolve um texto quando precisa perguntar de novo.
+const PASSOS={
+  nome:{campo:"Nome",p:()=>"Qual é o seu nome e em qual cidade você precisa do serviço?",ler(s){const r=lerInicio(s,CIDADES);if(r.cidade&&(r.nome||r.km)){d.cidade=r.cidade;d.km=r.km??null}
+    if(!r.nome)return r.cidade?`Certo, ${d.cidade}! E qual é o seu nome?`:d.cidade?"Não entendi o nome. Pode escrever de novo?":"Para começar, me diga o seu nome e a cidade. Exemplo: Marcos, Novo Hamburgo";
+    d.nome=r.nome;if(d.cidade){antes=`Prazer, ${d.nome.split(" ")[0]}! `;prox=d.km?"medidas":"km"}}},
+  cidade:{campo:"Cidade",p:()=>`Prazer, ${d.nome.split(" ")[0]}! Em qual cidade vai ser a obra?`,op:["Sapiranga","Novo Hamburgo","Campo Bom"],ler(s){const l=limpo(s),c=Object.keys(CIDADES).find(c=>l.includes(limpo(c)));if(c){d.cidade=c;d.km=CIDADES[c];return}
+    if(!/\p{L}{3}/u.test(s))return "Não entendi a cidade. Pode escrever o nome dela?";d.cidade=s.replace(/^(em|de|moro em|sou de)\s+/i,"").slice(0,40);d.km=null}},
+  km:{p:()=>`Ainda não tenho ${d.cidade} na minha lista. Quantos quilômetros fica de Sapiranga, mais ou menos?`,ler(s){const n=numeros(s)[0];if(!(n>=1&&n<=500))return "Preciso de um número entre 1 e 500. Exemplo: 40";d.km=n}},
+  medidas:{campo:"Medidas",p:()=>"Quais são as medidas, em metros? Largura e comprimento. Exemplo: 4 x 6",ler(s){let n=numeros(s);if(largura&&n.length===1)n=[largura,n[0]];
+    if(n.length===1&&n[0]>=1&&n[0]<=30){largura=n[0];return `Certo, ${num(n[0])} m de largura. E o comprimento?`}
+    if(n.length!==2)return "Preciso de duas medidas, em metros. Exemplo: 4 x 6";
+    if(n.some(x=>x<1||x>30)){largura=0;return "Consigo calcular de 1 a 30 metros em cada lado. Pode conferir as medidas? Exemplo: 4 x 6"}
+    [d.larg,d.comp]=n;largura=0}},
+  pilares:{campo:"Pilares",p:()=>`Fica com ${num(d.larg*d.comp)} m². Quantos pilares?`,op:["2","4","6"],ler(s){let n=numeros(s)[0];if(n===undefined){const i=limpo(s).split(/\W+/).map(w=>POR_EXTENSO.indexOf(w)).find(i=>i>=0);n=i}
+    if(!Number.isInteger(n)||n<2||n>30)return "Preciso de um número inteiro, de 2 a 30 pilares.";d.pil=n}},
+  material:{campo:"Material",p:()=>"Qual material no telhado?",op:Object.values(MATERIAL),ler(s){const l=limpo(s);d.mat=/forro/.test(l)?"forro":/alu|zinco/.test(l)?"aluzinco":/poli/.test(l)?"policarbonato":d.mat;if(!/forro|alu|zinco|poli/.test(l))return "Trabalhamos com estas três opções. Qual você prefere?"}},
+  tinta:{campo:"Tinta",p:()=>"Qual tinta na estrutura?",op:Object.values(TINTA),ler(s){const l=limpo(s);if(!/esm|epo/.test(l))return "Pode ser esmalte ou epóxi. Qual você prefere?";d.tinta=/epo/.test(l)?"epoxi":"esmalte"}},
+  data:{campo:"Data",p:()=>"Para qual data você precisa? Exemplo: 20/01",op:["Sem data definida"],ler(s){if(/sem|nao sei|qualquer|tanto faz|definid/.test(limpo(s))){d.data="sem data definida";return}const x=lerData(s);if(!x)return "Não consegui usar essa data. Escreva um dia que ainda não passou, como 20/01.";d.data=x}},
+  fechar:{p:()=>null,op:["Pode fechar","Mudar algo","Agora não"],ler(s){const l=limpo(s);if(/mud|troc|alter|corrig/.test(l)){prox="mudar";return}
+    if(/nao|depois|pensar|caro/.test(l)){prox="fim";fala(`Sem problema, ${d.nome.split(" ")[0]}. O orçamento fica guardado; é só chamar quando quiser.`);return}
+    if(/fech|sim|pode|ok|quero|aceito|bora|vamos/.test(l)){anotar();prox="fim";fala(`Combinado, ${d.nome.split(" ")[0]}! Seu pedido foi anotado. O responsável vai confirmar com você a visita para conferir as medidas.`);return}
+    return "Posso anotar o pedido?"}},
+  mudar:{p:()=>"O que você quer mudar?",op:["Cidade","Medidas","Pilares","Material","Tinta","Data"],ler(s){const l=limpo(s),k=["cidade","medidas","pilares","material","tinta","data"].find(k=>l.includes(k.slice(0,5)));if(!k)return "Escolha uma das opções abaixo.";prox=k;editando=true}},
+  fim:{p:()=>null,op:["Fazer outro orçamento"],ler(){recomecar();return false}}
+};
+const ORDEM=["nome","cidade","medidas","pilares","material","tinta","data"];
+let d,passo,antes="",prox,largura,editando,fila,vez=0,total;
+
+function conta(){const v=k=>PRECOS[k][1],m2=d.larg*d.comp;const itens=[[`${MATERIAL[d.mat]}, ${num(m2)} m²`,m2*v(d.mat)],[`${d.pil} pilares`,d.pil*v("pilar")],[`Tinta ${TINTA[d.tinta].toLowerCase()}`,m2*v(d.tinta)],[`Deslocamento, ${num(d.km*2)} km ida e volta`,d.km*2*v("km")]].map(([n,x])=>[n,Math.round(x*100)/100]);
+  return{itens,total:itens.reduce((s,i)=>s+i[1],0)}}
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const TIQUES='<svg viewBox="0 0 16 11" fill="none" stroke="#1E8FC4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 6 3 3 6-7M7 9l6-7"/></svg>';
+const por=e=>{if(!e.classList.contains("pts")){const h=el("span","h",new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}));if(e.classList.contains("c"))h.insertAdjacentHTML("beforeend",TIQUES);(e.querySelector(".obs")||e).append(h)}$("log").insertBefore(e,$("op"));$("log").scrollTop=$("log").scrollHeight};
+function orcamento(){const c=conta();total=c.total;const b=el("div","b n","Pronto! A estimativa ficou em:");b.append(el("strong","",reais(total)));const dl=el("dl");for(const[n,v]of c.itens){const l=el("div");l.append(el("dt","",n),el("dd","",reais(v)));dl.append(l)}
+  b.append(dl,el("p","obs","Valor sujeito à visita técnica. Posso anotar o pedido?"));return b}
+function fala(x){fila.push(x)}
+function soltar(){const minha=vez;$("op").replaceChildren();$("online").textContent=fila.length?"digitando...":"online";if(!fila.length){botoes();return}
+  const p=el("div","b n pts");p.setAttribute("aria-hidden","true");p.append(el("i"),el("i"),el("i"));por(p);
+  setTimeout(()=>{if(minha!==vez)return;p.remove();const x=fila.shift();por(typeof x==="string"?el("div","b n",x):x);soltar()},650)}
+function botoes(){for(const o of PASSOS[passo].op||[]){const b=el("button","",o);b.type="button";b.onclick=()=>responder(o);$("op").append(b)}$("log").scrollTop=$("log").scrollHeight}
+function ir(k){passo=k;if(k==="fechar")fala(orcamento());else{const p=PASSOS[k].p();if(p)fala(antes+p)}antes=""}
+function responder(s){s=s.trim();if(!s||fila.length)return;por(el("div","b c",s));prox=null;const erro=PASSOS[passo].ler(s);if(erro===false)return;
+  if(erro)fala(erro);else if(prox)ir(prox);
+  else if(passo==="cidade"&&d.km===null)ir("km");
+  else if(editando){editando=false;ir("fechar")}
+  else{const i=ORDEM.indexOf(passo==="km"?"cidade":passo);ir(ORDEM[i+1]||"fechar")}
+  soltar()}
+function anotar(){$("vazio").hidden=true;const li=el("li"),b=el("b");b.append(el("span","",d.nome),el("span","",reais(total)));
+  li.append(b,el("p","",`${d.cidade}, ${d.data}`),el("p","",`${MATERIAL[d.mat]}, ${num(d.larg)} x ${num(d.comp)} m, ${d.pil} pilares, tinta ${TINTA[d.tinta].toLowerCase()}`));$("pedidos").prepend(li)}
+function recomecar(){vez++;d={};largura=0;editando=false;fila=[];$("log").replaceChildren($("op"));fala("Olá! Aqui é da Coberturas do Vale. Vou fazer algumas perguntas e já calculo a sua cobertura.");ir("nome");soltar()}
+
+for(const[k,[n,v]]of Object.entries(PRECOS)){const l=el("div","preco"),r=el("label","",n),i=el("input");i.id="p-"+k;r.htmlFor=i.id;Object.assign(i,{type:"number",min:0,max:99999,step:"any",required:true,value:v,inputMode:"decimal"});i.oninput=()=>{if(i.checkValidity())PRECOS[k][1]=+i.value};i.onblur=()=>{if(!i.checkValidity())i.value=PRECOS[k][1]};l.append(r,el("span","","R$"),i);$("precos").append(l)}
+$("f").onsubmit=e=>{e.preventDefault();if(fila.length)return;const s=$("txt").value;$("txt").value="";responder(s)};
+$("novo").onclick=recomecar;recomecar();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b80daadeba8140079448a4d7ef35f409"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

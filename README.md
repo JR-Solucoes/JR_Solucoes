@@ -9,7 +9,11 @@ Site de divulgação: sites, aplicativos, automações e serviços digitais. HTM
 - `style.css`: visual da página principal; as cores ficam na primeira linha.
 - `base.css`: visual das páginas de `exemplos/`.
 - `logo/`: logo em SVG, PNG e PDF.
-- `exemplos/`: demonstrações de cardápio, painel e automação, com dados fictícios.
+- `exemplos/`: demonstrações de cardápio, painel, cobrança (`automacao.html`) e orçamento de cobertura (`orcamento.html`), com dados fictícios. Os preços e as distâncias do orçamento ficam no começo do script da página.
+
+## Instagram
+
+Em `instagram/`: imagens em `posts/`, os vídeos e os textos em `legendas.md`. Para mudar uma arte, edite `fonte/posts.html` ou os arquivos `fonte/video-*.html` e rode `node gerar-posts.js` ou `node gerar-video.js divulgacao` (ou `automacao`; precisa do Playwright, e os vídeos também usam o ffmpeg).
 
 ## Aplicativo Clientes JR
 
