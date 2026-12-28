@@ -37,13 +37,13 @@ const SERVICOS = {
     pergunta: "Hoje vocês fazem esses avisos um por um?",
   },
   orcamento: {
-    nome: "Pedido de orçamento pelo WhatsApp",
-    oferta: () => "Faço formulários de orçamento: o cliente preenche o que precisa e o pedido chega organizado no WhatsApp de vocês.",
+    nome: "Orçamento automático",
+    oferta: () => "Faço uma automação que monta orçamentos sozinha: vocês definem os valores base e editam quando quiserem. O cliente informa o que precisa e o orçamento sai calculado na hora, sem vocês precisarem parar o trabalho para fazer um por um.",
     pergunta: "Posso mostrar como funciona?",
   },
   respostas: {
     nome: "Respostas automáticas no WhatsApp",
-    oferta: () => "Faço automações de WhatsApp que respondem as perguntas de sempre e anotam o pedido do cliente, até fora do horário.",
+    oferta: () => "Faço automações de WhatsApp que agilizam o dia a dia: elas respondem as perguntas mais comuns, anotam o pedido e já passam o orçamento, com valores base que vocês definem e editam. O cliente é atendido até fora do horário, sem vocês precisarem parar o trabalho para responder.",
     pergunta: "Posso mostrar como funciona?",
   },
   planilha: {
