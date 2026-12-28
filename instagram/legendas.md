@@ -65,7 +65,7 @@ Chame no WhatsApp: (51) 99773-8848
 
 ### Vídeo: video-automacao.mp4 (Reel, no mesmo dia ou depois do 04)
 
-21:14: chega um pedido de orçamento. 21:16: negócio fechado.
+21:14: chega um pedido de orçamento. 21:16: pedido anotado.
 
 O atendimento automático pergunta nome, cidade, medidas, pilares, material, tinta e data, calcula o valor com as suas regras de preço e deixa o pedido anotado para você.
 
