@@ -14,12 +14,12 @@ const SERVICOS = {
   site: {
     nome: "Site básico",
     oferta: () => `Faço sites de uma página com serviços, fotos, mapa e botão direto para o WhatsApp. ${precoSite()}`,
-    pergunta: "Posso mandar um exemplo para vocês verem?",
+    pergunta: "Posso enviar um exemplo, sem compromisso?",
   },
   cardapio: {
     nome: "Cardápio com QR Code",
     oferta: () => "Faço cardápio e catálogo digital: o cliente aponta a câmera para o QR Code, monta o pedido no celular e já vê o total.",
-    pergunta: "Posso mandar um exemplo para vocês testarem?",
+    pergunta: "Posso enviar um exemplo para vocês testarem?",
   },
   agenda: {
     nome: "Agendamento de horários",
@@ -49,7 +49,7 @@ const SERVICOS = {
   planilha: {
     nome: "Planilhas e painéis",
     oferta: () => "Faço planilhas e painéis sob medida, com vendas, despesas e metas em gráficos fáceis de ler.",
-    pergunta: "Posso mandar um exemplo para vocês verem?",
+    pergunta: "Posso enviar um exemplo, sem compromisso?",
   },
   google: {
     nome: "Perfil da Empresa no Google",
@@ -59,7 +59,7 @@ const SERVICOS = {
   artes: {
     nome: "Artes para redes sociais",
     oferta: () => "Faço artes para Instagram e WhatsApp: posts, promoções, avisos e tabelas de preço.",
-    pergunta: "Posso mandar um exemplo para vocês verem?",
+    pergunta: "Posso enviar um exemplo, sem compromisso?",
   },
 };
 
@@ -117,12 +117,12 @@ function criarMensagem({ empresa, servico, apresentacao, versao = 0 }) {
   if (servico === "site" && site === "sem") gancho += " Não achei um site no perfil.";
   if (servico === "site" && site === "rede") gancho += " Vi que o link do perfil não leva para um site próprio.";
   const ola = ["Olá!", "Oi, tudo bem?", "Olá, tudo bem?"][versao % 3];
-  return `${ola} ${apresentacao}\n\n${gancho}\n\n${s.oferta()}\n\n${s.pergunta} Se não tiver interesse, é só avisar que não chamo mais.`;
+  return `${ola} ${apresentacao}\n\n${gancho}\n\n${s.oferta()}\n\n${s.pergunta} Caso não seja do interesse de vocês, é só me avisar. Obrigado pela atenção!`;
 }
 
 function criarRetorno({ servico, apresentacao }) {
   const s = SERVICOS[servico] || SERVICOS.site;
-  return `Olá! ${apresentacao}\n\nMandei uma mensagem há alguns dias sobre ${s.nome.replace(/^./, (l) => l.toLowerCase())} e queria saber se faz sentido para vocês.\n\nSe quiser, mando um exemplo sem compromisso. Se não for o momento, tudo bem, não chamo mais.`;
+  return `Olá! ${apresentacao}\n\nMandei uma mensagem há alguns dias sobre ${s.nome.replace(/^./, (l) => l.toLowerCase())} e queria saber se faz sentido para vocês.\n\nPosso enviar um exemplo, sem compromisso. Se não for o momento, sem problemas. Fico à disposição!`;
 }
 
 // Sem site primeiro; depois quem tem celular e melhor avaliação.
