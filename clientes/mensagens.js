@@ -91,8 +91,8 @@ function tipoDeSite(url) {
 // No Android abre direto no WhatsApp Business, onde está o número do robô; o wa.me poderia abrir no pessoal.
 const noAndroid = /Android/.test(globalThis.navigator?.userAgent || "");
 const linkZap = (numero, texto) => noAndroid
-  ? `intent://send?phone=${numero}&text=${encodeURIComponent(texto)}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;end`
-  : `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+  ? `intent://send?phone=${numero}${texto ? "&text=" + encodeURIComponent(texto) : ""}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;end`
+  : `https://wa.me/${numero}${texto ? "?text=" + encodeURIComponent(texto) : ""}`;
 
 // Número para o link do WhatsApp. fixo: true quando não é celular, que pode não ter WhatsApp.
 function numeroZap(empresa) {

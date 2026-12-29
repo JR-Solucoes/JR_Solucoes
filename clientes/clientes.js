@@ -345,9 +345,9 @@ function irPara(tela) {
     $("#tela-" + b.dataset.tela).hidden = !ativa;
   }
   if (tela === "contatos") desenharContatos();
+  if (tela === "robo") desenharRobo();
   if (tela === "ajustes") desenharAjustes();
   scrollTo(0, 0);
 }
 document.querySelector(".abas").addEventListener("click", (ev) => { const t = ev.target.dataset.tela; if (t) irPara(t); });
 navigator.storage?.persist?.();
-if (!ler("chave", "")) irPara("ajustes");

@@ -52,6 +52,9 @@ summary{padding:12px 0;font-weight:700;cursor:pointer}
 details ol{padding:0 0 14px 22px;list-style:decimal}
 details li{margin-top:10px;overflow-wrap:anywhere}
 
-.abas{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px max(12px,calc((100% - 620px)/2)) calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linha)}
-.abas button{min-height:52px;border:0;border-radius:14px;background:none;font-weight:700;cursor:pointer}
+.abas{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px max(12px,calc((100% - 620px)/2)) calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linha)}
+.abas button{min-height:52px;padding:0 4px;border:0;border-radius:14px;background:none;font-weight:700;cursor:pointer}
 .abas [aria-current]{background:var(--azul);color:#fff}
+.abas b{margin-left:5px;padding:1px 7px;border-radius:10px;background:var(--verde-claro);color:var(--azul);font-size:.85rem}
+#robo-dados h2:first-child{margin-top:0}
+.fala{margin-top:10px;overflow-wrap:anywhere;white-space:pre-line}

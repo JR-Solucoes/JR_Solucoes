@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://places.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://places.googleapis.com https://vendas-whatsapp.jrsolucoesdev.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Clientes JR</title>
 <meta name="theme-color" content="#0C1038">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="../img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../logo/foto-de-perfil.png">
 <link rel="stylesheet" href="../base.css">
-<link rel="stylesheet" href="clientes.css">
+<link rel="stylesheet" href="clientes.css?v=20261229-2">
 </head>
 <body>
 <main>
@@ -41,6 +41,29 @@
     <div id="lista-contatos"></div>
     <button id="mais-contatos" class="botao claro largo" hidden>Mostrar mais</button>
     <p class="fonte" id="fonte-contatos" hidden>Dados das empresas: <span translate="no">Google Maps</span></p>
+  </section>
+
+  <section id="tela-robo" hidden>
+    <h1>Robô</h1>
+    <form id="robo-entrar" hidden>
+      <label>Senha do painel <input name="senha" type="password" autocomplete="current-password" required></label>
+      <p class="dica">É a mesma senha do painel do robô. Você entra uma vez, e o app lembra por 30 dias neste celular.</p>
+      <button class="botao">Entrar</button>
+    </form>
+    <p id="aviso-robo" class="aviso" role="status"></p>
+    <div id="robo-dados" hidden>
+      <h2>Esperando você</h2>
+      <div id="robo-espera"></div>
+      <h2>Interessados</h2>
+      <div id="robo-pedidos"></div>
+      <h2>Situação do robô</h2>
+      <ul id="robo-situacao" class="uso"></ul>
+      <div id="robo-acoes" class="acoes"></div>
+      <div class="links">
+        <a href="https://vendas-whatsapp.jrsolucoesdev.workers.dev" target="_blank" rel="noopener">Mudar preços e respostas</a>
+        <button id="robo-sair" type="button">Sair</button>
+      </div>
+    </div>
   </section>
 
   <section id="tela-ajustes" hidden>
@@ -89,10 +112,12 @@
 <nav class="abas" aria-label="Telas">
   <button data-tela="buscar" aria-current="page">Buscar</button>
   <button data-tela="contatos">Contatos</button>
+  <button data-tela="robo">Robô</button>
   <button data-tela="ajustes">Ajustes</button>
 </nav>
 <script src="../config.js"></script>
-<script src="mensagens.js?v=20261229-1"></script>
-<script src="clientes.js?v=20261229-1"></script>
+<script src="mensagens.js?v=20261229-2"></script>
+<script src="clientes.js?v=20261229-2"></script>
+<script src="robo.js?v=20261229-2"></script>
 </body>
 </html>
