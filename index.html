@@ -68,7 +68,7 @@
 
 <section class="montar" id="montar"><div class="largura">
   <h2>Veja como ficaria o seu site</h2>
-  <p class="intro">Preencha com os dados do seu negócio, escolha um modelo e a prévia aparece na hora. É grátis e nada fica salvo.</p>
+  <p class="intro">Preencha com os dados do seu negócio, escolha o modelo e as cores, e a prévia aparece na hora. É grátis e nada fica salvo.</p>
   <div class="oficina">
     <form id="montador">
       <label>Nome do negócio<input name="nome" maxlength="40" autocomplete="organization" required></label>
@@ -81,15 +81,21 @@
         <label><input type="radio" name="modelo" value="classico"><img src="img/previa/modelo-classico.webp" width="480" height="306" loading="lazy" alt=""><b>Clássico</b><small>Elegante, com ar de revista</small></label>
         <label><input type="radio" name="modelo" value="direto"><img src="img/previa/modelo-direto.webp" width="480" height="306" loading="lazy" alt=""><b>Direto</b><small>Blocos e pedido montado na hora</small></label>
       </div></fieldset>
+      <fieldset><legend>Cores</legend><div class="cores"></div></fieldset>
       <button class="botao">Gerar prévia</button>
     </form>
     <div class="ao-vivo"><div class="telas" role="group" aria-label="Tamanho da tela"><button type="button" data-tela="computador" aria-pressed="true">Computador</button><button type="button" data-tela="celular" aria-pressed="false">Celular</button></div><div class="palco"><iframe title="Prévia do site ao vivo"></iframe></div></div>
+  </div>
+  <div class="livre">
+    <div><h3>Gostou, mas quer diferente? É só pedir.</h3><p>A prévia é só o ponto de partida. O seu site é feito do seu jeito, e você vê tudo pronto antes de publicar, com 3 rodadas de ajustes.</p></div>
+    <ul><li>Cores</li><li>Modelo</li><li>Fotos</li><li>Textos</li><li>Letras</li><li>Logo</li><li>Ordem das partes</li></ul>
   </div>
   <p class="nota">Textos, preços e imagens da prévia são exemplos. No seu site entram os seus.</p>
 </div></section>
 <dialog id="previa" aria-labelledby="previa-titulo">
   <div class="barra-previa"><h2 id="previa-titulo">Prévia</h2><div class="telas" role="group" aria-label="Tamanho da tela"><button type="button" data-tela="computador" aria-pressed="true">Computador</button><button type="button" data-tela="celular" aria-pressed="false">Celular</button></div><a class="botao r pedir" href="https://wa.me/5551997738848" target="_blank" rel="noopener">Quero este site</a><button type="button" class="fechar" aria-label="Fechar prévia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="palco"><iframe title="Prévia do site"></iframe></div>
+  <div class="mudar"><p><b>Tudo pode mudar.</b> <span>Teste cores e modelos aqui. Fotos, textos e o resto, é só pedir.</span></p><div class="cores" role="radiogroup" aria-label="Cores"></div><select name="modelo-previa" aria-label="Modelo"></select></div>
 </dialog>
 
 <section id="planos"><div class="largura">
@@ -164,6 +170,7 @@
   </ol>
   <div class="duvidas"><h2>Dúvidas comuns</h2><div>
       <details><summary>O plano mensal é obrigatório?</summary><p>Não. Você pode contratar só o site. Sem plano, cada alteração futura é orçada à parte.</p></details>
+      <details><summary>O site fica igual à prévia?</summary><p>Só se você quiser. A prévia serve para dar uma ideia. Cores, modelo, fotos, textos, letras e a ordem das partes podem mudar, e o site básico inclui 3 rodadas de ajustes antes de publicar.</p></details>
       <details><summary>Preciso ter fotos e textos prontos?</summary><p>Ajuda, mas não é obrigatório. Eu organizo os textos com você e posso usar fotos de bancos gratuitos ou criar imagens com IA. Para mostrar seus produtos e seu trabalho, o melhor é usar fotos reais.</p></details>
       <details><summary>Preciso comprar um domínio?</summary><p>Não. O site pode ficar em um endereço gratuito. Se quiser um .com.br, o registro anual fica por sua conta e eu ajudo a configurar.</p></details>
       <details><summary>Quanto custa uma automação?</summary><p>Depende da tarefa. Explique o que você faz hoje e receba um orçamento antes de decidir.</p></details>

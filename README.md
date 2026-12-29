@@ -8,7 +8,7 @@ Site de divulgação: sites, aplicativos, automações e serviços digitais. HTM
 - `index.html`: textos, preços, planos e exemplos.
 - `style.css`: visual da página principal; as cores ficam na primeira linha.
 - `base.css`: visual das páginas de `exemplos/`.
-- `montar.js`: parte "Veja como ficaria o seu site". Os ramos, com textos, preços de exemplo e cores, ficam no começo do arquivo. O visual dos quatro modelos fica em `previa.css`.
+- `montar.js`: parte "Veja como ficaria o seu site". Os ramos, com textos, preços de exemplo e cores, ficam no começo do arquivo, junto com as outras cores que o visitante pode escolher. O visual dos quatro modelos fica em `previa.css`.
 - `logo/`: logo em SVG, PNG e PDF.
 - `exemplos/`: demonstrações de cardápio, painel, cobrança (`automacao.html`) e orçamento de cobertura (`orcamento.html`), com dados fictícios. Os preços e as distâncias do orçamento ficam no começo do script da página.
 

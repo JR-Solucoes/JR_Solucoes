@@ -47,6 +47,15 @@ const RAMOS = {
     acao: "Falar com a gente", lista: "Serviços", final: "Vamos conversar?", fatos: ["Atendimento atencioso", "Orçamento sem compromisso", "Pix e cartão"],
     itens: [["Atendimento na loja", "Venha conhecer", "R$ 100"], ["Atendimento online", "Por chamada de vídeo", "R$ 80"], ["Sob encomenda", "Conforme o que você precisa", "Orçamento"], ["Para empresas", "Condições especiais", "Orçamento"]] },
 };
+// Outras cores que o visitante pode escolher. Sem escolha, valem as cores do ramo.
+const CORES = {
+  azul: { nome: "Azul", c: "#1B4F9C", v: "#9CC8FF", e: "#0A1424", t: "#E6EEF8" },
+  verde: { nome: "Verde", c: "#1D6B3A", v: "#A8E6A1", e: "#0C1F13", t: "#E6F2E6" },
+  vermelho: { nome: "Vermelho", c: "#C2182B", v: "#FFB3AB", e: "#22090D", t: "#FCE9E8" },
+  roxo: { nome: "Roxo", c: "#5B34A8", v: "#CDB6FF", e: "#170F2B", t: "#EFEAFA" },
+  rosa: { nome: "Rosa", c: "#B02A68", v: "#FFA9CB", e: "#280D1A", t: "#FBE7EF" },
+  preto: { nome: "Preto e dourado", c: "#2B2B2B", v: "#E9C46A", e: "#0F0F0F", t: "#EFEDE8" },
+};
 const MODELOS = { impacto: "Impacto", vitrine: "Vitrine", classico: "Clássico", direto: "Direto" };
 
 (() => {
@@ -58,12 +67,21 @@ const MODELOS = { impacto: "Impacto", vitrine: "Vitrine", classico: "Clássico",
 
   campo("ramo").innerHTML = Object.entries(RAMOS).map(([id, r]) => `<option value="${id}">${r.nome}</option>`).join("");
 
+  // As cores aparecem no formulário e também na prévia aberta; o formulário guarda a escolha.
+  const paleta = (e) => CORES[e.cor] || RAMOS[e.ramo];
+  const amostras = (grupo) => [["ramo", "Cores do ramo"], ...Object.entries(CORES).map(([id, k]) => [id, k.nome])]
+    .map(([id, nome]) => `<label title="${nome}"><input type="radio" name="${grupo}" value="${id}" aria-label="${nome}"${id === "ramo" ? " checked" : ""}><i></i></label>`).join("");
+  form.querySelector(".cores").innerHTML = amostras("cor");
+  janela.querySelector(".cores").innerHTML = amostras("cor-previa");
+  janela.querySelector("select").innerHTML = Object.entries(MODELOS).map(([id, nome]) => `<option value="${id}">${nome}</option>`).join("");
+
   const escolhas = () => ({
     nome: campo("nome").value.trim(),
     local: campo("local").value.trim(),
     ramo: campo("ramo").value,
     qual: campo("ramo").value === "outro" ? campo("qual").value.trim() : "",
     modelo: campo("modelo").value,
+    cor: campo("cor").value,
   });
 
   // Textos digitados pelo visitante: trocados sem remontar a página, para a prévia não piscar.
@@ -163,9 +181,9 @@ const MODELOS = { impacto: "Impacto", vitrine: "Vitrine", classico: "Clássico",
       if (chave !== montado) {
         montado = chave;
         d.body.className = e.modelo;
-        ["c", "v", "e", "t"].forEach((k) => d.body.style.setProperty(`--${k}`, r[k]));
         d.body.innerHTML = montar(e);
       }
+      ["c", "v", "e", "t"].forEach((k) => d.body.style.setProperty(`--${k}`, paleta(e)[k]));
       const nome = e.nome || "Seu Negócio";
       const por = (s, t) => d.querySelectorAll(s).forEach((x) => (x.textContent = t));
       por("[data-n]", nome);
@@ -258,10 +276,27 @@ const MODELOS = { impacto: "Impacto", vitrine: "Vitrine", classico: "Clássico",
     const outro = campo("ramo").value === "outro";
     campo("qual").closest("label").hidden = !outro;
     campo("qual").disabled = !outro;
+    // a primeira amostra mostra as cores do ramo escolhido
+    document.querySelectorAll(".cores input").forEach((i) => {
+      const k = CORES[i.value] || RAMOS[campo("ramo").value];
+      i.nextElementSibling.style.background = `linear-gradient(135deg, ${k.c} 50%, ${k.v} 50%)`;
+    });
     aoVivo.mostrar();
   };
   form.addEventListener("input", atualizar);
   atualizar();
+
+  const prepararPedido = () => {
+    const e = escolhas();
+    janela.querySelector(".pedir").href = linkZap(`Olá! Montei uma prévia no site da JR Soluções Dev e quero fazer o meu site.\nNegócio: ${e.nome}\nRamo: ${e.qual || RAMOS[e.ramo].nome}\nLocal: ${e.local}\nModelo: ${MODELOS[e.modelo]}\nCores: ${CORES[e.cor] ? CORES[e.cor].nome : "as sugeridas para o ramo"}\nO que quero mudar: `);
+  };
+  // Trocas feitas com a prévia aberta
+  janela.querySelector(".mudar").addEventListener("change", (ev) => {
+    campo(ev.target.name === "cor-previa" ? "cor" : "modelo").value = ev.target.value;
+    atualizar();
+    cheia.mostrar();
+    prepararPedido();
+  });
 
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
@@ -274,7 +309,9 @@ const MODELOS = { impacto: "Impacto", vitrine: "Vitrine", classico: "Clássico",
       return;
     }
     janela.querySelector("h2").textContent = `Prévia: ${e.nome}`;
-    janela.querySelector(".pedir").href = linkZap(`Olá! Montei uma prévia no site da JR Soluções Dev e quero fazer o meu site.\nNegócio: ${e.nome}\nRamo: ${e.qual || RAMOS[e.ramo].nome}\nLocal: ${e.local}\nModelo: ${MODELOS[e.modelo]}`);
+    prepararPedido();
+    janela.querySelector("select").value = e.modelo;
+    janela.querySelector(`.cores [value="${e.cor}"]`).checked = true;
     janela.showModal();
     cheia.abrir();
   });
