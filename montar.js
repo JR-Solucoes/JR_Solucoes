@@ -59,6 +59,7 @@ const CORES = {
 const MODELOS = { impacto: "Impacto", vitrine: "Vitrine", classico: "Clássico", direto: "Direto" };
 
 (() => {
+  const versao = new URL(document.currentScript.src).search; // a mesma do index.html, para o visual da prévia vir junto
   const form = document.getElementById("montador");
   const janela = document.getElementById("previa");
   const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -245,7 +246,7 @@ const MODELOS = { impacto: "Impacto", vitrine: "Vitrine", classico: "Clássico",
     const iniciar = () => {
       if (iniciado) return;
       iniciado = true;
-      quadro.srcdoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="${limpar(new URL(".", location.href).href)}"><link id="folha" rel="stylesheet" href="previa.css"></head><body></body></html>`;
+      quadro.srcdoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="${limpar(new URL(".", location.href).href)}"><link id="folha" rel="stylesheet" href="previa.css${versao}"></head><body></body></html>`;
     };
     raiz.querySelectorAll("[data-tela]").forEach((b) => b.addEventListener("click", () => { tela = b.dataset.tela; ajustar(); mostrar(); }));
     new ResizeObserver(ajustar).observe(palco);

@@ -24,6 +24,10 @@ Pasta `clientes/`: busca empresas no Google (Places API), sugere um serviço e p
 - `clientes/clientes.js`: busca, contatos e limites de uso.
 - A chave do Google e os contatos ficam só no celular. Nunca coloque a chave neste repositório, que é público.
 
+## Ao publicar mudanças
+
+Se mexer em `style.css`, `previa.css`, `config.js`, `app.js` ou `montar.js`, troque o número depois de `?v=` nas quatro linhas de `index.html` (pode ser a data; na segunda mudança do dia, acrescente `-2`). Assim o celular de quem já visitou busca os arquivos novos junto com a página.
+
 ## Contador de visitas
 
 Cloudflare Web Analytics, instalado antes de `</body>` em `index.html` e nas páginas de `exemplos/`. Os números ficam em dash.cloudflare.com, em Web Analytics.
