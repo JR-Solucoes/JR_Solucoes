@@ -185,9 +185,9 @@ aside .bt{width:100%;margin-top:auto;background:#147A3D;color:#fff}
   footer{padding-bottom:100px;padding-right:20px}
   dd{font-size:18px}
 
-  .impacto .capa{min-height:max(430px,100vh);padding-top:76px;padding-bottom:102px}.impacto .capa::before{background:linear-gradient(to top,var(--c) 8%,color-mix(in srgb,var(--c) 80%,transparent) 30%,color-mix(in srgb,var(--c) 30%,transparent) 54%,transparent 74%),linear-gradient(to top,color-mix(in srgb,var(--e) 45%,transparent) 50%,color-mix(in srgb,var(--e) 30%,transparent) 80%,color-mix(in srgb,var(--e) 65%,transparent))}.impacto h1{margin-right:0}
+  .impacto .capa{min-height:max(340px,calc(100vh - 88px));padding-top:76px;padding-bottom:14px}.impacto .capa::before{background:linear-gradient(to top,var(--c) 8%,color-mix(in srgb,var(--c) 80%,transparent) 30%,color-mix(in srgb,var(--c) 30%,transparent) 54%,transparent 74%),linear-gradient(to top,color-mix(in srgb,var(--e) 45%,transparent) 50%,color-mix(in srgb,var(--e) 30%,transparent) 80%,color-mix(in srgb,var(--e) 65%,transparent))}.impacto h1{margin-right:0}
   .impacto .pe{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:14px}.impacto .onde{order:-1;text-align:left}.impacto .fr{font-size:25px}
-  .impacto .fatos{flex-direction:column;gap:10px;font-size:29px}
+  .impacto .fatos{flex-direction:column;gap:10px;padding-top:14px;font-size:26px}
   .impacto #lista{padding-block:72px 40px}.impacto #lista h2{margin-bottom:28px}
   .impacto .linhas li{grid-template-columns:1fr auto;gap:8px 16px;padding:0 0 32px;border:0!important}
   .impacto .linhas li:hover{padding-inline:0;background:none;color:inherit}.impacto .linhas li:hover strong{color:var(--v)}
