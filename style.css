@@ -108,15 +108,7 @@ section:last-of-type{padding-bottom:clamp(72px,9vw,112px)}
 .modelos label:has(:checked){background:var(--realce);box-shadow:inset 0 0 0 2px var(--tinta)}
 .modelos label:has(:focus-visible){outline:3px solid var(--marca);outline-offset:3px}
 .modelos b{display:block;margin:8px 4px 0}.modelos small{display:block;margin:2px 4px 0;font-size:.875rem;font-weight:400}
-/* miniaturas dos modelos */
-.mini{position:relative;display:block;height:74px;overflow:hidden;border-radius:10px;background:#fff}
-.mini i{position:absolute;border-radius:3px;background:var(--tinta)}
-.mini.m-impacto{background:var(--tinta)}.mini.m-impacto i{background:#fff}
-.mini.m-impacto i:nth-child(1){left:10px;top:20px;width:72%;height:16px}.mini.m-impacto i:nth-child(2){left:10px;top:42px;width:40%;height:5px}.mini.m-impacto i:nth-child(3){inset:auto 0 0;height:16px;border-radius:0;background:var(--marca)}.mini.m-impacto i:nth-child(4){display:none}
-.mini.m-vitrine i:nth-child(1){left:10px;top:12px;width:40%;height:11px}.mini.m-vitrine i:nth-child(2){left:10px;top:29px;width:24%;height:8px;border-radius:9px;background:var(--marca)}.mini.m-vitrine i:nth-child(3){right:10px;top:10px;width:36%;height:32px;border-radius:9px;background:var(--marca);opacity:.35}
-.mini.m-vitrine i:nth-child(4){left:10px;right:10px;bottom:7px;height:16px;border-radius:0;background:repeating-linear-gradient(90deg,var(--linha) 0 29%,transparent 29% 35.500%)}
-.mini.m-classico i:nth-child(1){left:25%;top:9px;width:50%;height:9px}.mini.m-classico i:nth-child(2){left:37%;top:22px;width:26%;height:3px}.mini.m-classico i:nth-child(3){left:10px;right:10px;top:31px;height:22px;border-radius:0;background:var(--marca);opacity:.35}.mini.m-classico i:nth-child(4){left:30%;bottom:8px;width:40%;height:4px}
-.mini.m-direto i:nth-child(1){left:7px;top:7px;width:48%;bottom:7px;border-radius:7px;background:var(--marca)}.mini.m-direto i:nth-child(2){left:calc(48% + 12px);right:7px;top:7px;height:33px;border-radius:7px;background:var(--linha)}.mini.m-direto i:nth-child(3){left:calc(48% + 12px);width:18%;bottom:7px;height:22px;border-radius:7px}.mini.m-direto i:nth-child(4){right:7px;width:18%;bottom:7px;height:22px;border-radius:7px;background:var(--realce)}
+.modelos img{width:100%;border-radius:10px}
 .ao-vivo{display:flex;flex-direction:column;min-width:0}
 .telas{display:flex;align-self:center;gap:2px;padding:4px;border-radius:99px;background:rgb(255 255 255/.14)}
 .telas button{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:none;color:#fff;font-weight:600;cursor:pointer}
