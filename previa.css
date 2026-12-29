@@ -43,7 +43,7 @@ footer{padding:28px var(--lado) 96px;overflow-wrap:anywhere}
 .impacto .ab{position:relative;display:flex;align-items:flex-end;min-height:min(760px,100vh);padding:140px var(--lado) 72px;overflow:hidden}
 .impacto .foto{position:absolute;inset:0;background:none;color:var(--v)}
 .impacto .foto>svg{position:absolute;right:-3%;top:4%;width:min(62%,760px);stroke-width:1;opacity:.28}
-.impacto .foto:has(img)::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--e) 4%,color-mix(in srgb,var(--e) 72%,transparent) 55%,color-mix(in srgb,var(--e) 45%,transparent))}
+.impacto .foto:has(img)::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--e) 4%,color-mix(in srgb,var(--e) 62%,transparent) 55%,color-mix(in srgb,var(--e) 40%,transparent) 80%,color-mix(in srgb,var(--e) 70%,transparent))}
 .impacto .tx{position:relative;max-width:1000px}
 .impacto h1{font-size:clamp(60px,11.500vw,148px);line-height:.9;letter-spacing:-.05em;overflow-wrap:break-word}
 .impacto h1.longo{font-size:clamp(46px,8vw,100px)}
@@ -100,7 +100,7 @@ footer{padding:28px var(--lado) 96px;overflow-wrap:anywhere}
 .direto .q1,.direto .q2{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:24px;background:var(--e);color:#fff;overflow-wrap:anywhere}
 .direto .q2{background:var(--v);color:var(--e)}
 .direto .q1 b,.direto .q2 b{font:700 23px/1.15 "Funnel",Arial,sans-serif}
-.direto header,.direto section{padding-inline:max(24px,calc((100vw - 1232px)/2))}
+.direto header,.direto section,.direto footer{padding-inline:max(24px,calc((100vw - 1232px)/2))}
 .direto section{padding-block:64px}
 .direto #lista{display:grid;grid-template-columns:1fr 2fr;gap:40px}
 .direto .itens li{padding:18px 22px;border-radius:14px}.direto .itens li:nth-child(odd){background:var(--t)}
