@@ -34,15 +34,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
 .impacto header{position:absolute;inset:0 0 auto;z-index:3}
 .impacto .bt{background:var(--v);color:var(--e)}
 .impacto .capa{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:max(620px,100vh);padding:120px var(--lado) 26px;overflow:hidden}
-.impacto .capa::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--e) 3%,color-mix(in srgb,var(--e) 78%,transparent) 36%,color-mix(in srgb,var(--e) 28%,transparent) 62%,transparent 74%,color-mix(in srgb,var(--e) 70%,transparent))}
+.impacto .capa::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--c) 6%,color-mix(in srgb,var(--c) 82%,transparent) 28%,color-mix(in srgb,var(--c) 22%,transparent) 50%,transparent 66%),linear-gradient(to top,color-mix(in srgb,var(--e) 45%,transparent),transparent 70%,color-mix(in srgb,var(--e) 70%,transparent))}
 .impacto .capa .fundo{z-index:-2}
 .impacto .pe{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:22px}
-.impacto .fr,.impacto .onde{text-shadow:0 0 22px var(--e),0 0 6px color-mix(in srgb,var(--e) 70%,transparent)}
+.impacto .fr,.impacto .onde{text-shadow:0 0 20px color-mix(in srgb,var(--e) 80%,transparent),0 0 5px color-mix(in srgb,var(--e) 55%,transparent)}
 .impacto .fr{max-width:20ch;font-size:clamp(23px,2.500vw,34px);font-weight:600;line-height:1.15;text-wrap:balance}
 .impacto .onde{text-align:right;font-weight:600;line-height:1.35}
-.impacto h1{margin-right:46px;line-height:.8;letter-spacing:-.015em;padding-top:.06em;color:var(--v)}
+.impacto h1{margin-right:46px;line-height:.8;letter-spacing:-.015em;padding-top:.06em}
 .impacto h1 span{padding-top:.09em}
-.impacto .fatos{display:flex;justify-content:space-between;gap:32px;padding:24px var(--lado) 26px;background:var(--v);color:var(--e);font-size:clamp(24px,2.600vw,36px);line-height:1}
+.impacto .fatos{display:flex;justify-content:space-between;gap:32px;padding:24px var(--lado) 30px;background:var(--c);font-size:clamp(24px,2.600vw,36px);line-height:1}
 .impacto #lista{padding:120px var(--lado) 100px}
 .impacto h2{font-size:clamp(68px,9vw,130px)}
 .impacto #lista h2{margin-bottom:44px}
@@ -52,15 +52,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
 .impacto .linhas h3{font-size:clamp(44px,5vw,68px)}
 .impacto .linhas strong{font:800 clamp(34px,3.600vw,48px)/1 "Shoulders",Impact,sans-serif;color:var(--v)}
 .impacto .linhas p{font-size:19px;max-width:24ch}
-.impacto .linhas li:hover{padding-inline:20px;background:var(--v);color:var(--e)}.impacto .linhas li:hover strong{color:var(--e)}
+.impacto .linhas li:hover{padding-inline:20px;background:var(--c)}.impacto .linhas li:hover strong{color:#fff}
 .impacto .cena{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:680px;padding:80px var(--lado)}
 .impacto .cena::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(75deg,color-mix(in srgb,var(--e) 92%,transparent),transparent 78%)}
 .impacto .cena .fundo{z-index:-2}
 .impacto .cena p{max-width:21ch;font-size:clamp(30px,3.700vw,50px);font-weight:600;line-height:1.14;letter-spacing:-.015em;text-wrap:pretty}
-.impacto #contato{padding:90px var(--lado) 60px;background:var(--v);color:var(--e)}
-.impacto #contato .bt{background:var(--e);color:#fff}
+.impacto #contato{padding:90px var(--lado) 60px;background:var(--c)}
 .impacto #contato .acoes{margin:36px 0 64px}
-.impacto dl{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-top:26px;border-top:2px solid var(--e)}
+.impacto dl{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-top:26px;border-top:1px solid rgb(255 255 255/.4)}
 .impacto dd{font-size:23px}
 
 /* ---------- Vitrine: claro, fotos grandes e cartões ---------- */
@@ -186,7 +185,7 @@ aside .bt{width:100%;margin-top:auto;background:#147A3D;color:#fff}
   footer{padding-bottom:100px;padding-right:20px}
   dd{font-size:18px}
 
-  .impacto .capa{min-height:max(430px,100vh);padding-top:88px;padding-bottom:92px}.impacto h1{margin-right:0}
+  .impacto .capa{min-height:max(430px,100vh);padding-top:76px;padding-bottom:102px}.impacto .capa::before{background:linear-gradient(to top,var(--c) 8%,color-mix(in srgb,var(--c) 80%,transparent) 30%,color-mix(in srgb,var(--c) 30%,transparent) 54%,transparent 74%),linear-gradient(to top,color-mix(in srgb,var(--e) 45%,transparent) 50%,color-mix(in srgb,var(--e) 30%,transparent) 80%,color-mix(in srgb,var(--e) 65%,transparent))}.impacto h1{margin-right:0}
   .impacto .pe{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:14px}.impacto .onde{order:-1;text-align:left}.impacto .fr{font-size:25px}
   .impacto .fatos{flex-direction:column;gap:10px;font-size:29px}
   .impacto #lista{padding-block:72px 40px}.impacto #lista h2{margin-bottom:28px}
