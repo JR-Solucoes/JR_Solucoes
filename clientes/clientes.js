@@ -255,23 +255,91 @@ formBusca.addEventListener("submit", async (ev) => {
 $("#mais-resultados").addEventListener("click", () => mostrarResultados(POR_VEZ));
 
 /* Contatos */
-let filtro = "retornar", contatosVisiveis = POR_VEZ, desenho = 0;
+let filtro = null, contatosVisiveis = POR_VEZ, desenho = 0;
 const precisaRetorno = (c) => c.status === "enviado" && !c.retorno && Date.now() - c.quando >= DIAS_RETORNO * 864e5;
 const FILTROS = {
+  todos: ["Todos", () => true],
   retornar: ["Chamar de novo", precisaRetorno],
   ...Object.fromEntries(Object.entries(STATUS).map(([k, nome]) => [k, [nome, (c) => c.status === k]])),
-  todos: ["Todos", () => true],
 };
+// Filtros extras: valem junto com a situação. O nome da empresa não entra, porque o Google não deixa guardar.
+const PERIODOS = { 7: "Últimos 7 dias", 30: "Últimos 30 dias", 90: "Últimos 90 dias" };
+const EXTRAS = {
+  ramo: ["Ramo", "Todos os ramos", (c) => chaveTexto(c.ramo), (c) => c.ramo],
+  cidade: ["Cidade", "Todas as cidades", (c) => chaveTexto(c.cidade), (c) => c.cidade],
+  servico: ["Serviço oferecido", "Todos os serviços", (c) => c.servico || "", (c) => SERVICOS[c.servico]?.nome],
+};
+const chaveTexto = (t) => (t || "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const semExtras = () => ({ ramo: "", cidade: "", servico: "", dias: "", ordem: "recentes" });
+let extras = semExtras();
+const passa = (c, x = extras) => Object.entries(EXTRAS).every(([k, [, , chave]]) => !x[k] || chave(c) === x[k]) && (!x.dias || Date.now() - c.quando <= x.dias * 864e5);
+const ativos = () => ["ramo", "cidade", "servico", "dias"].filter((k) => extras[k]);
+function nomeExtra(k) {
+  if (k === "dias") return PERIODOS[extras.dias];
+  const [, , chave, nome] = EXTRAS[k];
+  return nome(Object.values(contatos).find((c) => chave(c) === extras[k]) || {}) || extras[k];
+}
+function trocarFiltro(mudar) { mudar(); contatosVisiveis = POR_VEZ; desenharContatos(); }
 const dia = (t) => new Date(t).toLocaleDateString("pt-BR");
 
 function desenharFiltros() {
-  const lista = Object.values(contatos);
+  const lista = Object.values(contatos).filter((c) => passa(c)), n = ativos().length;
+  const mais = el("button", { type: "button", id: "mais-filtros" }, el("strong", {}, icone("M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4")), el("span", { textContent: n ? `Filtros (${n})` : "Mais filtros" }));
+  mais.addEventListener("click", abrirFiltros);
   $("#filtros").replaceChildren(...Object.entries(FILTROS).map(([k, [nome, regra]]) => {
-    const b = el("button", { type: "button", textContent: `${nome} (${lista.filter(regra).length})` });
+    const total = lista.filter(regra).length;
+    const b = el("button", { type: "button", className: total ? "" : "vazio" }, el("strong", { textContent: total }), el("span", { textContent: nome }));
     b.setAttribute("aria-pressed", k === filtro);
-    b.addEventListener("click", () => { filtro = k; contatosVisiveis = POR_VEZ; desenharContatos(); });
+    b.addEventListener("click", () => trocarFiltro(() => { filtro = k; }));
     return b;
-  }));
+  }), mais);
+  const tirar = ativos().map((k) => {
+    const b = el("button", { type: "button", ariaLabel: `Tirar o filtro ${nomeExtra(k)}` }, nomeExtra(k), icone("M6 6l12 12M18 6L6 18", 16));
+    b.addEventListener("click", () => trocarFiltro(() => { extras[k] = ""; }));
+    return b;
+  });
+  if (tirar.length > 1) {
+    const b = el("button", { type: "button", className: "limpar", textContent: "Limpar" });
+    b.addEventListener("click", () => trocarFiltro(() => { extras = semExtras(); }));
+    tirar.push(b);
+  }
+  $("#ativos").replaceChildren(...tirar);
+}
+function icone(d, t = 24) {
+  const NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path");
+  for (const [k, v] of Object.entries({ width: t, height: t, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2.2, "stroke-linecap": "round", "aria-hidden": "true" })) s.setAttribute(k, v);
+  p.setAttribute("d", d);
+  s.append(p);
+  return s;
+}
+
+function abrirFiltros() {
+  const escolhas = { ...extras }, todos = Object.values(contatos);
+  const ver = el("button", { type: "button", className: "botao" }), limpar = el("button", { type: "button", className: "botao claro", textContent: "Limpar" });
+  const contar = () => {
+    const n = todos.filter((c) => FILTROS[filtro][1](c) && passa(c, escolhas)).length;
+    ver.textContent = n ? `Ver ${n} ${n === 1 ? "contato" : "contatos"}` : "Nenhum contato";
+  };
+  const campo = (k, rotulo, opcoes) => {
+    const s = el("select", {}, ...opcoes.map(([v, t]) => el("option", { value: v, textContent: t, selected: String(v) === String(escolhas[k]) })));
+    s.addEventListener("change", () => { escolhas[k] = s.value; contar(); });
+    return el("label", {}, rotulo, s);
+  };
+  const campos = Object.entries(EXTRAS).map(([k, [rotulo, nenhum, chave, nome]]) => {
+    const grupos = new Map();
+    for (const c of todos) if (chave(c)) grupos.set(chave(c), { nome: grupos.get(chave(c))?.nome || nome(c) || chave(c), n: (grupos.get(chave(c))?.n || 0) + 1 });
+    return campo(k, rotulo, [["", nenhum], ...[...grupos].sort((a, b) => b[1].n - a[1].n).map(([v, g]) => [v, `${g.nome} (${g.n})`])]);
+  });
+  ver.addEventListener("click", () => { $("#folha").close(); trocarFiltro(() => { extras = escolhas; }); });
+  limpar.addEventListener("click", () => { $("#folha").close(); trocarFiltro(() => { extras = semExtras(); }); });
+  $("#folha-nome").textContent = "Filtrar contatos";
+  $("#folha-corpo").replaceChildren(...campos,
+    campo("dias", "Data do contato", [["", "Qualquer data"], ...Object.entries(PERIODOS)]),
+    campo("ordem", "Ordem", [["recentes", "Mais recentes primeiro"], ["antigos", "Mais antigos primeiro"]]),
+    el("div", { className: "acoes" }, ver, limpar));
+  contar();
+  $("#folha").showModal();
+  $("#folha").scrollTop = 0;
 }
 
 function cartaoContato(id) {
@@ -309,13 +377,14 @@ function cartaoContato(id) {
 
 async function desenharContatos() {
   const vez = ++desenho;
+  filtro ??= Object.values(contatos).some(precisaRetorno) ? "retornar" : "todos"; // abre no que pede ação
   desenharFiltros();
-  const ids = Object.keys(contatos).filter((id) => FILTROS[filtro][1](contatos[id])).sort((a, b) => contatos[b].quando - contatos[a].quando);
+  const ids = Object.keys(contatos).filter((id) => FILTROS[filtro][1](contatos[id]) && passa(contatos[id])).sort((a, b) => (contatos[b].quando - contatos[a].quando) * (extras.ordem === "antigos" ? -1 : 1));
   const cartoes = ids.slice(0, contatosVisiveis).map(cartaoContato);
   $("#lista-contatos").replaceChildren(...cartoes.map((c) => c.cartao));
   $("#mais-contatos").hidden = ids.length <= contatosVisiveis;
   $("#fonte-contatos").hidden = !ids.length;
-  avisar("#aviso-contatos", ids.length ? "" : !Object.keys(contatos).length ? "Quando você abrir o WhatsApp de uma empresa, ela aparece aqui." : filtro === "retornar" ? `Ninguém para chamar de novo. Quem não responder em ${DIAS_RETORNO} dias aparece aqui.` : "Nenhum contato nesta situação.");
+  avisar("#aviso-contatos", ids.length ? "" : !Object.keys(contatos).length ? "Quando você abrir o WhatsApp de uma empresa, ela aparece aqui." : ativos().length ? "Nenhum contato com estes filtros. Tire um deles para ver mais." : filtro === "retornar" ? `Ninguém para chamar de novo. Quem não responder em ${DIAS_RETORNO} dias aparece aqui.` : "Nenhum contato nesta situação.");
   for (const { id, titulo } of cartoes) {
     if (memoria.has(id)) continue;
     if (vez !== desenho) return;

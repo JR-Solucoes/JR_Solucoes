@@ -40,9 +40,18 @@ textarea{min-height:215px;field-sizing:content;line-height:1.45;resize:vertical}
 .conferir .acoes{margin-top:10px}
 .conferir .botao.claro{background:#fff}
 
-.filtros{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:3px 16px;scrollbar-width:none}
-.filtros button{flex:none;min-height:44px;padding:8px 16px;border:0;border-radius:99px;background:var(--painel);font-weight:600;cursor:pointer}
+/* Situações em blocos, todas visíveis sem deslizar */
+.filtros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.filtros button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;min-height:82px;padding:10px 9px;border:0;border-radius:18px;background:#fff;font-size:.8125rem;font-weight:600;line-height:1.2;text-align:left;cursor:pointer}
+@media(max-width:349px){.filtros{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.filtros strong{font-family:"Funnel","Figtree",Arial,sans-serif;font-size:1.5rem;line-height:1}
+.filtros .vazio{color:var(--suave)}
 .filtros [aria-pressed=true]{background:var(--azul);color:#fff}
+.filtros #mais-filtros{background:#C9D1FF}
+.ativos{display:flex;flex-wrap:wrap;gap:8px}
+.ativos:not(:empty){margin-top:12px}
+.ativos button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:0;border-radius:99px;background:var(--verde-claro);font-size:.95rem;font-weight:600;cursor:pointer}
+.ativos .limpar{background:none;color:var(--verde);text-decoration:underline;text-underline-offset:4px}
 .uso li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--linha);font-variant-numeric:tabular-nums}
 .uso+.dica{margin-top:10px}
 details{margin-top:32px;padding:4px 16px;border-radius:14px;background:var(--painel)}

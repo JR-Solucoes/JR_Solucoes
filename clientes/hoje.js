@@ -69,5 +69,5 @@ $("#vista").addEventListener("click", (ev) => {
   if (v) { vistaGrafico = v; gravar("grafico", v); desenharGrafico(); }
 });
 $("#ir-espera").addEventListener("click", () => irPara("robo"));
-$("#ir-retorno").addEventListener("click", () => { filtro = "retornar"; irPara("contatos"); });
+$("#ir-retorno").addEventListener("click", () => { filtro = "retornar"; extras = semExtras(); irPara("contatos"); });
 irPara(ler("chave", "") ? "hoje" : "ajustes");
