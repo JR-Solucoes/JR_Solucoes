@@ -91,8 +91,9 @@ function conteudoEmpresa(e, { ramo, cidade, retorno = false, aoMudar = () => {} 
 
   const texto = el("textarea", { maxLength: 2000 });
   const escolha = el("select", {}, ...Object.entries(SERVICOS).map(([id, s]) => el("option", { value: id, textContent: s.nome, selected: id === servico })));
-  const abrir = zap && el("a", { className: "botao", target: "_blank", rel: "noopener", textContent: "Abrir WhatsApp" });
-  const ligarLink = () => { if (abrir) abrir.href = `https://wa.me/${zap.numero}?text=${encodeURIComponent(texto.value)}`; };
+  const abrir = zap && el("a", { className: "botao", target: "_blank", rel: "noopener", textContent: noAndroid ? "Abrir WhatsApp Business" : "Abrir WhatsApp" });
+  if (abrir && noAndroid) abrir.removeAttribute("target");
+  const ligarLink = () => { if (abrir) abrir.href = linkZap(zap.numero, texto.value); };
   const escrever = () => {
     texto.value = retorno ? criarRetorno({ servico, apresentacao: apresentacao() }) : criarMensagem({ empresa: e, servico, apresentacao: apresentacao(), versao });
     ligarLink();

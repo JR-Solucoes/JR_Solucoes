@@ -88,7 +88,13 @@ function tipoDeSite(url) {
   try { return REDES.test(new URL(url).hostname) ? "rede" : "proprio"; } catch { return "sem"; }
 }
 
-// Número para o wa.me. fixo: true quando não é celular, que pode não ter WhatsApp.
+// No Android abre direto no WhatsApp Business, onde está o número do robô; o wa.me poderia abrir no pessoal.
+const noAndroid = /Android/.test(globalThis.navigator?.userAgent || "");
+const linkZap = (numero, texto) => noAndroid
+  ? `intent://send?phone=${numero}&text=${encodeURIComponent(texto)}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;end`
+  : `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+
+// Número para o link do WhatsApp. fixo: true quando não é celular, que pode não ter WhatsApp.
 function numeroZap(empresa) {
   const site = empresa.websiteUri || "";
   if (/(wa\.me|whatsapp\.com)\//.test(site)) {
