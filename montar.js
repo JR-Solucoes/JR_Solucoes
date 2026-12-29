@@ -153,8 +153,10 @@ const MODELOS = { impacto: "Impacto", vitrine: "Vitrine", classico: "Clássico",
       const { clientWidth: larg, clientHeight: alt } = palco;
       if (!larg) return;
       const celular = tela === "celular";
-      const base = celular ? 390 : 1280;
-      const escala = celular ? Math.min(1, larg / 390, alt / 640) : Math.min(1, larg / 1280);
+      // quem já está no celular vê o site na largura toda da tela, sem bordas
+      const cheio = celular && larg < 600;
+      const base = cheio ? Math.max(360, larg) : celular ? 390 : 1280;
+      const escala = celular && !cheio ? Math.min(1, alt / 640) : Math.min(1, larg / base);
       // em telas maiores que 1280 o site ocupa a largura toda, como no navegador
       const largura = celular ? base : Math.max(base, larg);
       quadro.style.width = `${largura}px`;

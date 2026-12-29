@@ -186,7 +186,7 @@ aside .bt{width:100%;margin-top:auto;background:#147A3D;color:#fff}
   footer{padding-bottom:100px;padding-right:20px}
   dd{font-size:18px}
 
-  .impacto .capa{padding-bottom:92px}.impacto h1{margin-right:0}
+  .impacto .capa{min-height:max(430px,100vh);padding-top:88px;padding-bottom:92px}.impacto h1{margin-right:0}
   .impacto .pe{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:14px}.impacto .onde{order:-1;text-align:left}.impacto .fr{font-size:25px}
   .impacto .fatos{flex-direction:column;gap:10px;font-size:29px}
   .impacto #lista{padding-block:72px 40px}.impacto #lista h2{margin-bottom:28px}
