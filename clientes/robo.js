@@ -21,10 +21,13 @@ function sairDoRobo() {
   localStorage.removeItem("clientesjr:robo");
   $("#robo-dados").hidden = true;
   $("#robo-entrar").hidden = false;
-  marcarEspera(0);
+  marcarEspera(null);
 }
+let esperandoRobo = null; // null: ainda não entrou no robô
 function marcarEspera(n) {
-  document.querySelector('.abas [data-tela="robo"]').replaceChildren("Robô", ...(n ? [el("b", { textContent: n, ariaLabel: `${n} esperando você` })] : []));
+  esperandoRobo = n;
+  Object.assign($("#robo-num"), { textContent: n || "", hidden: !n, ariaLabel: `${n} esperando você` });
+  if (!$("#tela-hoje").hidden) desenharHoje();
 }
 const hora = (ms) => new Date(ms).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 // 555180616350 vira (51) 8061-6350
@@ -68,7 +71,7 @@ async function desenharRobo(aviso = "") {
     el("p", { className: "dados", textContent: `${telefone(x.telefone)} | ${hora(x.criado)}` }),
     el("div", { className: "selos" }, selo(SITUACAO[x.situacao] || x.situacao, x.situacao === "confirmado" ? "bom" : "")),
     x.detalhe ? el("p", { className: "fala", textContent: x.detalhe }) : null,
-    el("div", { className: "acoes" }, conversar(x.telefone), ...(x.situacao === "novo" ? ["confirmado", "recusado"] : ["novo"]).map((s) => botao(s === "novo" ? "Reabrir" : SITUACAO[s], () => mudar("pedido", { id: x.id, situacao: s }, "Situação salva.")))),
+    el("div", { className: "acoes" }, conversar(x.telefone), ...(x.situacao === "novo" ? ["confirmado", "recusado"] : ["novo"]).map((s) => botao(s === "novo" ? "Reabrir" : SITUACAO[s], () => mudar("pedido", { id: x.id, situacao: s }, s === "confirmado" ? "Situação salva. Para contar no gráfico, marque Fechou também em Contatos." : "Situação salva.")))),
   )) : [el("p", { className: "dica", textContent: "Quem pedir um serviço ao robô aparece aqui." })]));
   const c = d.consumo, linha = (a, b) => el("li", {}, el("span", { textContent: a }), el("b", { textContent: b }));
   $("#robo-situacao").replaceChildren(
@@ -98,4 +101,3 @@ $("#robo-sair").addEventListener("click", () => { sairDoRobo(); avisar("#aviso-r
 const atualizarRobo = () => { if (ler("robo", "") && !document.hidden) desenharRobo(); };
 document.addEventListener("visibilitychange", atualizarRobo);
 atualizarRobo();
-if (!ler("chave", "")) irPara("ajustes");

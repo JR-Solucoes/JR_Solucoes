@@ -11,11 +11,35 @@
 <link rel="icon" href="../img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../logo/foto-de-perfil.png">
 <link rel="stylesheet" href="../base.css">
-<link rel="stylesheet" href="clientes.css?v=20261229-2">
+<link rel="stylesheet" href="clientes.css?v=20261229-3">
 </head>
 <body>
 <main>
-  <section id="tela-buscar">
+  <section id="tela-hoje" hidden>
+    <h1 id="saudacao">Hoje</h1>
+    <div class="meta">
+      <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true" fill="none" stroke-width="11"><circle cx="42" cy="42" r="35" stroke="#2B3270"/><circle id="meta-arco" cx="42" cy="42" r="35" stroke="#D2F94C" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="220" transform="rotate(-90 42 42)"/></svg>
+      <div><strong id="meta-texto"></strong><p id="meta-dica"></p></div>
+    </div>
+    <div class="duo">
+      <button id="ir-espera" type="button"><strong id="n-espera"></strong><span id="t-espera"></span></button>
+      <button id="ir-retorno" type="button"><strong id="n-retorno"></strong><span>para chamar de novo</span></button>
+    </div>
+    <div class="quadro">
+      <h2>Envios e negócios fechados</h2>
+      <p id="resumo-grafico" class="dados"></p>
+      <div class="acima">
+        <p class="legenda"><span class="env">Enviadas</span><span class="fec">Fechadas</span></p>
+        <div id="vista" class="vista" role="group" aria-label="Período do gráfico"><button type="button" data-vista="semanas">Semanas</button><button type="button" data-vista="meses">Meses</button></div>
+      </div>
+      <ul id="grafico" class="grafico"></ul>
+    </div>
+    <h2>Próximas empresas</h2>
+    <div id="proximas"></div>
+    <p class="fonte" id="fonte-hoje" hidden>Dados das empresas: <span translate="no">Google Maps</span></p>
+  </section>
+
+  <section id="tela-buscar" hidden>
     <form id="busca" class="busca">
       <h1>Buscar clientes</h1>
       <label>Ramo
@@ -76,6 +100,9 @@
       <label>Como você se apresenta
         <input name="apresentacao" maxlength="120">
       </label>
+      <label>Meta de ofertas por dia
+        <input name="meta" type="number" inputmode="numeric" min="1" max="50" required>
+      </label>
       <button class="botao">Salvar</button>
       <p id="aviso-ajustes" class="aviso" role="status"></p>
     </form>
@@ -109,15 +136,21 @@
     </details>
   </section>
 </main>
+<dialog id="folha" aria-labelledby="folha-nome">
+  <h2 id="folha-nome"></h2>
+  <div id="folha-corpo"></div>
+</dialog>
 <nav class="abas" aria-label="Telas">
-  <button data-tela="buscar" aria-current="page">Buscar</button>
-  <button data-tela="contatos">Contatos</button>
-  <button data-tela="robo">Robô</button>
-  <button data-tela="ajustes">Ajustes</button>
+  <button data-tela="hoje"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Hoje</button>
+  <button data-tela="contatos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M18 15c3 1 4 3 4 6"/></svg>Contatos</button>
+  <button data-tela="buscar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5"/></svg><span class="oculto">Buscar</span></button>
+  <button data-tela="robo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14v11H5zM12 9V4M9 14v1M15 14v1"/></svg>Robô<b id="robo-num" hidden></b></button>
+  <button data-tela="ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg>Ajustes</button>
 </nav>
 <script src="../config.js"></script>
-<script src="mensagens.js?v=20261229-2"></script>
-<script src="clientes.js?v=20261229-2"></script>
-<script src="robo.js?v=20261229-2"></script>
+<script src="mensagens.js?v=20261229-3"></script>
+<script src="clientes.js?v=20261229-3"></script>
+<script src="robo.js?v=20261229-3"></script>
+<script src="hoje.js?v=20261229-3"></script>
 </body>
 </html>

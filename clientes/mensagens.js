@@ -111,10 +111,10 @@ function sugerirServico(empresa, ramo) {
   return tipoDeSite(empresa.websiteUri) === "proprio" ? servicoDoRamo(ramo, empresa.primaryType) : "site";
 }
 
-function criarMensagem({ empresa, servico, apresentacao, versao = 0 }) {
+function criarMensagem({ empresa, servico, apresentacao, versao = 0, temSite = false }) {
   const nome = empresa.displayName?.text || "a empresa de vocês";
   const s = SERVICOS[servico];
-  const site = tipoDeSite(empresa.websiteUri);
+  const site = temSite ? "proprio" : tipoDeSite(empresa.websiteUri);
   let gancho = [
     `Encontrei o perfil de vocês no Google (${nome}).`,
     `Vi ${nome} no Google Maps e quis fazer contato.`,

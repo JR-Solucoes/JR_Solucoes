@@ -70,6 +70,13 @@ async function google(caminho, campos, corpo) {
 
 /* Cartão da empresa, usado na busca e em Contatos */
 function selo(texto, classe = "") { return el("span", { className: classe, textContent: texto }); }
+const CORES = ["#D2F94C", "#C9D1FF", "#FFC9A8", "#A8F0DC", "#FFD3EC"];
+function avatar(nome, id) {
+  const letras = (nome || "?").split(/[^\p{L}\p{N}]+/u).filter((p) => p.length > 2 || /^\d/.test(p)).slice(0, 2).map((p) => p[0].toUpperCase()).join("") || "?";
+  const a = el("span", { className: "avatar", textContent: letras, ariaHidden: "true" });
+  a.style.background = CORES[[...id].reduce((s, c) => s + c.charCodeAt(0), 0) % CORES.length];
+  return a;
+}
 function linkSeguro(url, texto) {
   return /^https?:\/\//i.test(url || "") ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer", textContent: texto }) : null;
 }
@@ -77,13 +84,17 @@ function linkSeguro(url, texto) {
 function conteudoEmpresa(e, { ramo, cidade, retorno = false, aoMudar = () => {} }) {
   const caixa = el("div");
   const zap = numeroZap(e);
+  // "Já tem site" é uma marca sua: vale mais que o perfil do Google e fica salva com o contato.
+  let temSite = !!contatos[e.id]?.temSite;
   const site = tipoDeSite(e.websiteUri);
   let servico = contatos[e.id]?.servico || sugerirServico(e, ramo);
   let versao = [...e.id].reduce((s, c) => s + c.charCodeAt(0), 0) % 3;
 
+  const seloSite = site === "proprio" ? null : selo("Tem site, conferido por você");
   caixa.append(
     el("p", { className: "dados", textContent: [e.nationalPhoneNumber || "Sem telefone", e.formattedAddress].filter(Boolean).join(" | ") }),
     el("div", { className: "selos" },
+      seloSite,
       site === "sem" ? selo("Sem site", "bom") : site === "rede" ? selo("Só rede social ou link", "bom") : selo("Tem site"),
       e.rating ? selo(`Nota ${e.rating.toLocaleString("pt-BR")} (${e.userRatingCount || 0})`) : null,
       zap?.fixo ? selo("Fixo: pode não ter WhatsApp", "alerta") : null,
@@ -95,12 +106,14 @@ function conteudoEmpresa(e, { ramo, cidade, retorno = false, aoMudar = () => {} 
   if (abrir && noAndroid) abrir.removeAttribute("target");
   const ligarLink = () => { if (abrir) abrir.href = linkZap(zap.numero, texto.value); };
   const escrever = () => {
-    texto.value = retorno ? criarRetorno({ servico, apresentacao: apresentacao() }) : criarMensagem({ empresa: e, servico, apresentacao: apresentacao(), versao });
+    texto.value = retorno ? criarRetorno({ servico, apresentacao: apresentacao() }) : criarMensagem({ empresa: e, servico, apresentacao: apresentacao(), versao, temSite });
     ligarLink();
+    oferta.textContent = retorno ? "Segunda mensagem" : "Oferecer: " + SERVICOS[servico].nome;
   };
   texto.addEventListener("input", ligarLink);
-  escolha.addEventListener("change", () => { servico = escolha.value; escrever(); });
+  escolha.addEventListener("change", () => { servico = escolha.value; if (contatos[e.id]) { contatos[e.id].servico = servico; salvarContatos(); } escrever(); });
 
+  const oferta = el("p", { className: "oferta" });
   const copiar = el("button", { type: "button", className: "botao claro", textContent: "Copiar" });
   copiar.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(texto.value); copiar.textContent = "Copiado"; }
@@ -113,32 +126,51 @@ function conteudoEmpresa(e, { ramo, cidade, retorno = false, aoMudar = () => {} 
   abrir?.addEventListener("click", () => {
     const hoje = Date.now();
     if (retorno) contatos[e.id].retornoAberto = hoje;
-    else contatos[e.id] = { ...contatos[e.id], status: contatos[e.id]?.status || "conferir", quando: contatos[e.id]?.quando || hoje, servico, ramo, cidade };
+    else contatos[e.id] = { ...contatos[e.id], status: contatos[e.id]?.status || "conferir", quando: contatos[e.id]?.quando || hoje, servico, ramo, cidade, ...(temSite && { temSite }) };
     salvarContatos();
+    $("#folha").close();
     perguntar();
   });
 
   const links = el("div", { className: "links" }, linkSeguro(e.googleMapsUri, "Ver no Google Maps"), site === "sem" ? null : linkSeguro(e.websiteUri, "Abrir site"));
   if (e.nationalPhoneNumber) links.append(el("a", { href: "tel:" + (e.internationalPhoneNumber || e.nationalPhoneNumber).replace(/[^\d+]/g, ""), textContent: "Ligar" }));
-  if (!retorno && site !== "proprio") {
+  if (site !== "proprio") {
     // Abre a pesquisa comum do Google: não usa a chave nem gasta consultas.
     const pesquisa = `${e.displayName?.text || ""} ${cidade || ""} site`;
-    const achei = el("button", { type: "button", textContent: "Já tem site" });
+    const achei = el("button", { type: "button" });
+    const marcar = () => {
+      achei.textContent = temSite ? "Não tem site" : "Já tem site";
+      seloSite.hidden = !temSite;
+      if (seloSite.nextElementSibling) seloSite.nextElementSibling.hidden = temSite;
+      oferta.textContent = "Oferecer: " + SERVICOS[servico].nome;
+    };
     achei.addEventListener("click", () => {
-      servico = servicoDoRamo(ramo, e.primaryType);
-      escolha.value = servico;
+      temSite = !temSite;
+      servico = escolha.value = temSite ? servicoDoRamo(ramo, e.primaryType) : "site";
+      if (contatos[e.id]) { Object.assign(contatos[e.id], { temSite, servico }); salvarContatos(); }
       escrever();
-      achei.textContent = "Certo, troquei o serviço";
+      marcar();
     });
+    marcar();
     caixa.append(el("div", { className: "links" }, linkSeguro("https://www.google.com/search?q=" + encodeURIComponent(pesquisa.trim()), "Conferir se tem site"), achei));
   }
+  const extras = el("div", { className: "links" });
   if (!retorno) {
     const outra = el("button", { type: "button", textContent: "Outra versão do texto" });
     outra.addEventListener("click", () => { versao++; escrever(); });
-    links.append(outra);
-    caixa.append(el("label", {}, "Serviço para oferecer", escolha));
+    extras.append(outra);
   }
-  caixa.append(el("label", {}, retorno ? "Segunda mensagem" : "Mensagem", texto), el("div", { className: "acoes" }, abrir, copiar), confere, links);
+  // A mensagem fica recolhida: abre em uma folha por cima da tela.
+  const ver = el("button", { type: "button", className: "botao largo", textContent: retorno ? "Ver segunda mensagem" : "Ver mensagem" });
+  ver.addEventListener("click", () => {
+    const fechar = el("button", { type: "button", className: "botao claro", textContent: "Fechar" });
+    fechar.addEventListener("click", () => $("#folha").close());
+    $("#folha-nome").textContent = e.displayName?.text || "Empresa sem nome";
+    $("#folha-corpo").replaceChildren(...(retorno ? [] : [el("label", {}, "Serviço para oferecer", escolha)]), el("label", {}, retorno ? "Segunda mensagem" : "Mensagem", texto), extras, el("div", { className: "acoes" }, ...[abrir, copiar, fechar].filter(Boolean)));
+    $("#folha").showModal();
+    $("#folha").scrollTop = 0;
+  });
+  caixa.append(links, ...(retorno ? [] : [oferta]), ver, confere);
   escrever();
   return caixa;
 }
@@ -169,7 +201,7 @@ let achados = [], mostrados = 0, buscaFeita = {};
 
 function mostrarResultados(quantos) {
   for (const e of achados.slice(mostrados, mostrados + quantos))
-    $("#resultados").append(el("article", { className: "empresa" }, el("h2", { textContent: e.displayName?.text || "Empresa sem nome" }), conteudoEmpresa(e, buscaFeita)));
+    $("#resultados").append(el("article", { className: "empresa", id: "e-" + e.id }, el("div", { className: "titulo" }, avatar(e.displayName?.text, e.id), el("h2", { textContent: e.displayName?.text || "Empresa sem nome" })), conteudoEmpresa(e, buscaFeita)));
   mostrados = Math.min(mostrados + quantos, achados.length);
   $("#mais-resultados").hidden = mostrados >= achados.length;
   $("#mais-resultados").textContent = `Mostrar mais (${achados.length - mostrados})`;
@@ -246,7 +278,7 @@ function cartaoContato(id) {
   const c = contatos[id];
   const titulo = el("h2", { textContent: memoria.get(id)?.displayName?.text || "Carregando nome..." });
   const situacao = el("select", {}, ...Object.entries(STATUS).map(([k, n]) => el("option", { value: k, textContent: n, selected: k === c.status })));
-  situacao.addEventListener("change", () => { c.status = situacao.value; salvarContatos(); desenharFiltros(); });
+  situacao.addEventListener("change", () => { c.status = situacao.value; if (c.status === "fechou") c.fechou = Date.now(); else delete c.fechou; salvarContatos(); desenharFiltros(); });
   const nota = el("input", { value: c.nota || "", maxLength: 300, placeholder: "Ex.: ligar na sexta" });
   nota.addEventListener("change", () => { c.nota = nota.value.trim(); salvarContatos(); });
   const area = el("div");
@@ -255,7 +287,7 @@ function cartaoContato(id) {
 
   if (c.status === "conferir" || c.retornoAberto) cartao.append(perguntaEnvio(id, !!c.retornoAberto, desenharContatos));
 
-  const abrir = el("button", { type: "button", className: "botao claro", textContent: precisaRetorno(c) ? "Preparar segunda mensagem" : "Ver telefone e mensagem" });
+  const abrir = el("button", { type: "button", className: "botao claro", textContent: precisaRetorno(c) ? "Preparar segunda mensagem" : "Ver dados e mensagem" });
   abrir.addEventListener("click", async () => {
     abrir.disabled = true;
     try {
@@ -304,12 +336,14 @@ const formAjustes = $("#ajustes");
 function desenharAjustes() {
   formAjustes.elements.chave.value = ler("chave", "");
   formAjustes.elements.apresentacao.value = apresentacao();
+  formAjustes.elements.meta.value = ler("meta", 10);
   $("#guia").open = !ler("chave", "");
   const u = usoDoMes();
   $("#uso").replaceChildren(...Object.keys(LIMITES).map((k) => el("li", {}, el("span", { textContent: ROTULO_USO[k] }), el("b", { textContent: `${u[k]} de ${LIMITES[k].toLocaleString("pt-BR")}` }))));
 }
 formAjustes.addEventListener("submit", (ev) => {
   ev.preventDefault();
+  gravar("meta", Math.min(50, Math.max(1, Math.round(Number(formAjustes.elements.meta.value)) || 10)));
   gravar("chave", formAjustes.elements.chave.value.trim());
   const a = formAjustes.elements.apresentacao.value.trim();
   if (a) gravar("apresentacao", a); else localStorage.removeItem("clientesjr:apresentacao");
@@ -344,10 +378,11 @@ function irPara(tela) {
     ativa ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
     $("#tela-" + b.dataset.tela).hidden = !ativa;
   }
+  if (tela === "hoje") desenharHoje();
   if (tela === "contatos") desenharContatos();
   if (tela === "robo") desenharRobo();
   if (tela === "ajustes") desenharAjustes();
   scrollTo(0, 0);
 }
-document.querySelector(".abas").addEventListener("click", (ev) => { const t = ev.target.dataset.tela; if (t) irPara(t); });
+document.querySelector(".abas").addEventListener("click", (ev) => { const t = ev.target.closest("button")?.dataset.tela; if (t) irPara(t); });
 navigator.storage?.persist?.();
