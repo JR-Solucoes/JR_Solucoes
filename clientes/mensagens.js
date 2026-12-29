@@ -111,6 +111,9 @@ function sugerirServico(empresa, ramo) {
   return tipoDeSite(empresa.websiteUri) === "proprio" ? servicoDoRamo(ramo, empresa.primaryType) : "site";
 }
 
+// O link vai antes da pergunta, para a mensagem terminar convidando a pessoa a responder.
+const MEU_SITE = "Se quiser conhecer o meu trabalho antes de responder, este é o meu site:\nhttps://jr-solucoes.github.io/JR_Solucoes/";
+
 function criarMensagem({ empresa, servico, apresentacao, versao = 0, temSite = false }) {
   const nome = empresa.displayName?.text || "a empresa de vocês";
   const s = SERVICOS[servico];
@@ -123,12 +126,12 @@ function criarMensagem({ empresa, servico, apresentacao, versao = 0, temSite = f
   if (servico === "site" && site === "sem") gancho += " Não achei um site no perfil.";
   if (servico === "site" && site === "rede") gancho += " Vi que o link do perfil não leva para um site próprio.";
   const ola = ["Olá!", "Oi, tudo bem?", "Olá, tudo bem?"][versao % 3];
-  return `${ola} ${apresentacao}\n\n${gancho}\n\n${s.oferta()}\n\n${s.pergunta} Caso não seja do interesse de vocês, é só me avisar. Obrigado pela atenção!`;
+  return `${ola} ${apresentacao}\n\n${gancho}\n\n${s.oferta()}\n\n${MEU_SITE}\n\n${s.pergunta} Caso não seja do interesse de vocês, é só me avisar. Obrigado pela atenção!`;
 }
 
 function criarRetorno({ servico, apresentacao }) {
   const s = SERVICOS[servico] || SERVICOS.site;
-  return `Olá! ${apresentacao}\n\nMandei uma mensagem há alguns dias sobre ${s.nome.replace(/^./, (l) => l.toLowerCase())} e queria saber se faz sentido para vocês.\n\nPosso enviar um exemplo, sem compromisso. Se não for o momento, sem problemas. Fico à disposição!`;
+  return `Olá! ${apresentacao}\n\nMandei uma mensagem há alguns dias sobre ${s.nome.replace(/^./, (l) => l.toLowerCase())} e queria saber se faz sentido para vocês.\n\n${MEU_SITE}\n\nPosso enviar um exemplo, sem compromisso. Se não for o momento, sem problemas. Fico à disposição!`;
 }
 
 // Sem site primeiro; depois quem tem celular e melhor avaliação.
