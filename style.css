@@ -135,6 +135,8 @@ section:last-of-type{padding-bottom:clamp(72px,9vw,112px)}
 #previa{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--tinta);color:#fff}
 #previa[open]{display:flex;flex-direction:column}
 body:has(#previa[open]){overflow:hidden}
+.faixa-preco{padding:9px 16px;background:#FF8B3D;color:var(--tinta);font-size:1.1rem;line-height:1.25;text-align:center;text-wrap:balance}
+.selo{display:inline-block;padding:.42em .8em .46em;border-radius:99px;background:var(--realce);color:var(--sobre-realce);font-size:max(1.05rem,.42em);line-height:1;letter-spacing:-.01em;white-space:nowrap;vertical-align:middle}
 .barra-previa{display:flex;align-items:center;gap:14px;padding:10px 20px}
 .barra-previa h2{flex:1;min-width:0;overflow:hidden;font-size:1.25rem;line-height:1.3;white-space:nowrap;text-overflow:ellipsis}
 .barra-previa .botao{min-height:48px;padding:8px 22px}
