@@ -32,7 +32,7 @@ const RAMOS = {
     itens: [["Banho", "Porte pequeno e médio", "R$ 50"], ["Banho e tosa", "Tosa higiênica ou completa", "R$ 90"], ["Consulta", "Veterinária com hora marcada", "R$ 130"], ["Brinquedos", "E também ração e coleiras", "R$ 35"]] },
   academia: { nome: "Academia ou personal", curto: "Treino e saúde", c: "#B8330C", v: "#FF8A4C", e: "#0E1214", t: "#F3ECE7",
     frase: "Comece hoje. O resto vem com treino.", texto: "Acompanhamento de perto, para quem está começando e para quem quer ir além.",
-    acao: "Agendar aula", lista: "Planos e aulas", final: "Bora treinar?", fatos: ["Turmas de manhã e à noite", "Professor sempre por perto", "Pix e cartão"],
+    acao: "Agendar aula", lista: "Planos e aulas", final: "Bora treinar?", fatos: ["Turmas manhã e noite", "Professor por perto", "Pix e cartão"],
     itens: [["Musculação", "Plano mensal, horário livre", "R$ 110"], ["Funcional", "Turmas pequenas", "R$ 130"], ["Aulas em grupo", "Alongamento e pilates solo", "R$ 120"], ["Personal", "Treino individual, por aula", "R$ 80"]] },
   clinica: { nome: "Clínica ou consultório", curto: "Saúde e bem-estar", c: "#1D5FA8", v: "#A9D3FF", e: "#0B1B30", t: "#E7F0F8",
     frase: "Atendimento com calma e atenção.", texto: "Consultas com hora marcada em um espaço confortável. Tire suas dúvidas e agende pelo WhatsApp.",
