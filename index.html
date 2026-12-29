@@ -24,7 +24,7 @@
   <nav class="menu" aria-label="Principal"><a href="#promocao">Sites</a><a href="#automacoes">Automações</a><a href="#aplicativos">Aplicativos</a><a href="#servicos">Outros serviços</a></nav>
   <a class="botao" href="#contato">Pedir orçamento</a>
 </div>
-  <nav class="abas" aria-label="Sites" hidden><a href="#promocao">O que vem</a><a href="#exemplos">Exemplos</a><a href="#planos">Planos</a></nav>
+  <nav class="abas" aria-label="Sites" hidden><a href="#promocao">O que vem</a><a href="#exemplos">Exemplos</a><a href="#montar">Prévia</a><a href="#planos">Planos</a></nav>
 </header>
 <main>
 <div class="capa" id="inicio">
@@ -32,7 +32,7 @@
     <h1>Seu negócio com site próprio.</h1>
     <div class="linha">
       <div><p>Uma página bonita, rápida e feita para celular, com botão direto para o seu WhatsApp.</p>
-        <div class="acoes"><a class="botao" data-zap="Olá! Vi o site da JR Soluções Dev e quero fazer o site do meu negócio." href="https://wa.me/5551997738848">Quero meu site</a><a class="liso" href="#exemplos">Exemplos</a><a class="liso" href="#planos">Planos</a></div></div>
+        <div class="acoes"><a class="botao" data-zap="Olá! Vi o site da JR Soluções Dev e quero fazer o site do meu negócio." href="https://wa.me/5551997738848">Quero meu site</a><a class="liso" href="#montar">Montar uma prévia</a><a class="liso" href="#exemplos">Exemplos</a><a class="liso" href="#planos">Planos</a></div></div>
       <div class="preco" data-promo><div><p class="de">De <s>R$ 250</s> por</p><strong class="num">R$ 80</strong></div><span>Site básico na promoção de final de ano e verão, até 31/01/2027</span></div>
       <div class="preco" data-pos-promo hidden><strong class="num">R$ 250</strong><span>Site básico, pronto para receber clientes</span></div>
     </div>
@@ -65,6 +65,32 @@
     <li class=""><a href="img/arte.jpg"><div class="q"><img class="arte" src="img/arte.jpg" width="1280" height="1280" loading="lazy" alt=""></div><div class="leg"><div><h3>Arte para redes sociais</h3><p>Post de padaria pronto para Instagram e WhatsApp.</p></div><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></div></a></li>
   </ul>
 </div></section>
+
+<section class="montar" id="montar"><div class="largura">
+  <h2>Veja como ficaria o seu site</h2>
+  <p class="intro">Preencha com os dados do seu negócio, escolha um modelo e a prévia aparece na hora. É grátis e nada fica salvo.</p>
+  <div class="oficina">
+    <form id="montador">
+      <label>Nome do negócio<input name="nome" maxlength="40" autocomplete="organization" required></label>
+      <label>Ramo<select name="ramo"></select></label>
+      <label hidden>Qual é o seu ramo?<input name="qual" maxlength="30" required disabled></label>
+      <label>Bairro ou cidade<input name="local" maxlength="50" required></label>
+      <fieldset><legend>Modelo</legend><div class="modelos">
+        <label><input type="radio" name="modelo" value="impacto" checked><span class="mini m-impacto" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Impacto</b><small>Escuro, nome em destaque</small></label>
+        <label><input type="radio" name="modelo" value="vitrine"><span class="mini m-vitrine" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Vitrine</b><small>Claro, com cartões</small></label>
+        <label><input type="radio" name="modelo" value="classico"><span class="mini m-classico" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Clássico</b><small>Elegante, centralizado</small></label>
+        <label><input type="radio" name="modelo" value="direto"><span class="mini m-direto" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Direto</b><small>Blocos com o essencial</small></label>
+      </div></fieldset>
+      <button class="botao">Gerar prévia</button>
+    </form>
+    <div class="ao-vivo"><div class="telas" role="group" aria-label="Tamanho da tela"><button type="button" data-tela="computador" aria-pressed="true">Computador</button><button type="button" data-tela="celular" aria-pressed="false">Celular</button></div><div class="palco"><iframe title="Prévia do site ao vivo"></iframe></div></div>
+  </div>
+  <p class="nota">Textos, preços e imagens da prévia são exemplos. No seu site entram os seus.</p>
+</div></section>
+<dialog id="previa" aria-labelledby="previa-titulo">
+  <div class="barra-previa"><h2 id="previa-titulo">Prévia</h2><div class="telas" role="group" aria-label="Tamanho da tela"><button type="button" data-tela="computador" aria-pressed="true">Computador</button><button type="button" data-tela="celular" aria-pressed="false">Celular</button></div><a class="botao r pedir" href="https://wa.me/5551997738848" target="_blank" rel="noopener">Quero este site</a><button type="button" class="fechar" aria-label="Fechar prévia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="palco"><iframe title="Prévia do site"></iframe></div>
+</dialog>
 
 <section id="planos"><div class="largura">
   <h2>Planos mensais para manter o site atualizado</h2>
@@ -166,6 +192,7 @@
 <footer><div class="largura"><a class="marca" href="#inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="j" d="M14 6h14v32a20 20 0 0 1-20 20V44a6 6 0 0 0 6-6z"/><path class="r" d="M32 6h12a14 14 0 0 1 0 28H32zM32 38h12l14 20H32z"/></svg>JR Soluções Dev</a><span>Sapiranga/RS</span><a href="mailto:jrsolucoesdev@gmail.com">jrsolucoesdev@gmail.com</a><a data-zap="Olá! Vim pelo site da JR Soluções Dev." href="https://wa.me/5551997738848">(51) 99773-8848</a></div></footer>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="montar.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b80daadeba8140079448a4d7ef35f409"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

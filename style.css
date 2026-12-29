@@ -97,6 +97,44 @@ section:last-of-type{padding-bottom:clamp(72px,9vw,112px)}
 .seta{flex:none;width:48px;height:48px;padding:13px;border-radius:50%;background:var(--tinta);fill:none;stroke:#fff;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .vitrine a:hover .seta{transform:rotate(45deg)}
 
+/* Monte a prévia do seu site */
+.montar{background:var(--tinta);color:#fff}
+.oficina{display:grid;grid-template-columns:400px 1fr;gap:28px;margin-top:48px}
+.montar form{align-content:start;padding:28px}
+.montar fieldset{min-width:0;padding:0;border:0}.montar legend{margin-bottom:8px;padding:0;font-weight:600}
+.modelos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modelos label{position:relative;display:block;padding:8px 8px 10px;border-radius:16px;background:var(--claro);cursor:pointer;line-height:1.25}
+.modelos input{position:absolute;inset:0;z-index:1;min-height:0;height:100%;opacity:0;cursor:pointer}
+.modelos label:has(:checked){background:var(--realce);box-shadow:inset 0 0 0 2px var(--tinta)}
+.modelos label:has(:focus-visible){outline:3px solid var(--marca);outline-offset:3px}
+.modelos b{display:block;margin:8px 4px 0}.modelos small{display:block;margin:2px 4px 0;font-size:.875rem;font-weight:400}
+/* miniaturas dos modelos */
+.mini{position:relative;display:block;height:74px;overflow:hidden;border-radius:10px;background:#fff}
+.mini i{position:absolute;border-radius:3px;background:var(--tinta)}
+.mini.m-impacto{background:var(--tinta)}.mini.m-impacto i{background:#fff}
+.mini.m-impacto i:nth-child(1){left:10px;top:20px;width:72%;height:16px}.mini.m-impacto i:nth-child(2){left:10px;top:42px;width:40%;height:5px}.mini.m-impacto i:nth-child(3){inset:auto 0 0;height:16px;border-radius:0;background:var(--marca)}.mini.m-impacto i:nth-child(4){display:none}
+.mini.m-vitrine i:nth-child(1){left:10px;top:12px;width:40%;height:11px}.mini.m-vitrine i:nth-child(2){left:10px;top:29px;width:24%;height:8px;border-radius:9px;background:var(--marca)}.mini.m-vitrine i:nth-child(3){right:10px;top:10px;width:36%;height:32px;border-radius:9px;background:var(--marca);opacity:.35}
+.mini.m-vitrine i:nth-child(4){left:10px;right:10px;bottom:7px;height:16px;border-radius:0;background:repeating-linear-gradient(90deg,var(--linha) 0 29%,transparent 29% 35.500%)}
+.mini.m-classico i:nth-child(1){left:25%;top:9px;width:50%;height:9px}.mini.m-classico i:nth-child(2){left:37%;top:22px;width:26%;height:3px}.mini.m-classico i:nth-child(3){left:10px;right:10px;top:31px;height:22px;border-radius:0;background:var(--marca);opacity:.35}.mini.m-classico i:nth-child(4){left:30%;bottom:8px;width:40%;height:4px}
+.mini.m-direto i:nth-child(1){left:7px;top:7px;width:48%;bottom:7px;border-radius:7px;background:var(--marca)}.mini.m-direto i:nth-child(2){left:calc(48% + 12px);right:7px;top:7px;height:33px;border-radius:7px;background:var(--linha)}.mini.m-direto i:nth-child(3){left:calc(48% + 12px);width:18%;bottom:7px;height:22px;border-radius:7px}.mini.m-direto i:nth-child(4){right:7px;width:18%;bottom:7px;height:22px;border-radius:7px;background:var(--realce)}
+.ao-vivo{display:flex;flex-direction:column;min-width:0}
+.telas{display:flex;align-self:center;gap:2px;padding:4px;border-radius:99px;background:rgb(255 255 255/.14)}
+.telas button{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:none;color:#fff;font-weight:600;cursor:pointer}
+.telas [aria-pressed=true]{background:#fff;color:var(--tinta)}
+.palco{position:relative;flex:1;min-height:520px;overflow:hidden}
+.palco iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.ao-vivo .palco{margin-top:14px;border-radius:20px}
+.montar .nota{color:#fff;opacity:.8}
+#previa{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--tinta);color:#fff}
+#previa[open]{display:flex;flex-direction:column}
+#previa .palco{min-height:0}
+body:has(#previa[open]){overflow:hidden}
+.barra-previa{display:flex;align-items:center;gap:14px;padding:10px 20px}
+.barra-previa h2{flex:1;min-width:0;overflow:hidden;font-size:1.25rem;line-height:1.3;white-space:nowrap;text-overflow:ellipsis}
+.barra-previa .botao{min-height:48px;padding:8px 22px}
+.fechar{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:rgb(255 255 255/.14);color:#fff;cursor:pointer}
+.fechar svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round}
+
 /* Planos */
 .planos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
 .planos>li{display:flex;flex-direction:column;padding:32px;border-radius:var(--r);background:var(--claro)}
@@ -220,6 +258,8 @@ footer .marca{color:#fff}footer a:not(.marca){color:#fff;text-underline-offset:4
   .vitrine li,.vitrine .m,.vitrine .g{grid-column:auto}
   .g .q img{aspect-ratio:16/10}
   .planos,.duvidas,.fale .largura{grid-template-columns:1fr}
+  /* no celular a prévia abre em tela cheia, pelo botão */
+  .oficina{grid-template-columns:minmax(0,1fr);margin-top:36px}.ao-vivo{display:none}
   .duvidas,.fale .largura{gap:36px}
   .trilho{gap:14px;padding-inline:20px;scroll-padding-inline:20px}
   .passo{gap:20px}.passo>li+li::before{width:20px}
@@ -261,7 +301,12 @@ footer .marca{color:#fff}footer a:not(.marca){color:#fff;text-underline-offset:4
 }
 @media(max-width:520px){
   .menu{justify-content:space-between;gap:0;padding-inline:10px}.menu a{padding:10px min(2.1vw,9px);font-size:clamp(.875rem,3.75vw,.94rem)}
-  .abas a{padding:0 min(4vw,18px)}
+  .abas a{padding:0 min(2.8vw,18px);font-size:clamp(.875rem,4.1vw,1.0625rem)}
+  .montar form{padding:22px 18px}
+  .barra-previa{flex-wrap:wrap;gap:8px 10px;padding:8px 14px}
+  .barra-previa .telas{order:3}.barra-previa .telas button{padding:0 9px;font-size:.95rem}
+  .barra-previa .fechar{order:2}.barra-previa h2{flex:1 0 calc(100% - 60px)}
+  .barra-previa .pedir{order:4;flex:1;padding:8px 10px;white-space:nowrap}
   .capa .acoes{column-gap:min(4.2vw,18px)}.capa .botao{padding-inline:min(5.4vw,26px)}
   .m2 img{width:100%}
   .topo .marca{gap:8px;font-size:1.2rem}.topo .marca svg{width:38px;height:38px}

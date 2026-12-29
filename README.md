@@ -8,6 +8,7 @@ Site de divulgação: sites, aplicativos, automações e serviços digitais. HTM
 - `index.html`: textos, preços, planos e exemplos.
 - `style.css`: visual da página principal; as cores ficam na primeira linha.
 - `base.css`: visual das páginas de `exemplos/`.
+- `montar.js`: parte "Veja como ficaria o seu site". Os ramos, com textos, preços de exemplo e cores, ficam no começo do arquivo. O visual dos quatro modelos fica em `previa.css`.
 - `logo/`: logo em SVG, PNG e PDF.
 - `exemplos/`: demonstrações de cardápio, painel, cobrança (`automacao.html`) e orçamento de cobertura (`orcamento.html`), com dados fictícios. Os preços e as distâncias do orçamento ficam no começo do script da página.
 
@@ -38,3 +39,5 @@ Settings > Pages > Deploy from a branch > `main` > `/ (root)` > Save. Endereço:
 ## Créditos
 
 Fontes Funnel Display e Figtree (licenças em `fonts/`). As imagens das barbearias são capturas dos modelos em Modelo_barbearia, Modelo_barbearia2 e Modelo_barbearia3; as fotos são do Unsplash e do Pexels, com origem indicada nesses repositórios. A foto do bolo em `img/arte.jpg` é do Unsplash (`photo-1606890737304-57a1ca8a5b62`).
+
+Fotos de `img/previa/`, todas do Unsplash: lancheria (`photo-1568901346375-23c9450c58cd`), padaria (`photo-1606890737304-57a1ca8a5b62`), salao (`photo-1522337360788-8b13dee7a37e`), barbearia (`photo-1585747860715-2ba37e788b70`), loja (`photo-1441984904996-e0b6ba687e04`), oficina (`photo-1619642751034-765dfdf7c58e`), pet (`photo-1516734212186-a967f81ad0d7`), academia (`photo-1534438327276-14e5300c3a48`), clinica (`photo-1629909613654-28e377c37b09`), obra (`photo-1504307651254-35680f356dfd`), outro (`photo-1556740738-b6a63e27c4df`).
