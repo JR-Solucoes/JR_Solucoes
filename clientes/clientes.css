@@ -41,9 +41,8 @@ textarea{min-height:215px;field-sizing:content;line-height:1.45;resize:vertical}
 .conferir .botao.claro{background:#fff}
 
 /* Situações em blocos, todas visíveis sem deslizar */
-.filtros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.filtros button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;min-height:82px;padding:10px 9px;border:0;border-radius:18px;background:#fff;font-size:.8125rem;font-weight:600;line-height:1.2;text-align:left;cursor:pointer}
-@media(max-width:349px){.filtros{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.filtros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.filtros button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;min-height:70px;padding:10px 12px;border:0;border-radius:18px;background:#fff;font-size:.875rem;font-weight:600;line-height:1.2;text-align:left;cursor:pointer}
 .filtros strong{font-family:"Funnel","Figtree",Arial,sans-serif;font-size:1.5rem;line-height:1}
 .filtros .vazio{color:var(--suave)}
 .filtros [aria-pressed=true]{background:var(--azul);color:#fff}

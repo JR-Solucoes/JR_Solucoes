@@ -4,7 +4,7 @@ const CAMPOS = ["id", "displayName", "formattedAddress", "primaryType", "busines
 // Abaixo das faixas grátis mensais do Google (1.000, 1.000 e 5.000).
 const LIMITES = { busca: 900, detalhe: 900, nome: 4500 };
 const ROTULO_USO = { busca: "Consultas de busca", detalhe: "Contatos abertos", nome: "Nomes carregados" };
-const STATUS = { conferir: "Confirmar envio", enviado: "Enviado", respondeu: "Respondeu", fechou: "Fechou", sem: "Sem interesse" };
+const STATUS = { conferir: "Confirmar envio", enviado: "Enviado", respondeu: "Respondeu", fechou: "Fechou", sem: "Sem interesse", semzap: "Sem WhatsApp" };
 const DIAS_RETORNO = 3;
 const POR_VEZ = 10;
 
@@ -81,7 +81,7 @@ function linkSeguro(url, texto) {
   return /^https?:\/\//i.test(url || "") ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer", textContent: texto }) : null;
 }
 
-function conteudoEmpresa(e, { ramo, cidade, retorno = false, aoMudar = () => {} }) {
+function conteudoEmpresa(e, { ramo, cidade, retorno = false, naBusca = true, aoMudar = () => {} }) {
   const caixa = el("div");
   const zap = numeroZap(e);
   // "Já tem site" é uma marca sua: vale mais que o perfil do Google e fica salva com o contato.
@@ -122,18 +122,37 @@ function conteudoEmpresa(e, { ramo, cidade, retorno = false, aoMudar = () => {} 
   });
 
   const confere = el("div");
-  const perguntar = () => confere.replaceChildren(perguntaEnvio(e.id, retorno, () => { confere.replaceChildren(estadoAtual(e.id)); aoMudar(); }));
+  const perguntar = () => confere.replaceChildren(perguntaEnvio(e.id, retorno, () => { confere.replaceChildren(estadoAtual(e.id)); aoMudar(); }, semZap));
+  // Fica salva em Contatos só para não voltar nas buscas. Dá para desfazer na hora.
+  const semZap = () => {
+    const antes = contatos[e.id] && { ...contatos[e.id] };
+    marcarSemZap(e.id, { ramo, cidade });
+    const desfazer = el("button", { type: "button", className: "botao claro", textContent: "Desfazer" });
+    desfazer.addEventListener("click", () => {
+      if (antes && antes.status !== "conferir") contatos[e.id] = antes; else delete contatos[e.id];
+      salvarContatos();
+      confere.replaceChildren();
+    });
+    confere.replaceChildren(el("div", { className: "conferir" }, "Salvo como Sem WhatsApp. Esta empresa não aparece mais nas buscas.", el("div", { className: "acoes" }, desfazer)));
+    aoMudar();
+  };
   abrir?.addEventListener("click", () => {
     const hoje = Date.now();
     if (retorno) contatos[e.id].retornoAberto = hoje;
-    else contatos[e.id] = { ...contatos[e.id], status: contatos[e.id]?.status || "conferir", quando: contatos[e.id]?.quando || hoje, servico, ramo, cidade, ...(temSite && { temSite }) };
+    else contatos[e.id] = Object.assign(contatos[e.id] || {}, { status: contatos[e.id]?.status || "conferir", quando: contatos[e.id]?.quando || hoje, servico, ramo, cidade, ...(temSite && { temSite }) });
     salvarContatos();
     $("#folha").close();
     perguntar();
+    confere.scrollIntoView({ block: "center" });
   });
 
   const links = el("div", { className: "links" }, linkSeguro(e.googleMapsUri, "Ver no Google Maps"), site === "sem" ? null : linkSeguro(e.websiteUri, "Abrir site"));
   if (e.nationalPhoneNumber) links.append(el("a", { href: "tel:" + (e.internationalPhoneNumber || e.nationalPhoneNumber).replace(/[^\d+]/g, ""), textContent: "Ligar" }));
+  if (naBusca) {
+    const nao = el("button", { type: "button", textContent: "Não tem WhatsApp" });
+    nao.addEventListener("click", semZap);
+    links.append(nao);
+  }
   if (site !== "proprio") {
     // Abre a pesquisa comum do Google: não usa a chave nem gasta consultas.
     const pesquisa = `${e.displayName?.text || ""} ${cidade || ""} site`;
@@ -179,7 +198,13 @@ function estadoAtual(id) {
   return el("p", { className: "conferir", textContent: contatos[id] ? "Salvo em Contatos: " + STATUS[contatos[id].status] : "Certo, não ficou marcado como enviado." });
 }
 
-function perguntaEnvio(id, retorno, depois) {
+function marcarSemZap(id, busca) {
+  const c = contatos[id] = Object.assign(contatos[id] || { quando: Date.now(), ...busca }, { status: "semzap" });
+  delete c.retornoAberto; delete c.fechou;
+  salvarContatos();
+}
+
+function perguntaEnvio(id, retorno, depois, semZap) {
   const responder = (texto, classe, acao) => {
     const b = el("button", { type: "button", className: "botao " + classe, textContent: texto });
     b.addEventListener("click", () => { acao(); salvarContatos(); depois(); });
@@ -193,7 +218,12 @@ function perguntaEnvio(id, retorno, depois) {
     responder("Não enviei", "claro", () => {
       if (retorno) delete contatos[id].retornoAberto;
       else if (contatos[id]?.status === "conferir") delete contatos[id];
-    })));
+    }),
+    (() => {
+      const b = el("button", { type: "button", className: "botao claro", textContent: "Não tem WhatsApp" });
+      b.addEventListener("click", semZap);
+      return b;
+    })()));
 }
 
 /* Buscar */
@@ -353,7 +383,7 @@ function cartaoContato(id) {
   const datas = `${c.ramo || "Contato"} | ${c.cidade || ""} | ${dia(c.quando)}${c.retorno ? " | segunda mensagem em " + dia(c.retorno) : ""}`;
   const cartao = el("article", { className: "empresa" }, titulo, el("p", { className: "dados", textContent: datas }));
 
-  if (c.status === "conferir" || c.retornoAberto) cartao.append(perguntaEnvio(id, !!c.retornoAberto, desenharContatos));
+  if (c.status === "conferir" || c.retornoAberto) cartao.append(perguntaEnvio(id, !!c.retornoAberto, desenharContatos, () => { marcarSemZap(id); desenharContatos(); }));
 
   const abrir = el("button", { type: "button", className: "botao claro", textContent: precisaRetorno(c) ? "Preparar segunda mensagem" : "Ver dados e mensagem" });
   abrir.addEventListener("click", async () => {
@@ -362,7 +392,7 @@ function cartaoContato(id) {
       let e = memoria.get(id);
       if (!e?.formattedAddress) { e = { ...(await google("/" + encodeURIComponent(id) + "?languageCode=pt-BR&regionCode=BR", CAMPOS)), id }; memoria.set(id, e); }
       titulo.textContent = e.displayName?.text || "Empresa sem nome";
-      area.replaceChildren(conteudoEmpresa(e, { ramo: c.ramo, cidade: c.cidade, retorno: precisaRetorno(c), aoMudar: desenharFiltros }));
+      area.replaceChildren(conteudoEmpresa(e, { ramo: c.ramo, cidade: c.cidade, retorno: precisaRetorno(c), naBusca: false, aoMudar: () => { situacao.value = c.status; desenharFiltros(); } }));
       abrir.hidden = true;
     } catch (erro) { area.replaceChildren(el("p", { className: "aviso erro", textContent: erro.message })); abrir.disabled = false; }
   });

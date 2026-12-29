@@ -3,7 +3,7 @@
    Tudo sai dos contatos salvos neste celular, sem consultar o Google. */
 let vistaGrafico = ler("grafico", "semanas");
 const inicioDoDia = (t = Date.now()) => new Date(t).setHours(0, 0, 0, 0);
-const enviado = (c) => c.status !== "conferir";
+const enviado = (c) => !["conferir", "semzap"].includes(c.status);
 const quandoFechou = (c) => c.fechou || c.quando;
 
 // Os seis últimos períodos, do mais antigo ao atual. A semana começa na segunda-feira.
