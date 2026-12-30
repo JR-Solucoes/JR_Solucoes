@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://places.googleapis.com https://vendas-whatsapp.jrsolucoesdev.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Clientes JR</title>
+<meta name="theme-color" content="#0C1038">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../logo/foto-de-perfil.png">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="clientes.css?v=20261230">
+</head>
+<body>
+<main>
+  <section id="tela-hoje" hidden>
+    <h1 id="saudacao">Hoje</h1>
+    <div class="meta">
+      <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true" fill="none" stroke-width="11"><circle cx="42" cy="42" r="35" stroke="#2B3270"/><circle id="meta-arco" cx="42" cy="42" r="35" stroke="#D2F94C" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="220" transform="rotate(-90 42 42)"/></svg>
+      <div><strong id="meta-texto"></strong><p id="meta-dica"></p></div>
+    </div>
+    <div class="duo">
+      <button id="ir-espera" type="button"><strong id="n-espera"></strong><span id="t-espera"></span></button>
+      <button id="ir-retorno" type="button"><strong id="n-retorno"></strong><span>para chamar de novo</span></button>
+    </div>
+    <div class="quadro">
+      <h2>Envios e negócios fechados</h2>
+      <p id="resumo-grafico" class="dados"></p>
+      <div class="acima">
+        <p class="legenda"><span class="env">Enviadas</span><span class="fec">Fechadas</span></p>
+        <div id="vista" class="vista" role="group" aria-label="Período do gráfico"><button type="button" data-vista="semanas">Semanas</button><button type="button" data-vista="meses">Meses</button></div>
+      </div>
+      <ul id="grafico" class="grafico"></ul>
+    </div>
+    <h2>Próximas empresas</h2>
+    <div id="proximas"></div>
+    <p class="fonte" id="fonte-hoje" hidden>Dados das empresas: <span translate="no">Google Maps</span></p>
+  </section>
+
+  <section id="tela-buscar" hidden>
+    <form id="busca" class="busca">
+      <h1>Buscar clientes</h1>
+      <label>Ramo
+        <input name="ramo" list="ramos" required maxlength="80" autocomplete="off" placeholder="Ex.: barbearia">
+      </label>
+      <datalist id="ramos"><option>Barbearia<option>Salão de beleza<option>Restaurante<option>Pizzaria<option>Padaria<option>Loja de roupas<option>Pet shop<option>Oficina mecânica<option>Clínica odontológica<option>Academia<option>Pintor<option>Contabilidade</datalist>
+      <div class="dupla">
+        <label>Cidade ou bairro <input name="cidade" required maxlength="80" autocomplete="off"></label>
+        <label>Quantas <input name="qtd" type="number" inputmode="numeric" min="1" max="60" required></label>
+      </div>
+      <button class="botao">Buscar empresas</button>
+    </form>
+    <p id="aviso-busca" class="aviso" role="status"></p>
+    <div id="resultados"></div>
+    <button id="mais-resultados" class="botao claro largo" hidden>Mostrar mais</button>
+    <p class="fonte" id="fonte-busca" hidden>Dados das empresas: <span translate="no">Google Maps</span></p>
+  </section>
+
+  <section id="tela-contatos" hidden>
+    <h1>Contatos</h1>
+    <div id="filtros" class="filtros" role="group" aria-label="Filtrar por situação"></div>
+    <div id="ativos" class="ativos" role="group" aria-label="Filtros em uso"></div>
+    <p id="aviso-contatos" class="aviso" role="status"></p>
+    <div id="lista-contatos"></div>
+    <button id="mais-contatos" class="botao claro largo" hidden>Mostrar mais</button>
+    <p class="fonte" id="fonte-contatos" hidden>Dados das empresas: <span translate="no">Google Maps</span></p>
+  </section>
+
+  <section id="tela-robo" hidden>
+    <h1>Robô</h1>
+    <form id="robo-entrar" hidden>
+      <label>Senha do painel <input name="senha" type="password" autocomplete="current-password" required></label>
+      <p class="dica">É a mesma senha do painel do robô. Você entra uma vez, e o app lembra por 30 dias neste celular.</p>
+      <button class="botao">Entrar</button>
+    </form>
+    <p id="aviso-robo" class="aviso" role="status"></p>
+    <div id="robo-dados" hidden>
+      <h2>Esperando você</h2>
+      <div id="robo-espera"></div>
+      <h2>Interessados</h2>
+      <div id="robo-pedidos"></div>
+      <p class="fonte" id="fonte-robo" hidden>Nomes das empresas: <span translate="no">Google Maps</span></p>
+      <h2>Situação do robô</h2>
+      <ul id="robo-situacao" class="uso"></ul>
+      <div id="robo-acoes" class="acoes"></div>
+      <div class="links">
+        <a href="https://vendas-whatsapp.jrsolucoesdev.workers.dev" target="_blank" rel="noopener">Mudar preços e respostas</a>
+        <button id="robo-sair" type="button">Sair</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tela-ajustes" hidden>
+    <h1>Ajustes</h1>
+    <form id="ajustes">
+      <label>Chave do Google
+        <input name="chave" type="password" autocomplete="off" spellcheck="false" placeholder="Começa com AIza">
+      </label>
+      <p class="dica">Fica guardada só neste celular. Não envie a chave para ninguém.</p>
+      <label>Como você se apresenta
+        <input name="apresentacao" maxlength="120">
+      </label>
+      <label>Meta de ofertas por dia
+        <input name="meta" type="number" inputmode="numeric" min="1" max="50" required>
+      </label>
+      <button class="botao">Salvar</button>
+      <p id="aviso-ajustes" class="aviso" role="status"></p>
+    </form>
+
+    <h2>Uso neste mês</h2>
+    <ul id="uso" class="uso"></ul>
+    <p class="dica">O app para sozinho antes de passar da faixa grátis do Google. A contagem vale para este celular.</p>
+
+    <h2>Cópia de segurança</h2>
+    <p class="dica">Os contatos ficam só neste celular. Se limpar os dados do navegador, eles somem. Guarde uma cópia de vez em quando.</p>
+    <div class="acoes">
+      <button id="exportar" class="botao claro" type="button">Salvar cópia</button>
+      <label class="botao claro">Restaurar cópia<input id="importar" type="file" accept="application/json,.json" class="oculto"></label>
+    </div>
+    <p id="aviso-copia" class="aviso" role="status"></p>
+
+    <details id="guia">
+      <summary>Como criar a chave do Google</summary>
+      <p>É mais fácil no computador. Os nomes dos botões podem mudar um pouco.</p>
+      <ol>
+        <li>Entre em <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> e crie um projeto chamado <b>Clientes JR</b>.</li>
+        <li>Em <b>Faturamento</b>, cadastre o cartão e ligue a conta ao projeto.</li>
+        <li>Em <b>APIs e serviços &gt; Biblioteca</b>, procure <b>Places API (New)</b> e toque em <b>Ativar</b>.</li>
+        <li>Em <b>APIs e serviços &gt; Credenciais</b>, escolha <b>Criar credenciais &gt; Chave de API</b>.</li>
+        <li>Na chave, em <b>Restrições de aplicativo</b>, escolha <b>Sites</b> e adicione <code>https://jr-solucoes.github.io/*</code></li>
+        <li>Em <b>Restrições de API</b>, marque só <b>Places API (New)</b> e salve.</li>
+        <li>Na página da Places API (New), abra <b>Cotas</b> e limite <b>SearchTextRequest por dia</b> a <b>30</b> e <b>GetPlaceRequest por dia</b> a <b>100</b>.</li>
+        <li>Em <b>Faturamento &gt; Orçamentos e alertas</b>, crie um alerta de valor baixo, como R$ 5.</li>
+        <li>Copie a chave, cole no campo acima e toque em <b>Salvar</b>.</li>
+      </ol>
+    </details>
+  </section>
+</main>
+<dialog id="folha" aria-labelledby="folha-nome">
+  <h2 id="folha-nome"></h2>
+  <div id="folha-corpo"></div>
+</dialog>
+<nav class="abas" aria-label="Telas">
+  <button data-tela="hoje"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Hoje</button>
+  <button data-tela="contatos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M18 15c3 1 4 3 4 6"/></svg>Contatos</button>
+  <button data-tela="buscar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5"/></svg><span class="oculto">Buscar</span></button>
+  <button data-tela="robo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14v11H5zM12 9V4M9 14v1M15 14v1"/></svg>Robô<b id="robo-num" hidden></b></button>
+  <button data-tela="ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg>Ajustes</button>
+</nav>
+<script src="../config.js"></script>
+<script src="mensagens.js?v=20261230"></script>
+<script src="clientes.js?v=20261230"></script>
+<script src="robo.js?v=20261230"></script>
+<script src="hoje.js?v=20261230"></script>
+</body>
+</html>
