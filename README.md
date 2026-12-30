@@ -4,12 +4,11 @@ Site de divulgação: sites, aplicativos, automações e serviços digitais. HTM
 
 ## Mudar informações
 
-- `config.js`: número do WhatsApp e último dia da promoção. Depois dessa data o site passa a mostrar sozinho o valor normal, R$ 250. Se mudar a data, troque também o "31/01/2027" escrito em `index.html` e `cenas.html`; se mudar o número, troque também os que aparecem em `index.html`.
+- `config.js`: número do WhatsApp e último dia da promoção. Depois dessa data o site passa a mostrar sozinho o valor normal, R$ 250. Se mudar a data, troque também o "31/01/2027" escrito em `index.html`; se mudar o número, troque também os que aparecem em `index.html`.
 - `index.html`: textos, preços, planos e exemplos.
 - `style.css`: visual da página principal; as cores ficam na primeira linha.
 - `capa.css`: visual da abertura animada da página principal. Textos e cores de cada cena (`data-cor`) ficam em `index.html`, as peças em `img/cenas/` e o movimento em `modelos/palco.js`.
 - `base.css`: visual das páginas de `exemplos/`.
-- `cenas.html`: vitrine animada em que cada serviço vira uma cena. Textos e cores (`data-cor` e `--cor`) ficam nesse arquivo; o visual em `cenas.css`, o movimento em `cenas.js` e as peças em `img/cenas/`. Usa o número e a data de `config.js`.
 - `modelos/lancheria/` e `modelos/barbearia/`: modelos de site, abertos pela parte de exemplos do `index.html` (capturas em `img/lancheria.jpg` e `img/barbearia4.jpg`), com a abertura em cenas, marcas e preços fictícios. Textos, preços e cores ficam no `index.html` de cada um; o visual e o movimento comuns, em `modelos/palco.css` e `modelos/palco.js`. O pedido (`pedido.js`) e o agendamento (`agenda.js`) mostram a mensagem pronta; para abrir o WhatsApp do cliente, siga o comentário dentro desses arquivos.
 - `montar.js`: parte "Veja como ficaria o seu site". Os ramos, com textos, preços de exemplo e cores, ficam no começo do arquivo, junto com as outras cores que o visitante pode escolher. O visual dos quatro modelos fica em `previa.css`.
 - `logo/`: logo em SVG, PNG e PDF.
