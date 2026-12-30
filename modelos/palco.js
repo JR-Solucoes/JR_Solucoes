@@ -1,7 +1,7 @@
 // Abertura em cenas: usada por todos os modelos. As cores vêm de data-cor e data-tinta em cada .peca.
 {
   const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const palco = document.querySelector(".palco");
+  const palco = document.getElementById("inicio");
   const todos = (s) => [...palco.querySelectorAll(s)];
   const pecas = todos(".peca"), palavras = todos(".palavra"), sopros = todos(".sopro"), falas = todos(".fala"), pontos = todos(".pontos button");
   const pausa = palco.querySelector(".pausa");

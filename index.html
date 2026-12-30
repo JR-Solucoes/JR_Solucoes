@@ -17,6 +17,7 @@
 <link rel="preload" href="fonts/funnel.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="style.css?v=20261229-5">
+<link rel="stylesheet" href="capa.css?v=20261230">
 </head>
 <body>
 <header class="topo"><div class="largura">
@@ -27,17 +28,46 @@
   <nav class="abas" aria-label="Sites" hidden><a href="#promocao">O que vem</a><a href="#exemplos">Exemplos</a><a href="#montar">Prévia</a><a href="#planos">Planos</a></nav>
 </header>
 <main>
-<div class="capa" id="inicio">
-  <div class="largura">
-    <h1>Seu negócio com site próprio.</h1>
-    <div class="linha">
-      <div><p>Uma página bonita, rápida e feita para celular, com botão direto para o seu WhatsApp.</p>
-        <div class="acoes"><a class="botao" data-zap="Olá! Vi o site da JR Soluções Dev e quero fazer o site do meu negócio." href="https://wa.me/5551980616350">Quero meu site</a><a class="liso" href="#montar">Montar uma prévia</a><a class="liso" href="#exemplos">Exemplos</a><a class="liso" href="#planos">Planos</a></div></div>
-      <div class="preco" data-promo><div><p class="de">De <s>R$ 250</s> por</p><strong class="num">R$ 80</strong></div><span>Site básico na promoção de final de ano e verão, até 31/01/2027</span></div>
-      <div class="preco" data-pos-promo hidden><strong class="num">R$ 250</strong><span>Site básico, pronto para receber clientes</span></div>
-    </div>
+<div class="abertura" id="inicio" role="region" aria-roledescription="carrossel" aria-label="Serviços em cenas">
+  <div class="palavras" aria-hidden="true">
+    <span class="palavra" style="--l:5">Sites</span>
+    <span class="palavra" style="--l:8">Cardápio</span>
+    <span class="palavra" style="--l:8">WhatsApp</span>
+    <span class="palavra" style="--l:4">Apps</span>
+    <span class="palavra" style="--l:7">Painéis</span>
+    <span class="palavra" style="--l:5">Artes</span>
   </div>
-  <div class="fita" aria-hidden="true"><img src="img/barbearia1.jpg" width="1280" height="800" alt=""><img src="img/barbearia3-celular.jpg" width="390" height="844" alt=""><img src="img/barbearia2.jpg" width="1280" height="800" alt=""><img src="img/arte.jpg" width="1080" height="1080" alt=""><img src="img/barbearia3.jpg" width="1280" height="800" alt=""><img src="img/cardapio.jpg" width="1280" height="800" alt=""></div>
+  <div class="orbita" aria-hidden="true"></div>
+  <div class="pecas">
+    <button type="button" class="peca" data-cor="#2536F5" data-tinta="#fff" aria-label="Ver Sites"><img src="img/cenas/cena-sites.webp" width="1320" height="1100" alt="Laptop e celular com modelos de sites de barbearia"></button>
+    <button type="button" class="peca" data-cor="#D23A17" data-tinta="#fff" aria-label="Ver Cardápio"><img src="img/cenas/cena-cardapio.webp" width="1320" height="1100" alt="Celular com cardápio digital ao lado de um hambúrguer, um tomate e manjericão" decoding="async"></button>
+    <button type="button" class="peca" data-cor="#0B7A4B" data-tinta="#fff" aria-label="Ver WhatsApp"><img src="img/cenas/cena-whatsapp.webp" width="1320" height="1100" alt="Celular com uma conversa respondida automaticamente, um balão de mensagem e um envelope" decoding="async"></button>
+    <button type="button" class="peca" data-cor="#A8149C" data-tinta="#fff" aria-label="Ver Apps"><img src="img/cenas/cena-apps.webp" width="1320" height="1100" alt="Celular com uma agenda, um calendário e uma caixa" decoding="async"></button>
+    <button type="button" class="peca" data-cor="#0C1038" data-tinta="#fff" aria-label="Ver Painéis"><img src="img/cenas/cena-paineis.webp" width="1320" height="1100" alt="Laptop com painel de vendas, calculadora e moedas" decoding="async"></button>
+    <button type="button" class="peca" data-cor="#FFC22E" data-tinta="#0C1038" aria-label="Ver Artes"><img src="img/cenas/cena-artes.webp" width="1320" height="1100" alt="Arte de padaria emoldurada, uma foto, um pincel e um leque de cores" decoding="async"></button>
+  </div>
+  <div class="ar" aria-hidden="true">
+    <div class="sopro"><i style="--x:16;--y:23;--t:8.5;--f:0.5;--g:-14deg"><img src="img/cenas/tecla.webp" width="300" height="300" alt=""></i><i style="--x:82;--y:20;--t:9.5;--f:0.6;--g:10deg"><img src="img/cenas/mouse.webp" width="300" height="300" alt=""></i><i style="--x:74;--y:80;--t:7.5;--f:0.9;--g:18deg"><img src="img/cenas/alfinete.webp" width="300" height="300" alt=""></i><i style="--x:35;--y:91;--t:6;--f:0.4;--g:-22deg"><img src="img/cenas/lapis.webp" width="300" height="300" alt=""></i><i style="--x:69;--y:12;--t:4.5;--f:0.3;--g:34deg"><img src="img/cenas/tecla.webp" width="300" height="300" alt=""></i><i style="--x:36;--y:12;--t:5;--f:0.3;--g:-30deg"><img src="img/cenas/alfinete.webp" width="300" height="300" alt=""></i><i style="--x:-2;--y:48;--t:17;--f:1.8;--g:-24deg"><img src="img/cenas/alfinete-longe.webp" width="300" height="300" alt=""></i><i style="--x:96;--y:58;--t:19;--f:2;--g:28deg"><img src="img/cenas/tecla-longe.webp" width="300" height="300" alt=""></i></div>
+    <div class="sopro"><i style="--x:16;--y:23;--t:8.5;--f:0.5;--g:-14deg"><img src="img/cenas/tomate.webp" width="300" height="300" alt=""></i><i style="--x:82;--y:20;--t:9.5;--f:0.6;--g:10deg"><img src="img/cenas/folha.webp" width="300" height="300" alt=""></i><i style="--x:74;--y:80;--t:7.5;--f:0.9;--g:18deg"><img src="img/cenas/cebola.webp" width="300" height="300" alt=""></i><i style="--x:35;--y:91;--t:6;--f:0.4;--g:-22deg"><img src="img/cenas/folha.webp" width="300" height="300" alt=""></i><i style="--x:69;--y:12;--t:4.5;--f:0.3;--g:34deg"><img src="img/cenas/tomate.webp" width="300" height="300" alt=""></i><i style="--x:36;--y:12;--t:5;--f:0.3;--g:-30deg"><img src="img/cenas/cebola.webp" width="300" height="300" alt=""></i><i style="--x:-2;--y:48;--t:17;--f:1.8;--g:-24deg"><img src="img/cenas/cebola-longe.webp" width="300" height="300" alt=""></i><i style="--x:96;--y:58;--t:19;--f:2;--g:28deg"><img src="img/cenas/folha-longe.webp" width="300" height="300" alt=""></i></div>
+    <div class="sopro"><i style="--x:16;--y:23;--t:8.5;--f:0.5;--g:-14deg"><img src="img/cenas/envelope.webp" width="300" height="300" alt=""></i><i style="--x:82;--y:20;--t:9.5;--f:0.6;--g:10deg"><img src="img/cenas/balao.webp" width="300" height="300" alt=""></i><i style="--x:74;--y:80;--t:7.5;--f:0.9;--g:18deg"><img src="img/cenas/sino.webp" width="300" height="300" alt=""></i><i style="--x:35;--y:91;--t:6;--f:0.4;--g:-22deg"><img src="img/cenas/tecla.webp" width="300" height="300" alt=""></i><i style="--x:69;--y:12;--t:4.5;--f:0.3;--g:34deg"><img src="img/cenas/envelope.webp" width="300" height="300" alt=""></i><i style="--x:36;--y:12;--t:5;--f:0.3;--g:-30deg"><img src="img/cenas/sino.webp" width="300" height="300" alt=""></i><i style="--x:-2;--y:48;--t:17;--f:1.8;--g:-24deg"><img src="img/cenas/sino-longe.webp" width="300" height="300" alt=""></i><i style="--x:96;--y:58;--t:19;--f:2;--g:28deg"><img src="img/cenas/envelope-longe.webp" width="300" height="300" alt=""></i></div>
+    <div class="sopro"><i style="--x:16;--y:23;--t:8.5;--f:0.5;--g:-14deg"><img src="img/cenas/relogio.webp" width="300" height="300" alt=""></i><i style="--x:82;--y:20;--t:9.5;--f:0.6;--g:10deg"><img src="img/cenas/caixa.webp" width="300" height="300" alt=""></i><i style="--x:74;--y:80;--t:7.5;--f:0.9;--g:18deg"><img src="img/cenas/engrenagem.webp" width="300" height="300" alt=""></i><i style="--x:35;--y:91;--t:6;--f:0.4;--g:-22deg"><img src="img/cenas/alfinete.webp" width="300" height="300" alt=""></i><i style="--x:69;--y:12;--t:4.5;--f:0.3;--g:34deg"><img src="img/cenas/relogio.webp" width="300" height="300" alt=""></i><i style="--x:36;--y:12;--t:5;--f:0.3;--g:-30deg"><img src="img/cenas/engrenagem.webp" width="300" height="300" alt=""></i><i style="--x:-2;--y:48;--t:17;--f:1.8;--g:-24deg"><img src="img/cenas/engrenagem-longe.webp" width="300" height="300" alt=""></i><i style="--x:96;--y:58;--t:19;--f:2;--g:28deg"><img src="img/cenas/relogio-longe.webp" width="300" height="300" alt=""></i></div>
+    <div class="sopro"><i style="--x:16;--y:23;--t:8.5;--f:0.5;--g:-14deg"><img src="img/cenas/moeda.webp" width="300" height="300" alt=""></i><i style="--x:82;--y:20;--t:9.5;--f:0.6;--g:10deg"><img src="img/cenas/calculadora.webp" width="300" height="300" alt=""></i><i style="--x:74;--y:80;--t:7.5;--f:0.9;--g:18deg"><img src="img/cenas/lapis.webp" width="300" height="300" alt=""></i><i style="--x:35;--y:91;--t:6;--f:0.4;--g:-22deg"><img src="img/cenas/moeda.webp" width="300" height="300" alt=""></i><i style="--x:69;--y:12;--t:4.5;--f:0.3;--g:34deg"><img src="img/cenas/moeda.webp" width="300" height="300" alt=""></i><i style="--x:36;--y:12;--t:5;--f:0.3;--g:-30deg"><img src="img/cenas/lapis.webp" width="300" height="300" alt=""></i><i style="--x:-2;--y:48;--t:17;--f:1.8;--g:-24deg"><img src="img/cenas/moeda-longe.webp" width="300" height="300" alt=""></i><i style="--x:96;--y:58;--t:19;--f:2;--g:28deg"><img src="img/cenas/calculadora-longe.webp" width="300" height="300" alt=""></i></div>
+    <div class="sopro"><i style="--x:16;--y:23;--t:8.5;--f:0.5;--g:-14deg"><img src="img/cenas/pincel.webp" width="300" height="300" alt=""></i><i style="--x:82;--y:20;--t:9.5;--f:0.6;--g:10deg"><img src="img/cenas/cores.webp" width="300" height="300" alt=""></i><i style="--x:74;--y:80;--t:7.5;--f:0.9;--g:18deg"><img src="img/cenas/polaroide.webp" width="300" height="300" alt=""></i><i style="--x:35;--y:91;--t:6;--f:0.4;--g:-22deg"><img src="img/cenas/lapis.webp" width="300" height="300" alt=""></i><i style="--x:69;--y:12;--t:4.5;--f:0.3;--g:34deg"><img src="img/cenas/pincel.webp" width="300" height="300" alt=""></i><i style="--x:36;--y:12;--t:5;--f:0.3;--g:-30deg"><img src="img/cenas/polaroide.webp" width="300" height="300" alt=""></i><i style="--x:-2;--y:48;--t:17;--f:1.8;--g:-24deg"><img src="img/cenas/pincel-longe.webp" width="300" height="300" alt=""></i><i style="--x:96;--y:58;--t:19;--f:2;--g:28deg"><img src="img/cenas/polaroide-longe.webp" width="300" height="300" alt=""></i></div>
+  </div>
+  <div class="falas">
+    <div class="fala"><h1>Seu negócio com site próprio.</h1><p>Uma página bonita, rápida e feita para celular, com botão direto para o seu WhatsApp.</p><p class="oferta-capa" data-promo>De <s>R$ 250</s> por <b>R$ 80</b><span>até 31/01/2027</span></p><p class="oferta-capa" data-pos-promo hidden>Site básico por <b>R$ 250</b></p><div class="chamar"><a class="botao" data-zap="Olá! Vi o site da JR Soluções Dev e quero fazer o site do meu negócio." href="https://wa.me/5551980616350">Quero meu site</a><a class="liso" href="#montar">Montar uma prévia</a></div></div>
+    <div class="fala"><h2>O pedido começa pela mesa.</h2><p>O cliente aponta a câmera para o QR Code, monta o pedido e o total sai na hora.</p><a class="botao" data-zap="Olá! Quero um cardápio digital com QR Code para o meu negócio." href="https://wa.me/5551980616350">Quero um cardápio</a></div>
+    <div class="fala"><h2>Cliente respondido, até à noite.</h2><p>As perguntas de sempre têm resposta na hora. O resto fica para você.</p><a class="botao" data-zap="Olá! Quero automatizar uma tarefa do meu trabalho. Posso explicar como faço hoje?" href="https://wa.me/5551980616350">Contar minha rotina</a></div>
+    <div class="fala"><h2>Um aplicativo só do seu negócio.</h2><p>Agenda, estoque e vendas nas telas que você usa de verdade.</p><a class="botao" data-zap="Olá! Quero um aplicativo para o meu negócio. Posso explicar o que preciso controlar?" href="https://wa.me/5551980616350">Quero um aplicativo</a></div>
+    <div class="fala"><h2>Os números da semana em uma tela.</h2><p>Vendas, despesas e metas em gráficos fáceis de ler.</p><a class="botao" data-zap="Olá! Quero um painel com os números do meu negócio." href="https://wa.me/5551980616350">Quero um painel</a></div>
+    <div class="fala"><h2>Post pronto para publicar.</h2><p>Promoções, avisos e tabelas de preço para Instagram e WhatsApp.</p><a class="botao" data-zap="Olá! Quero artes para as redes sociais do meu negócio." href="https://wa.me/5551980616350">Quero uma arte</a></div>
+  </div>
+  <div class="comando">
+    <button type="button" class="anda" data-passo="-1" aria-label="Cena anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <div class="pontos"><button type="button" aria-label="Sites"></button><button type="button" aria-label="Cardápio"></button><button type="button" aria-label="WhatsApp"></button><button type="button" aria-label="Apps"></button><button type="button" aria-label="Painéis"></button><button type="button" aria-label="Artes"></button></div>
+    <button type="button" class="anda" data-passo="1" aria-label="Próxima cena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button type="button" class="pausa">Pausar</button>
+  </div>
 </div>
 
 <section id="promocao"><div class="largura">
@@ -201,7 +231,8 @@
 </main>
 <footer><div class="largura"><a class="marca" href="#inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="j" d="M14 6h14v32a20 20 0 0 1-20 20V44a6 6 0 0 0 6-6z"/><path class="r" d="M32 6h12a14 14 0 0 1 0 28H32zM32 38h12l14 20H32z"/></svg>JR Soluções Dev</a><span>Sapiranga/RS</span><a href="mailto:jrsolucoesdev@gmail.com">jrsolucoesdev@gmail.com</a><a href="https://www.instagram.com/jrsolucoesdev/" target="_blank" rel="noopener">Instagram @jrsolucoesdev</a><a data-zap="Olá! Vim pelo site da JR Soluções Dev." href="https://wa.me/5551980616350">(51) 98061-6350</a></div></footer>
 <script src="config.js?v=20261229-5"></script>
-<script src="app.js?v=20261229-5"></script>
+<script src="modelos/palco.js?v=20261230"></script>
+<script src="app.js?v=20261230"></script>
 <script src="montar.js?v=20261229-5"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b80daadeba8140079448a4d7ef35f409"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

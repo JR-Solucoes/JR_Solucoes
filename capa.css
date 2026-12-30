@@ -1,0 +1,69 @@
+/* Abertura animada da página principal: uma cena por serviço. O movimento fica em modelos/palco.js.
+   --base é o espaço coberto pela folha branca que vem depois. */
+.abertura{--curva:cubic-bezier(.3,.8,.2,1);--base:calc(var(--folha) + clamp(20px,3.5vh,36px));--h:clamp(600px,100svh - 76px + var(--folha),1100px);position:relative;height:var(--h);overflow:hidden;border-radius:var(--folha) var(--folha) 0 0;background:var(--cor);color:var(--tinta);transition:background-color .9s,color .6s;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.abertura.puxando{cursor:grabbing}
+.abertura::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 65% at 50% 46%,rgb(255 255 255/.26),transparent 72%),linear-gradient(transparent 55%,rgb(0 0 0/.3))}
+.abertura button{border:0;background:none;color:inherit;cursor:pointer}
+.abertura .botao{color:var(--cor);white-space:nowrap}
+.palavra{position:absolute;left:0;right:0;top:calc(var(--h)*.03);font:800 min(calc(128vw/var(--l)),calc(var(--h)*.42))/.95 "Funnel","Figtree",Arial,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:-.055em;white-space:nowrap;opacity:0;transform:translateY(45%) scale(.9);transition:transform .9s var(--curva),opacity .5s}
+.palavra.ativa{opacity:.95;transform:none}
+.palavra.saiu{transform:translateY(-45%) scale(1.05)}
+.orbita{position:absolute;left:50%;top:55%;width:min(118vw,calc(var(--h)*1.75));aspect-ratio:3.4;translate:-50% -50%;border:2px solid currentColor;border-radius:50%;opacity:.22}
+.abertura .peca{--w:min(66vw,calc(var(--h)*.84));position:absolute;left:50%;top:51%;width:var(--w);padding:0;margin-left:calc(var(--w)/-2);transform:translate(calc(var(--px,0)*1vw),calc(-50% + var(--py,0)*var(--h)/100)) scale(var(--e,1));opacity:var(--o,1);transition:transform .95s var(--curva),opacity .5s;border-radius:40%}
+.peca img{pointer-events:none}
+.abertura .peca.centro{z-index:5;cursor:inherit}.peca.lado{z-index:3}.peca.tras{z-index:1}
+.ar{position:absolute;inset:0;z-index:6;pointer-events:none}
+.sopro{position:absolute;inset:0;visibility:hidden;transition:visibility 0s .7s}
+.sopro.ativa{visibility:visible;transition-delay:0s}
+.sopro i{--d:calc(var(--t)*min(1vw,1.7vh));position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*.92%);width:var(--d);margin:calc(var(--d)/-2);opacity:0;transform:translate(calc((50 - var(--x))*.7vw),calc((50 - var(--y))*.7vh)) scale(.2) rotate(90deg);transition:transform 1s var(--curva),opacity .4s}
+.sopro.ativa i{opacity:1;transform:translate(calc(var(--mx,0)*var(--f)*26px),calc(var(--my,0)*var(--f)*18px)) rotate(var(--g))}
+.sopro.pronto i{transition:transform .35s ease-out}
+.falas{position:absolute;z-index:8;left:clamp(20px,3vw,44px);bottom:var(--base);width:min(360px,29vw)}
+.abertura .fala{position:absolute;bottom:0;left:0;width:100%;max-width:none;padding:0;border-radius:0;background:none;visibility:hidden;opacity:0;transform:translateY(24px);transition:opacity .3s,transform .6s var(--curva),visibility 0s .3s}
+.abertura .fala.ativa{visibility:visible;opacity:1;transform:none;transition-delay:.25s,.25s,0s}
+.abertura .fala :is(h1,h2){font-size:clamp(1.9rem,2.7vw,2.6rem)}
+.abertura .fala p{margin:10px 0 16px}
+.abertura .oferta-capa{display:flex;align-items:baseline;gap:0 7px;width:max-content;max-width:none!important;padding:7px 18px 9px;border-radius:20px;background:var(--realce);color:var(--sobre-realce);font-weight:600;line-height:1.2;white-space:nowrap}
+.oferta-capa b{font:800 1.9rem/1 "Funnel",Arial,sans-serif;letter-spacing:-.04em}
+.chamar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}
+.comando{position:absolute;z-index:8;right:clamp(20px,3vw,44px);bottom:var(--base);display:flex;align-items:center;gap:6px}
+.abertura .anda{flex:none;width:50px;height:50px;border:2px solid;border-radius:50%}.abertura .anda svg{width:22px}
+.pontos{display:flex}
+.pontos button{width:24px;height:44px;padding:0;display:grid;place-items:center}
+.pontos button::before{content:"";width:9px;height:9px;border-radius:9px;background:currentColor;opacity:.5;transition:width .3s,opacity .3s}
+.pontos [aria-current]::before{width:20px;opacity:1}
+.abertura .pausa{min-height:50px;padding:0 10px;font-weight:700}
+
+@media(max-width:960px){.abertura{--h:clamp(600px,100svh - 104px + var(--folha),1100px)}}
+@media(max-width:820px){
+  .palavra{top:calc(var(--h)*.035);font-size:min(calc(142vw/var(--l)),calc(var(--h)*.2))}
+  .abertura .peca{--w:min(100vw,calc(var(--h)*.52));top:33%}
+  .orbita{top:41%;width:150vw}
+  .sopro i{--d:calc(var(--t)*min(1.9vw,1.4vh));top:calc(var(--y)*.66%)}
+  .sopro i:nth-child(n+3):nth-child(-n+6),.peca.tras{display:none}
+  .sopro i:nth-child(8){left:103%}
+  .falas{left:20px;right:20px;bottom:calc(var(--base) + 58px);width:auto;text-align:center}
+  .abertura .fala :is(h1,h2){font-size:1.6rem}
+  .abertura .fala p{max-width:36ch;margin:8px auto 14px;line-height:1.4}
+  .abertura .oferta-capa{margin-block:8px 12px!important}.oferta-capa b{font-size:1.7rem}
+  .chamar{justify-content:center}
+  .comando{left:16px;right:16px;justify-content:center}
+}
+@media(max-width:820px) and (max-height:740px){
+  .abertura{--base:calc(var(--folha) + 10px)}
+  .palavra{font-size:min(calc(130vw/var(--l)),calc(var(--h)*.15))}
+  .abertura .peca{--w:min(86vw,calc(var(--h)*.44));top:28%}.orbita{top:33%}
+  .falas{bottom:calc(var(--base) + 52px)}
+  .abertura .fala :is(h1,h2){font-size:1.55rem}.abertura .fala p{margin:5px auto 10px}
+  /* na primeira cena o preço ocupa o lugar da frase */
+  .abertura .fala:first-child p:not(.oferta-capa),.chamar .liso{display:none}
+}
+@media(max-width:360px){.abertura .pausa{padding:0 4px}.abertura .anda{width:44px;height:44px}.pontos button{width:19px}.abertura .oferta-capa{gap:0 5px;padding-inline:12px;font-size:.88rem}.oferta-capa b{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){.abertura,.abertura *,.abertura ::before{transition-duration:0s!important;transition-delay:0s!important}}
+@media(prefers-reduced-motion:no-preference){
+  .centro img{animation:respira 5s ease-in-out infinite alternate}
+  .sopro.ativa img{animation:boia 3.6s ease-in-out infinite alternate}
+  .sopro i:nth-child(even) img{animation-duration:4.7s;animation-direction:alternate-reverse}
+  @keyframes respira{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+  @keyframes boia{from{transform:translateY(-12px) rotate(-5deg)}to{transform:translateY(12px) rotate(6deg)}}
+}

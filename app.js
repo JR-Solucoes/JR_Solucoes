@@ -46,17 +46,6 @@ const marcarMenu = () => {
 addEventListener("scroll", marcarMenu, { passive: true });
 marcarMenu();
 
-// A fita de sites da abertura anda para o lado conforme a página desce.
-const fita = document.querySelector(".fita");
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const andar = () => {
-    const sobra = fita.scrollWidth - innerWidth;
-    fita.style.transform = `translateX(${-Math.min(scrollY * 0.6, sobra)}px)`;
-  };
-  addEventListener("scroll", andar, { passive: true });
-  andar();
-}
-
 // Carrosséis de exemplos: andam sozinhos enquanto estão na tela e param quando a pessoa mexe.
 const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll(".trilho").forEach((trilho) => {
