@@ -64,8 +64,22 @@ async function google(caminho, campos, corpo) {
   if (motivo === "SERVICE_DISABLED" || motivo === "API_KEY_SERVICE_BLOCKED") throw new Error("A Places API (New) não está ativa para esta chave. Confira os passos 3 e 6 do guia em Ajustes.");
   if (motivo === "BILLING_DISABLED") throw new Error("O faturamento não está ligado ao projeto no Google. Confira o passo 2 do guia em Ajustes.");
   if (r.status === 429) throw new Error("O limite de consultas no Google foi atingido. Tente mais tarde ou amanhã.");
-  if (r.status === 404) throw new Error("Esta empresa não está mais no Google.");
+  if (r.status === 404) throw Object.assign(new Error("Esta empresa não está mais no Google."), { sumiu: true });
   throw new Error(`O Google recusou o pedido (${r.status}). ${error.message || ""}`.trim());
+}
+
+// Liga o contato à conversa do robô. O telefone é dado do Google e não fica salvo: guardamos só um código curto,
+// feito do DDD e dos 8 últimos números (o WhatsApp às vezes omite o 9). Vazio: a empresa não tem número.
+function codigoTel(numero) {
+  const n = /^55(\d\d)9?(\d{8})$/.exec(numero || "");
+  if (!n) return "";
+  let h = 2166136261;
+  for (const d of n[1] + n[2]) h = Math.imul(h ^ d.charCodeAt(0), 16777619);
+  return ((h ^ (h >>> 15)) >>> 6).toString(36);
+}
+function ligarTelefone(e) {
+  const c = contatos[e.id], tel = codigoTel(numeroZap(e)?.numero);
+  if (c && c.tel !== tel) { c.tel = tel; salvarContatos(); }
 }
 
 /* Cartão da empresa, usado na busca e em Contatos */
@@ -84,6 +98,7 @@ function linkSeguro(url, texto) {
 function conteudoEmpresa(e, { ramo, cidade, retorno = false, naBusca = true, aoMudar = () => {} }) {
   const caixa = el("div");
   const zap = numeroZap(e);
+  ligarTelefone(e);
   // "Já tem site" é uma marca sua: vale mais que o perfil do Google e fica salva com o contato.
   let temSite = !!contatos[e.id]?.temSite;
   const site = tipoDeSite(e.websiteUri);
@@ -141,6 +156,7 @@ function conteudoEmpresa(e, { ramo, cidade, retorno = false, naBusca = true, aoM
     if (retorno) contatos[e.id].retornoAberto = hoje;
     else contatos[e.id] = Object.assign(contatos[e.id] || {}, { status: contatos[e.id]?.status || "conferir", quando: contatos[e.id]?.quando || hoje, servico, ramo, cidade, ...(temSite && { temSite }) });
     salvarContatos();
+    ligarTelefone(e);
     $("#folha").close();
     perguntar();
     confere.scrollIntoView({ block: "center" });

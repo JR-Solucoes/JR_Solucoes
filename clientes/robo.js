@@ -48,6 +48,51 @@ function conversar(tel) {
   if (!noAndroid) Object.assign(a, { target: "_blank", rel: "noopener" });
   return a;
 }
+/* Nome da empresa: a conversa do robô só traz o telefone, então procuramos em Contatos quem tem o mesmo número. */
+let procurando = false;
+const contatoDoTel = (tel) => { const cod = codigoTel(tel); return cod && Object.keys(contatos).find((id) => contatos[id].tel === cod); };
+const nomeDoTel = (tel) => memoria.get(contatoDoTel(tel))?.displayName?.text;
+function mostrarNomes() {
+  let algum = false;
+  for (const h of document.querySelectorAll("#robo-dados h2[data-tel]")) {
+    const nome = nomeDoTel(h.dataset.tel);
+    if (!nome) continue;
+    algum = true;
+    h.textContent = nome;
+    h.nextElementSibling.textContent = h.dataset.dados;
+  }
+  $("#fonte-robo").hidden = !algum;
+}
+async function buscarNomes(telefones) {
+  mostrarNomes();
+  if (procurando || !ler("chave", "")) return;
+  procurando = true;
+  const pedir = (id, campos) => google("/" + encodeURIComponent(id) + "?languageCode=pt-BR&regionCode=BR", campos);
+  const falta = () => telefones.some((t) => codigoTel(t) && !contatoDoTel(t));
+  try {
+    // Contatos antigos ainda não têm o código do telefone. Cada um é consultado uma vez só, até 30 por vez.
+    const antigos = Object.keys(contatos).filter((id) => contatos[id].tel === undefined && contatos[id].status !== "semzap").sort((a, b) => contatos[b].quando - contatos[a].quando).slice(0, 30);
+    for (const id of antigos) {
+      if (!falta()) break;
+      try {
+        const e = memoria.get(id)?.formattedAddress ? memoria.get(id) : { ...(await pedir(id, ["id", "displayName", "internationalPhoneNumber", "websiteUri"])), id };
+        memoria.set(id, e);
+        ligarTelefone(e);
+      } catch (erro) {
+        if (!erro.sumiu) throw erro;
+        if (contatos[id]) { contatos[id].tel = ""; salvarContatos(); }
+      }
+      mostrarNomes();
+    }
+    for (const id of new Set(telefones.map(contatoDoTel).filter(Boolean))) {
+      if (memoria.has(id)) continue;
+      try { memoria.set(id, { ...(await pedir(id, ["id", "displayName"])), id }); } catch (erro) { if (!erro.sumiu) throw erro; }
+      mostrarNomes();
+    }
+  } catch { /* sem o nome, a tela segue com o telefone */ }
+  procurando = false;
+}
+
 const mudar = async (caminho, corpo, aviso) => { await robo(caminho, corpo); await desenharRobo(aviso); };
 
 async function desenharRobo(aviso = "") {
@@ -60,19 +105,20 @@ async function desenharRobo(aviso = "") {
   marcarEspera(d.espera.length);
   $("#robo-dados").hidden = false;
   $("#robo-espera").replaceChildren(...(d.espera.length ? d.espera.map((x) => el("article", { className: "empresa" },
-    el("h2", { textContent: telefone(x.telefone) }),
+    el("h2", { textContent: telefone(x.telefone), data: { tel: x.telefone, dados: `${telefone(x.telefone)} | ${hora(x.ultima)}` } }),
     el("p", { className: "dados", textContent: hora(x.ultima) }),
     el("div", { className: "selos" }, selo(x.espera)),
     el("p", { className: "fala", textContent: x.texto }),
     el("div", { className: "acoes" }, conversar(x.telefone), botao("Devolver ao robô", () => mudar("devolver", { telefone: x.telefone }, "Pronto. O robô responde a partir da próxima mensagem desta pessoa."))),
   )) : [el("p", { className: "dica", textContent: "Ninguém esperando agora." })]));
   $("#robo-pedidos").replaceChildren(...(d.pedidos.length ? d.pedidos.map((x) => el("article", { className: "empresa" },
-    el("h2", { textContent: x.nome || "Interessado" }),
+    el("h2", { textContent: x.nome || "Interessado", data: { tel: x.telefone, dados: [x.nome, telefone(x.telefone), hora(x.criado)].filter(Boolean).join(" | ") } }),
     el("p", { className: "dados", textContent: `${telefone(x.telefone)} | ${hora(x.criado)}` }),
     el("div", { className: "selos" }, selo(SITUACAO[x.situacao] || x.situacao, x.situacao === "confirmado" ? "bom" : "")),
     x.detalhe ? el("p", { className: "fala", textContent: x.detalhe }) : null,
     el("div", { className: "acoes" }, conversar(x.telefone), ...(x.situacao === "novo" ? ["confirmado", "recusado"] : ["novo"]).map((s) => botao(s === "novo" ? "Reabrir" : SITUACAO[s], () => mudar("pedido", { id: x.id, situacao: s }, s === "confirmado" ? "Situação salva. Para contar no gráfico, marque Fechou também em Contatos." : "Situação salva.")))),
   )) : [el("p", { className: "dica", textContent: "Quem pedir um serviço ao robô aparece aqui." })]));
+  buscarNomes([...d.espera, ...d.pedidos].map((x) => x.telefone));
   const c = d.consumo, linha = (a, b) => el("li", {}, el("span", { textContent: a }), el("b", { textContent: b }));
   $("#robo-situacao").replaceChildren(
     linha("Atendimento", !d.ativo ? "Desligado" : c.pausado ? "Pausado pelo limite" : "Ligado"),
