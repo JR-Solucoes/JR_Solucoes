@@ -8,6 +8,7 @@ Site de divulgação: sites, aplicativos, automações e serviços digitais. HTM
 - `index.html`: textos, preços, planos e exemplos.
 - `style.css`: visual da página principal; as cores ficam na primeira linha.
 - `base.css`: visual das páginas de `exemplos/`.
+- `modelos/lancheria/` e `modelos/barbearia/`: modelos de site, abertos pela parte de exemplos do `index.html` (capturas em `img/lancheria.jpg` e `img/barbearia4.jpg`), com a abertura em cenas, marcas e preços fictícios. Textos, preços e cores ficam no `index.html` de cada um; o visual e o movimento comuns, em `modelos/palco.css` e `modelos/palco.js`. O pedido (`pedido.js`) e o agendamento (`agenda.js`) mostram a mensagem pronta; para abrir o WhatsApp do cliente, siga o comentário dentro desses arquivos.
 - `montar.js`: parte "Veja como ficaria o seu site". Os ramos, com textos, preços de exemplo e cores, ficam no começo do arquivo, junto com as outras cores que o visitante pode escolher. O visual dos quatro modelos fica em `previa.css`.
 - `logo/`: logo em SVG, PNG e PDF.
 - `exemplos/`: demonstrações de cardápio, painel, cobrança (`automacao.html`) e orçamento de cobertura (`orcamento.html`), com dados fictícios. Os preços e as distâncias do orçamento ficam no começo do script da página.
@@ -30,7 +31,7 @@ Se mexer em `style.css`, `previa.css`, `config.js`, `app.js` ou `montar.js`, tro
 
 ## Contador de visitas
 
-Cloudflare Web Analytics, instalado antes de `</body>` em `index.html` e nas páginas de `exemplos/`. Os números ficam em dash.cloudflare.com, em Web Analytics.
+Cloudflare Web Analytics, instalado antes de `</body>` em `index.html` e nas páginas de `exemplos/` e `modelos/`. Os números ficam em dash.cloudflare.com, em Web Analytics.
 
 ## Google Search Console
 
@@ -44,6 +45,7 @@ Settings > Pages > Deploy from a branch > `main` > `/ (root)` > Save. Endereço:
 
 Fontes Funnel Display e Figtree (licenças em `fonts/`). As imagens das barbearias são capturas dos modelos em Modelo_barbearia, Modelo_barbearia2 e Modelo_barbearia3; as fotos são do Unsplash e do Pexels, com origem indicada nesses repositórios. A foto do bolo em `img/arte.jpg` é do Unsplash (`photo-1606890737304-57a1ca8a5b62`).
 
+Em `modelos/`, tábuas, molhos e objetos de barbearia foram renderizados em 3D para a JR. Os alimentos e os ambientes são fotos do Unsplash: hambúrgueres (`photo-1571091718767-18b5b1457add`, `photo-1586190848861-99aa4a171e90`, `photo-1572802419224-296b0aeee0d9`), batata frita (`photo-1630384060421-cb20d0e0649d`), milk-shake e morango (`photo-1579954115545-a95591f28bfc`), suco, limão e maracujá (`photo-1621506289937-a8e4df240d0b`), laranja (`photo-1613478223719-2ab802602423`), salão (`photo-1585747860715-2ba37e788b70`), degradê (`photo-1622286342621-4bd786c2447c`) e barba (`photo-1532710093739-9470acff878f`). Também: tomate (`photo-1592924357228-91a4daadcfea`), cebola (`photo-1618512496248-a07fe83aa8cb`), manjericão (`photo-1618375569909-3c8616cf7733`). Fontes Bowlby One e Abril Fatface (licenças em `modelos/fontes/`).
 Fotos de `img/previa/`, todas do Unsplash, na ordem abertura, itens 1 a 4 e ambiente (o código vem depois de `photo-`):
 
 - lancheria: `1594212699903-ec8a3eca50f5`, `1571091718767-18b5b1457add`, `1586190848861-99aa4a171e90`, `1573080496219-bb080dd4f877`, `1600271886742-f049cd451bba`, `1555396273-367ea4eb4db5`
