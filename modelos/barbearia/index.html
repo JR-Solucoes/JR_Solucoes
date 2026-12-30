@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sete Fios, modelo de barbearia</title>
+<meta name="claude:search" content="Modelo de site de barbearia em que cada serviço ganha uma cena com cor, palavra gigante e ferramentas realistas flutuando. A pessoa escolhe serviços, dia e horário, vê o total e gera a mensagem do agendamento.">
+<meta name="description" content="Modelo de site para barbearia: cada serviço em uma cena, preços e agendamento montado para o WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fontes/abril.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../palco.css">
+<style>
+:root{--titulo:"Abril",Georgia,serif;--fator:128;--aperto:-.01em;--escuro:#16171E;--papel:#F3EADB;--cor:#821820;--tinta:#fff}
+.marca{font-size:1.7rem}.fala .num{font-size:1.9rem}
+#agendar .largura{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+#agendar .cheio{grid-column:1/-1}
+.servicos{display:grid;gap:18px}
+.servico{position:relative;display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:8px 20px;padding:8px 28px 8px 14px;border-radius:22px;background:var(--cor);color:var(--tinta);cursor:pointer;transition:transform .25s var(--suave)}
+.servico:hover{transform:translateX(8px)}
+.servico input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}
+.servico b{display:block;font:400 1.55rem/1.1 var(--titulo)}.servico small{font-size:1rem}
+.servico .num{font-size:1.5rem}
+.servico::after{content:"";position:absolute;right:-10px;top:-10px;width:40px;height:40px;border-radius:50%;background:#F3EADB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316171E' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E") center/24px no-repeat;box-shadow:0 0 0 3px #16171E;scale:0;transition:scale .25s var(--suave)}
+.servico:has(:checked)::after{scale:1}.servico:has(:checked){box-shadow:0 0 0 4px #F3EADB,0 0 0 7px #16171E}
+.servico:has(:focus-visible){outline:3px solid #16171E;outline-offset:8px}
+.marcar{position:sticky;top:20px;display:grid;gap:20px;padding:clamp(22px,3vw,34px);border-radius:28px;background:#fff}
+fieldset{padding:0;border:0}legend{margin-bottom:8px;font-weight:700}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.fichas label{display:block}.fichas input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}
+.fichas span{display:grid;place-items:center;min-height:52px;border:2px solid #8b8478;border-radius:14px;font-weight:700;line-height:1.15;text-align:center;cursor:pointer}
+.fichas small{display:block;font-size:.875rem;font-weight:600}
+.fichas :checked+span{border-color:#821820;background:#821820;color:#fff}
+.fichas :focus-visible+span{outline:3px solid #16171E;outline-offset:3px}
+.conta{display:flex;justify-content:space-between;gap:14px;padding-top:16px;border-top:2px solid #16171E;font-weight:800}
+.marcar .botao{--cor:#fff;--tinta:#821820}
+.casa{position:relative;color:#fff;background:#16171E}
+.casa>img{width:100%;height:min(76vh,720px);object-fit:cover;object-position:50% 60%}
+.casa .largura{position:absolute;left:0;right:0;bottom:clamp(28px,5vw,64px)}
+.casa::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgb(10 8 8/.88))}.casa .largura{z-index:1}
+.duas{display:grid;grid-template-columns:1fr 1fr}.duas img{width:100%;height:clamp(240px,38vw,520px);object-fit:cover}
+@media(max-width:900px){#agendar .largura{grid-template-columns:1fr}.marcar{position:static}}
+@media(max-width:560px){.servico{grid-template-columns:92px 1fr auto;gap:12px;padding:8px 18px 8px 8px}.servico b{font-size:1.25rem}.servico .num{font-size:1.2rem}.servico::after{right:-6px;width:34px;height:34px}}
+</style>
+</head>
+<body>
+<div class="aviso"><div class="largura"><span>Modelo com marca, preços e endereço fictícios</span><a href="../../index.html#exemplos">Voltar para JR Soluções Dev</a></div></div>
+<main>
+<div class="palco" id="inicio" role="region" aria-roledescription="carrossel" aria-label="Destaques">
+  <header class="topo"><a class="marca" href="#inicio">Sete Fios</a><nav aria-label="Principal"><a href="#agendar">Serviços</a><a href="#casa">A casa</a><a href="#onde">Onde estamos</a></nav><a class="botao" href="#agendar">Agendar</a></header>
+  <div aria-hidden="true">
+    <span class="palavra" style="--l:5">Corte</span>
+    <span class="palavra" style="--l:7">Degradê</span>
+    <span class="palavra" style="--l:5">Barba</span>
+    <span class="palavra" style="--l:6">Estilo</span>
+    <span class="palavra" style="--l:5.9">Combo</span>
+    <div class="orbita"></div>
+  </div>
+  <div class="pecas">
+    <button type="button" class="peca" data-cor="#821820" data-tinta="#fff" aria-label="Ver Corte"><img src="img/cena-corte.webp" width="1320" height="1100" alt="Pote de pentes e tesoura de barbeiro"></button>
+    <button type="button" class="peca" data-cor="#0F4C75" data-tinta="#fff" aria-label="Ver Degradê"><img src="img/cena-degrade.webp" width="1320" height="1100" alt="Máquina de corte, espanador e borrifador" decoding="async"></button>
+    <button type="button" class="peca" data-cor="#C8782D" data-tinta="#1D1206" aria-label="Ver Barba"><img src="img/cena-barba.webp" width="1320" height="1100" alt="Tigela de espuma, pincel e navalha" decoding="async"></button>
+    <button type="button" class="peca" data-cor="#1C583E" data-tinta="#fff" aria-label="Ver Hidratação de barba"><img src="img/cena-estilo.webp" width="1320" height="1100" alt="Óleo de barba, pomadas e pente de madeira" decoding="async"></button>
+    <button type="button" class="peca" data-cor="#16171E" data-tinta="#fff" aria-label="Ver Combo corte e barba"><img src="img/cena-combo.webp" width="1320" height="1100" alt="Poste de barbearia, toalhas e tigela de espuma" decoding="async"></button>
+  </div>
+  <div class="ar" aria-hidden="true">
+    <div class="sopro"><i style="--x:14;--y:24;--t:9.5;--f:0.5;--g:-14deg"><img src="img/tesoura.webp" width="400" height="400" alt=""></i><i style="--x:84;--y:21;--t:10;--f:0.6;--g:10deg"><img src="img/pente.webp" width="400" height="400" alt=""></i><i style="--x:74;--y:81;--t:8;--f:0.9;--g:18deg"><img src="img/oleo.webp" width="400" height="400" alt=""></i><i style="--x:36;--y:91;--t:6;--f:0.4;--g:-22deg"><img src="img/navalha.webp" width="400" height="400" alt=""></i><i style="--x:-2;--y:48;--t:17;--f:1.8;--g:-24deg"><img src="img/pente-longe.webp" width="400" height="400" alt=""></i><i style="--x:99;--y:60;--t:18;--f:2;--g:28deg"><img src="img/lata-longe.webp" width="400" height="400" alt=""></i></div>
+    <div class="sopro"><i style="--x:14;--y:24;--t:9.5;--f:0.5;--g:-14deg"><img src="img/maquina.webp" width="400" height="400" alt=""></i><i style="--x:84;--y:21;--t:10;--f:0.6;--g:10deg"><img src="img/espanador.webp" width="400" height="400" alt=""></i><i style="--x:74;--y:81;--t:8;--f:0.9;--g:18deg"><img src="img/pente.webp" width="400" height="400" alt=""></i><i style="--x:36;--y:91;--t:6;--f:0.4;--g:-22deg"><img src="img/tesoura.webp" width="400" height="400" alt=""></i><i style="--x:-2;--y:48;--t:17;--f:1.8;--g:-24deg"><img src="img/espanador-longe.webp" width="400" height="400" alt=""></i><i style="--x:99;--y:60;--t:18;--f:2;--g:28deg"><img src="img/maquina-longe.webp" width="400" height="400" alt=""></i></div>
+    <div class="sopro"><i style="--x:14;--y:24;--t:9.5;--f:0.5;--g:-14deg"><img src="img/pincelb.webp" width="400" height="400" alt=""></i><i style="--x:84;--y:21;--t:10;--f:0.6;--g:10deg"><img src="img/navalha.webp" width="400" height="400" alt=""></i><i style="--x:74;--y:81;--t:8;--f:0.9;--g:18deg"><img src="img/oleo.webp" width="400" height="400" alt=""></i><i style="--x:36;--y:91;--t:6;--f:0.4;--g:-22deg"><img src="img/lata.webp" width="400" height="400" alt=""></i><i style="--x:-2;--y:48;--t:17;--f:1.8;--g:-24deg"><img src="img/navalha-longe.webp" width="400" height="400" alt=""></i><i style="--x:99;--y:60;--t:18;--f:2;--g:28deg"><img src="img/pincelb-longe.webp" width="400" height="400" alt=""></i></div>
+    <div class="sopro"><i style="--x:14;--y:24;--t:9.5;--f:0.5;--g:-14deg"><img src="img/lata.webp" width="400" height="400" alt=""></i><i style="--x:84;--y:21;--t:10;--f:0.6;--g:10deg"><img src="img/oleo.webp" width="400" height="400" alt=""></i><i style="--x:74;--y:81;--t:8;--f:0.9;--g:18deg"><img src="img/pente.webp" width="400" height="400" alt=""></i><i style="--x:36;--y:91;--t:6;--f:0.4;--g:-22deg"><img src="img/pincelb.webp" width="400" height="400" alt=""></i><i style="--x:-2;--y:48;--t:17;--f:1.8;--g:-24deg"><img src="img/oleo-longe.webp" width="400" height="400" alt=""></i><i style="--x:99;--y:60;--t:18;--f:2;--g:28deg"><img src="img/lata-longe.webp" width="400" height="400" alt=""></i></div>
+    <div class="sopro"><i style="--x:14;--y:24;--t:9.5;--f:0.5;--g:-14deg"><img src="img/poste.webp" width="400" height="400" alt=""></i><i style="--x:84;--y:21;--t:10;--f:0.6;--g:10deg"><img src="img/tesoura.webp" width="400" height="400" alt=""></i><i style="--x:74;--y:81;--t:8;--f:0.9;--g:18deg"><img src="img/pincelb.webp" width="400" height="400" alt=""></i><i style="--x:36;--y:91;--t:6;--f:0.4;--g:-22deg"><img src="img/navalha.webp" width="400" height="400" alt=""></i><i style="--x:-2;--y:48;--t:17;--f:1.8;--g:-24deg"><img src="img/tesoura-longe.webp" width="400" height="400" alt=""></i><i style="--x:99;--y:60;--t:18;--f:2;--g:28deg"><img src="img/poste-longe.webp" width="400" height="400" alt=""></i></div>
+  </div>
+  <div class="falas">
+    <div class="fala"><h1>Corte na tesoura</h1><p>Lavagem, corte e finalização, sem pressa e do seu jeito.</p><div class="compra"><strong class="num" data-preco-de="Corte"></strong><button type="button" class="botao" data-escolher="Corte">Agendar</button></div></div>
+    <div class="fala"><h2>Degradê na máquina</h2><p>Transição limpa, com acabamento na navalha.</p><div class="compra"><strong class="num" data-preco-de="Degradê"></strong><button type="button" class="botao" data-escolher="Degradê">Agendar</button></div></div>
+    <div class="fala"><h2>Barba com toalha quente</h2><p>Espuma no pincel, navalha afiada e bálsamo no final.</p><div class="compra"><strong class="num" data-preco-de="Barba"></strong><button type="button" class="botao" data-escolher="Barba">Agendar</button></div></div>
+    <div class="fala"><h2>Hidratação e estilo</h2><p>Óleo, cera e modelagem para a barba ficar no lugar.</p><div class="compra"><strong class="num" data-preco-de="Hidratação de barba"></strong><button type="button" class="botao" data-escolher="Hidratação de barba">Agendar</button></div></div>
+    <div class="fala"><h2>Combo corte e barba</h2><p>O serviço completo, em uma hora só para você.</p><div class="compra"><strong class="num" data-preco-de="Combo corte e barba"></strong><button type="button" class="botao" data-escolher="Combo corte e barba">Agendar</button></div></div>
+  </div>
+  <div class="comando">
+    <button type="button" class="anda" data-passo="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <div class="pontos"><button type="button" aria-label="Corte"></button><button type="button" aria-label="Degradê"></button><button type="button" aria-label="Barba"></button><button type="button" aria-label="Hidratação de barba"></button><button type="button" aria-label="Combo corte e barba"></button></div>
+    <button type="button" class="anda" data-passo="1" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button type="button" class="pausa">Pausar</button>
+  </div>
+</div>
+
+<section class="bloco" id="agendar"><div class="largura">
+  <div class="cheio"><h2>Escolha o serviço e o horário</h2><p class="sub">Pode marcar mais de um. O tempo e o valor somam sozinhos.</p></div>
+  <ul class="servicos" id="servicos">
+      <li><label class="servico" style="--cor:#821820;--tinta:#fff"><input type="checkbox" value="Corte" data-preco="50" data-minutos="40"><img src="img/cena-corte.webp" width="1320" height="1100" loading="lazy" alt=""><span><b>Corte</b><small>40 min</small></span><strong class="num">R$ 50,00</strong></label></li>
+      <li><label class="servico" style="--cor:#0F4C75;--tinta:#fff"><input type="checkbox" value="Degradê" data-preco="55" data-minutos="45"><img src="img/cena-degrade.webp" width="1320" height="1100" loading="lazy" alt=""><span><b>Degradê</b><small>45 min</small></span><strong class="num">R$ 55,00</strong></label></li>
+      <li><label class="servico" style="--cor:#C8782D;--tinta:#1D1206"><input type="checkbox" value="Barba" data-preco="40" data-minutos="30"><img src="img/cena-barba.webp" width="1320" height="1100" loading="lazy" alt=""><span><b>Barba</b><small>30 min</small></span><strong class="num">R$ 40,00</strong></label></li>
+      <li><label class="servico" style="--cor:#1C583E;--tinta:#fff"><input type="checkbox" value="Hidratação de barba" data-preco="30" data-minutos="20"><img src="img/cena-estilo.webp" width="1320" height="1100" loading="lazy" alt=""><span><b>Hidratação de barba</b><small>20 min</small></span><strong class="num">R$ 30,00</strong></label></li>
+      <li><label class="servico" style="--cor:#16171E;--tinta:#fff"><input type="checkbox" value="Combo corte e barba" data-preco="80" data-minutos="60"><img src="img/cena-combo.webp" width="1320" height="1100" loading="lazy" alt=""><span><b>Combo corte e barba</b><small>60 min</small></span><strong class="num">R$ 80,00</strong></label></li>
+  </ul>
+  <form class="marcar" id="marcar">
+    <fieldset><legend>Dia</legend><div class="fichas" id="dias"></div></fieldset>
+    <fieldset><legend>Horário</legend><div class="fichas" id="horas"></div></fieldset>
+    <label for="nome">Seu nome<input id="nome" autocomplete="name" required></label>
+    <p class="conta" aria-live="polite"><span id="tempo"></span><span id="total"></span></p>
+    <button class="botao" id="enviar">Ver mensagem do agendamento</button>
+    <div id="mensagem" role="status"></div>
+  </form>
+</div></section>
+
+<section class="casa" id="casa"><img src="img/salao.jpg" width="1600" height="1066" loading="lazy" alt="Salão com três cadeiras de barbeiro, espelhos e parede de tijolos"><div class="largura"><h2>Senta, relaxa e deixa com a gente</h2><p class="sub">Três cadeiras, hora marcada e nada de fila.</p></div></section>
+<div class="duas"><img src="img/degrade.jpg" width="1000" height="667" loading="lazy" alt="Barbeiro finalizando um degradê"><img src="img/barba.jpg" width="1000" height="667" loading="lazy" alt="Espuma sendo aplicada com pincel antes de fazer a barba"></div>
+
+<section class="bloco onde" id="onde"><div class="largura">
+  <div><h2>Sua cadeira está esperando</h2><p class="sub">Chegue cinco minutos antes e o café é por nossa conta.</p></div>
+  <div><h3>Horário</h3><dl><dt>Terça a sexta</dt><dd>9h às 20h</dd><dt>Sábado</dt><dd>9h às 17h</dd><dt>Domingo e segunda</dt><dd>Fechado</dd></dl></div>
+  <div><h3>Onde</h3><p>Rua Exemplo, 77<br>Centro, sua cidade</p></div>
+</div></section>
+</main>
+<footer><div class="largura"><span>Barbearia Sete Fios (marca fictícia)</span><a href="https://wa.me/5551997738848?text=Ol%C3%A1!%20Vi%20o%20modelo%20de%20barbearia%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quero um site assim, com a JR Soluções Dev</a></div></footer>
+<script src="../palco.js"></script>
+<script src="agenda.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b80daadeba8140079448a4d7ef35f409"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
