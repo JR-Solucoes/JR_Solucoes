@@ -13,6 +13,7 @@ Site de divulgação: sites, aplicativos, automações e serviços digitais. HTM
 - `montar.js`: parte "Veja como ficaria o seu site". Os ramos, com textos, preços de exemplo e cores, ficam no começo do arquivo, junto com as outras cores que o visitante pode escolher. O visual dos quatro modelos fica em `previa.css`.
 - `logo/`: logo em SVG, PNG e PDF.
 - `exemplos/`: demonstrações de cardápio, painel, cobrança (`automacao.html`) e orçamento de cobertura (`orcamento.html`), com dados fictícios. Os preços e as distâncias do orçamento ficam no começo do script da página.
+- `arte-em-fios/`: site da Arte em Fios Crochê, independente do restante.
 
 ## Instagram
 
