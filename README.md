@@ -10,7 +10,7 @@ Site de divulgação: sites, aplicativos, automações e serviços digitais. HTM
 - `base.css`: visual das páginas de `exemplos/`.
 - `logo/`: logo em SVG, PNG e PDF.
 - `exemplos/`: demonstrações de cardápio, painel e automação, com dados fictícios.
-- `bela-essencia/`: site da Bela Essência (sabonetes artesanais). Textos dos sabonetes, fotos e contatos ficam em `bela-essencia/config.js`. Antes de divulgar, troque os exemplos, mude `exemplo` para `false` e apague a linha `noindex` do `index.html`.
+- `bela-essencia/`: site da Bela Essência (sabonetes artesanais). Textos dos sabonetes e contatos ficam em `bela-essencia/config.js`; as fotos, em `bela-essencia/fotos/` (recortadas de prints do Instagram da marca, troque pelas originais). Antes de divulgar, apague a linha `noindex` do `index.html`.
 
 ## Contador de visitas
 
