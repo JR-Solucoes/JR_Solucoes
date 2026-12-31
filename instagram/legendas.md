@@ -154,7 +154,7 @@ Coloque a figurinha de Link no espaço livre abaixo de "Quero ver funcionando".
 
 Não publique sem a figurinha: é ela que leva ao teste. Depois, guarde nos Destaques com o nome "Automação".
 
-### Vídeo: video-animacao.mp4 (Reel, 20 segundos)
+### Vídeo: video-animacao.mp4 (Reel, 21 segundos)
 
 E se cada produto do seu negócio ganhasse uma cena só dele?
 

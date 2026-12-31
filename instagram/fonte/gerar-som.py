@@ -1,7 +1,7 @@
 # python3 gerar-som.py   (precisa do numpy e do ffmpeg). Trilha original do video-animacao, 120 batidas por minuto.
 import os,tempfile
 import numpy as np,subprocess,wave
-R=44100;T=20.5;N=int(R*T);t=np.arange(N)/R;rng=np.random.default_rng(3);L=np.zeros(N);Rr=np.zeros(N);duck=np.ones(N)
+R=44100;T=21;N=int(R*T);t=np.arange(N)/R;rng=np.random.default_rng(3);L=np.zeros(N);Rr=np.zeros(N);duck=np.ones(N)
 def add(at,s,g=1,pan=0):
     i=int(at*R);
     if i<0:s=s[-i:];i=0
@@ -21,14 +21,14 @@ def bass(n,d=.24):
 def pad(ns,d):
     a=x(d);e=np.minimum(1,a/.25)*np.minimum(1,(d-a)/.3);return sum(np.sin(2*np.pi*m(n)*(1+w)*a) for n in ns for w in(-.0018,.0018))*e/len(ns)
 A=[(45,[57,60,64,67]),(41,[57,60,65,69]),(48,[55,60,64,67]),(43,[55,59,62,67])]  # Am7 F C G
-for b in range(41):
-    at=b*.5;ac=A[(b//4)%4];fim=at>=16.5;quebra=11.5<=at<12.5
-    if not quebra and at<19.5:
+for b in range(42):
+    at=b*.5;ac=A[(b//4)%4];fim=at>=16.5;quebra=10.5<=at<11.5
+    if not quebra and at<20:
         add(at,kick,.62);i=int(at*R);w=int(.3*R);duck[i:i+w]=np.minimum(duck[i:i+w],(.35+.65*np.linspace(0,1,w))[:len(duck[i:i+w])])
         if b%2:add(at,clap,.16)
         add(at+.25,hat,.13,.25);add(at+.125,hat,.05,-.3);add(at+.375,hat,.05,-.3)
         for o in(.25,.375 if b%2 else .25):add(at+o,bass(ac[0]-12+12*(ac[0]<43)),.17)
-    if at<19.5:
+    if at<20:
         for j,o in enumerate((0,.125,.25,.375)):
             if (b*4+j)%16 in(0,3,6,8,11,14):add(at+o,pluck(ac[1][(b+j)%4]+12),.12,.35*(-1)**j)
 P=np.zeros(N)
@@ -39,10 +39,10 @@ for v in(L,Rr):pass
 wsh=x(.5);w=filt(rng.normal(size=len(wsh)),500,6000)*np.sin(np.pi*wsh/.5)**3
 S=lambda v:v*duck*.35+v*.65
 L,Rr=S(L),S(Rr)
-for cte in(2.5,4,5.5,7,8.5,10,11.5,16.5):add(cte-.2,w,.2 if cte<11 else .3,.2*(-1)**int(cte*2))
-k=x(.05);add(14.35,np.sin(2*np.pi*1400*k)*np.exp(-90*k),.3)
-for j,n in enumerate((76,81)):add(14.6+j*.09,pluck(n,.6),.2)
-for n in(57,64,69,72):add(19.5,pluck(n,1),.16)
+for cte in(2.5,4,5.5,7,8,9,10.5,16):add(cte-.2,w,.2 if cte<10 else .3,.2*(-1)**int(cte*2))
+k=x(.05);add(13.08,np.sin(2*np.pi*1400*k)*np.exp(-90*k),.3)
+for j,n in enumerate((76,81)):add(13.35+j*.09,pluck(n,.6),.2)
+for n in(57,64,69,72):add(20,pluck(n,1),.16)
 st=np.stack([L,Rr],1);env=np.minimum(1,(T-t)/.7)[:,None]*np.minimum(1,(t+.01)/.02)[:,None];st=np.tanh(st*1.15)*env;st*=.85/np.abs(st).max()
 W=os.path.join(tempfile.mkdtemp(),'som.wav')
 with wave.open(W,'wb') as f:f.setnchannels(2);f.setsampwidth(2);f.setframerate(R);f.writeframes((st*32767).astype('<i2').tobytes())
