@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="marca.css"><style>
+@font-face{font-family:Bowlby;src:url(../../modelos/fontes/bowlby.woff2)}
+@font-face{font-family:Abril;src:url(../../modelos/fontes/abril.woff2)}
+body{width:1080px;height:1920px;overflow:hidden;position:relative}
+#palco,#palco::before{position:absolute;inset:0}
+#palco::before{content:"";background:radial-gradient(75% 45% at 50% 52%,rgb(255 255 255/.28),transparent 75%),linear-gradient(transparent 60%,rgb(0 0 0/.3))}
+.titulo{position:absolute;z-index:9;left:70px;top:215px;width:900px;font-size:108px;line-height:.98;text-wrap:balance}
+.gigante{position:absolute;left:0;width:1080px;text-align:center;top:455px;height:330px;line-height:330px;text-transform:uppercase;white-space:nowrap}
+.orbita{position:absolute;left:-150px;top:830px;width:1380px;height:420px;border:3px solid;border-radius:50%;opacity:.22}
+.peca{position:absolute;left:0;top:545px;width:1080px}
+.solto{position:absolute;z-index:6}
+.legenda{position:absolute;z-index:8;left:70px;top:1462px;display:flex;align-items:center;gap:26px;white-space:nowrap}
+.legenda b{font-weight:400;font-size:58px}.legenda span{padding:10px 30px 12px;border-radius:60px;font-size:50px}
+.aviso{position:absolute;z-index:9;left:70px;top:1572px;font-size:32px;opacity:.9}
+.folha{position:absolute;inset:0;z-index:10;overflow:hidden;visibility:hidden}
+#tela{height:1000px;overflow:hidden;position:relative;border-radius:58px;background:#FFF3DC}
+#tela img{position:absolute;left:0;top:0;border-radius:0}
+#dedo{position:absolute;width:84px;height:84px;margin:-42px;border-radius:50%;background:rgb(12 16 56/.35);border:6px solid #fff;opacity:0}
+</style><body>
+<div id="palco"><div class="orbita"></div></div>
+<h1 class="titulo" id="t1">E se o seu site fosse assim?</h1>
+<h1 class="titulo" id="t2">Cada lanche ganha uma cena</h1>
+<h1 class="titulo" id="t3">E cada serviço também</h1>
+<p class="aviso">Modelos com marcas e preços fictícios</p>
+<div class="folha" id="pedido" style="background:#F2A014;color:#3A1503">
+ <h1 class="titulo" id="t4">O cliente monta o pedido</h1><h1 class="titulo" id="t5">E a mensagem já sai pronta</h1>
+ <div class="fone" id="fone" style="left:200px;top:480px;width:640px"><div id="tela"><img id="c1" src="capturas/lancheria-cardapio.jpg"><img id="c2" src="capturas/lancheria-pedido.jpg"><img id="c3" src="capturas/lancheria-mensagem.jpg"><div id="dedo"></div></div></div>
+</div>
+<div class="folha" id="fim" style="background:var(--azul);color:#fff">
+ <h1 class="titulo" id="t6" style="top:270px;width:900px;font-size:128px">Quer um site assim no seu negócio?</h1>
+ <img id="notebook" src="../../img/cenas/cena-sites.webp" style="position:absolute;left:110px;top:610px;width:850px">
+ <p class="x" style="position:absolute;left:70px;top:1335px;font-size:52px">Chame no WhatsApp ou pelo link da bio</p>
+ <p class="num x" style="position:absolute;left:70px;top:1405px;font-size:108px;color:var(--lima)">(51) 98061-6350</p>
+ <img class="x" src="../../logo/jr-solucoes-fundo-escuro.svg" style="position:absolute;left:60px;top:1545px;height:80px">
+</div>
+<script src="anima.js"></script><script>
+// [pasta, cena, palavra, cor, tinta, nome, preço, objetos soltos, segundo em que entra]. A troca de cenas segue 120 batidas por minuto.
+const L='lancheria',B='barbearia',M=[
+[L,'cheddar','Cheddar','#F2A014','#3A1503','Duplo cheddar','R$ 36',['tomate','fritapal','cebola'],0],
+[L,'salada','Salada','#2F7A2A','#FFFFFF','Xis salada','R$ 24',['cebola','tomate','folha'],2.5],
+[L,'morango','Morango','#C92D62','#FFFFFF','Milk-shake','R$ 18',['morango','morango','folha'],4],
+[L,'laranja','Laranja','#EE6E14','#3A1503','Suco de laranja','R$ 10',['laranja','limao','maracuja'],5.5],
+[B,'corte','Corte','#821820','#FFFFFF','Corte na tesoura','R$ 50',['tesoura','pente','oleo'],7],
+[B,'degrade','Degradê','#0F4C75','#FFFFFF','Degradê','R$ 55',['maquina','espanador','tesoura'],8.5],
+[B,'combo','Combo','#16171E','#FFFFFF','Corte e barba','R$ 80',['poste','navalha','pincelb'],10]];
+const PEDIDO=11.5,FIM=16.5;window.DUR=20.5;
+const palco=$('#palco'),mix=(a,b,k)=>a+(b-a)*k,rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),cor=(a,b,k)=>`rgb(${rgb(a).map((v,i)=>mix(v,rgb(b)[i],k)).join()})`;
+const el=(c,pai=palco,tag='div')=>{const e=document.createElement(tag);e.className=c;pai.append(e);return e},foto=(m,n,c)=>{const e=el(c,palco,'img');e.src=`../../modelos/${m[0]}/img/${n}.webp`;return e};
+const C=M.map(m=>{const g=el('gigante');g.textContent=m[2];g.style.fontFamily=m[0]==L?'Bowlby':'Abril';g.style.color=m[4];
+ const pc=foto(m,'cena-'+m[1],'peca'),so=m[7].map(n=>foto(m,n,'solto')),le=el('legenda');le.innerHTML=`<b>${m[5]}</b><span>${m[6]}</span>`;le.style.color=m[4];le.style.fontFamily=m[0]==L?'Bowlby':'Abril';le.lastChild.style.cssText=`background:${m[4]};color:${m[3]}`;return{g,pc,so,le}});
+document.fonts.ready.then(()=>{C.forEach(({g})=>{g.style.fontSize='200px';const r=document.createRange();r.selectNodeContents(g);g.style.fontSize=Math.min(330,200*1010/r.getBoundingClientRect().width)+'px'});seek(0)});
+// lugares na órbita: [x, y, tamanho, opacidade] a 0, 1, 2 e 3 passos do centro
+const O=[[0,0,1,1],[400,-215,.36,1],[215,-400,.17,1],[0,-430,.1,0]];
+const lugar=d=>{const a=Math.min(3,Math.abs(d)),i=Math.min(2,Math.floor(a)),v=O[i].map((x,j)=>mix(x,O[i+1][j],a-i));v[0]*=Math.sign(d);return v};
+const S=[[130,560,210,-14],[935,600,220,12],[960,1290,170,18]];
+const folha=(e,t,a,f=99)=>{const k=p(t,a,.6,vai);e.style.visibility=t>=a&&t<f?'visible':'hidden';e.style.transform=`translateY(${(1-k)*1920}px)`;e.style.borderRadius=`${(1-k)*160}px ${(1-k)*160}px 0 0`};
+const titulo=(e,t,a,f)=>{e.style.visibility=t>=a&&t<f?'visible':'hidden';entra(e,t,a)};
+window.seek=t=>{
+ let pos=0;M.forEach((m,i)=>{if(i)pos+=p(t,m[8]-.15,.6,vai)});
+ const i=Math.min(M.length-2,Math.floor(pos)),k=pos-i;palco.style.background=cor(M[i][3],M[i+1][3],k);const ti=cor(M[i][4],M[i+1][4],k);
+ $('.orbita').style.color=ti;$('.aviso').style.color=ti;document.querySelectorAll('#t1,#t2,#t3').forEach(h=>h.style.color=ti);
+ C.forEach((c,n)=>{const d=n-pos,a=Math.abs(d),[x,y,e,o]=lugar(d),ini=n?M[n][8]:-1,idade=t-ini;
+  c.pc.style.opacity=o;c.pc.style.zIndex=Math.round(5-a);c.pc.style.transform=`translate(${x}px,${y+(a<.5?Math.sin(t*2)*9:0)}px) scale(${e*(a<.02?1+.035*cl(idade/2.5):1+.035*cl(1-a*3))})`;
+  c.g.style.opacity=cl(1-a*1.6);c.g.style.transform=`translateY(${d*190}px) scale(${1-.12*a})`;
+  c.le.style.opacity=cl(1-a*3);c.le.style.transform=`translateY(${Math.max(0,a)*90}px)`;
+  c.so.forEach((s,j)=>{const[X,Y,w,g]=S[j],q=cl(1-a*1.4),f=q*q*(3-2*q);s.style.width=w+'px';s.style.left=mix(540,X,f)-w/2+'px';s.style.top=mix(900,Y,f)-w/2+Math.sin(t*2.2+j*2)*14+'px';s.style.opacity=cl(q*2);s.style.transform=`rotate(${g+(1-f)*110+Math.sin(t*1.7+j)*6}deg) scale(${.2+.8*f})`})});
+ titulo($('#t1'),t+1,0,3.35);titulo($('#t2'),t,2.5,6.85);titulo($('#t3'),t,7,99); // o primeiro título já começa na tela, para servir de capa
+ folha($('#pedido'),t,PEDIDO,FIM+.7);titulo($('#t4'),t,PEDIDO+.2,14.2);titulo($('#t5'),t,14.3,99);
+ $('#c1').style.transform=`translateY(${-p(t,PEDIDO+.5,1.5,vai)*1490}px)`;
+ const r2=p(t,13.75,.5,vai),s2=p(t,13.3,.4),s3=p(t,14.5,.4);$('#c2').style.transform=`translateY(${(1-s2)*1400-316*r2}px)`;$('#c3').style.opacity=s3;$('#c3').style.transform='translateY(-316px)';
+ const D=$('#dedo'),b=Math.max(0,1-Math.abs(t-14.35)/.28);D.style.left='305px';D.style.top='885px';D.style.opacity=b;D.style.transform=`scale(${1.5-.5*b})`;
+ $('#fone').style.transform=`translateY(${(1-p(t,PEDIDO+.1,.9))*200}px)`;
+ folha($('#fim'),t,FIM);entra($('#t6'),t,FIM+.3);
+ const n=p(t,FIM+.4,.8);$('#notebook').style.opacity=cl(n*1.6);$('#notebook').style.transform=`translateY(${(1-n)*160+Math.sin(t*2)*8}px)`;
+ document.querySelectorAll('.x').forEach((x,i)=>sobe(x,t,FIM+.8+i*.15));
+};
+</script></body></html>

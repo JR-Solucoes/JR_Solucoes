@@ -153,3 +153,19 @@ Coloque a figurinha de Link no espaço livre abaixo de "Quero ver funcionando".
 - Texto da figurinha: Testar agora
 
 Não publique sem a figurinha: é ela que leva ao teste. Depois, guarde nos Destaques com o nome "Automação".
+
+### Vídeo: video-animacao.mp4 (Reel, 20 segundos)
+
+E se cada produto do seu negócio ganhasse uma cena só dele?
+
+Na lancheria, o cliente vê o lanche, monta o pedido e a mensagem já sai pronta para o WhatsApp. Na barbearia, escolhe o serviço, o dia e o horário.
+
+Quer testar? Os dois modelos estão no link da bio, na parte de exemplos.
+
+Qual combina mais com o seu negócio: 🍔 ou 💈? Conte nos comentários, ou chame no WhatsApp: (51) 98061-6350
+
+(Modelos com marcas e preços fictícios.)
+
+#criacaodesites #lancheria #barbearia #pequenosnegocios #sapiranga
+
+Capa: use o primeiro quadro do vídeo. O som é original e pode ser usado sem problema de direitos; se preferir uma música do Instagram, abaixe o volume do vídeo na hora de publicar.
