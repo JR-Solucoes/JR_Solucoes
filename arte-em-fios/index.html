@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arte em Fios Crochê</title>
+<meta name="description" content="Sousplats, centros de mesa e descansos de panela em crochê, feitos à mão por encomenda. Fale pelo direct do Instagram @_arteem_fios.">
+<meta name="theme-color" content="#8f3f4a">
+<meta property="og:title" content="Arte em Fios Crochê">
+<meta property="og:description" content="Peças de crochê para a mesa, feitas à mão por encomenda.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="marca" href="#inicio"><img src="img/logo.jpg" alt="" width="48" height="48">Arte em Fios</a>
+  <nav aria-label="Principal">
+    <a href="#pecas">Peças</a><a href="#monte">Monte a sua</a><a href="#encomendar">Como encomendar</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="texto">
+    <h1>Crochê feito à mão para a sua mesa</h1>
+    <p>Sousplats, centros de mesa e descansos de panela, feitos ponto por ponto, por encomenda.</p>
+    <div class="acoes"><a class="botao" href="#monte">Monte a sua peça</a><a class="linha" href="https://www.instagram.com/_arteem_fios/">Ver no Instagram</a></div>
+  </div>
+  <div class="palco" id="palco" role="img" aria-label="Animação de uma toalhinha redonda sendo crochetada ponto a ponto">
+    <canvas class="sombra"></canvas><canvas class="fio"></canvas>
+    <svg id="cena" aria-hidden="true">
+      <path id="fioSolto" fill="none" stroke="#fff3e8" stroke-width="4" stroke-linecap="round"/>
+      <g id="novelo"><use href="#bola"/></g>
+      <g id="agulha"><path d="M4 5C-4 5-8-2-3-7c4-4 10-2 12 2L60 78l-7 6L6 14z" fill="#d9b36c"/><path d="M9-3 60 78l-3 3L6 1z" fill="#f4dca6"/><path d="M52 82l9-7 62 88c5 8-6 16-12 9z" fill="#b9cfc9"/><path d="M58 78l3-3 62 88c2 3 1 6-1 8z" fill="#dfebe8"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="pecas" id="pecas">
+  <div class="titulo"><h2>Peças que já saíram da agulha</h2><p>Fotos publicadas no perfil <a href="https://www.instagram.com/_arteem_fios/">@_arteem_fios</a>.</p></div>
+  <div class="grade">
+    <figure><div><img src="img/jogo-sousplat.jpg" alt="Mesa com quatro sousplats redondos e um descanso de panela retangular em crochê cru com detalhe marrom" width="1080" height="1440"></div><figcaption><b>Jogo de sousplat com descanso de panela</b>Cru com contorno marrom</figcaption></figure>
+    <figure><div><img src="img/centro-de-mesa.jpg" alt="Centro de mesa redondo em crochê cru com um vaso de flores secas" width="1080" height="1440"></div><figcaption><b>Centro de mesa</b>Redondo, com desenho em pétalas</figcaption></figure>
+    <figure><div><img src="img/encomenda.jpg" alt="Três peças redondas de crochê cru com borda azul sobre madeira" width="1080" height="1440"></div><figcaption><b>Encomenda pronta</b>Trio cru com borda azul</figcaption></figure>
+  </div>
+</section>
+
+<section class="festa">
+  <div class="titulo"><h2>Mesa de festa também pede crochê</h2><p>Inspirações para o Natal e o réveillon com jogo de sousplat.</p></div>
+  <div class="dupla">
+    <figure><div><img src="img/natal-vermelho.jpg" alt="Mesa de Natal com sousplats de crochê em vermelho, verde e branco" loading="lazy" width="1080" height="1080"></div><figcaption>Vermelho, verde e branco</figcaption></figure>
+    <figure><div><img src="img/natal-dourado.jpg" alt="Mesa de festa com sousplats de crochê branco e borda dourada" loading="lazy" width="1080" height="864"></div><figcaption>Branco com borda dourada</figcaption></figure>
+  </div>
+</section>
+
+<section class="monte" id="monte">
+  <div class="previa"><div class="peca" id="peca"><canvas class="sombra"></canvas><canvas class="fio"></canvas><i class="prato"></i></div></div>
+  <form id="form">
+    <h2>Monte a sua peça</h2>
+    <p>Escolha e veja o crochê se refazer. No fim, a mensagem fica pronta para mandar no direct.</p>
+    <fieldset><legend>Peça</legend><div class="opcoes" id="tipos"></div></fieldset>
+    <fieldset><legend>Cor do fio</legend><div class="cores" id="fios"></div></fieldset>
+    <fieldset><legend>Cor da borda</legend><div class="cores" id="bordas"></div></fieldset>
+    <fieldset><legend>Quantidade</legend><div class="qtd"><button type="button" id="menos" aria-label="Diminuir">−</button><output id="qtd" aria-live="polite">4</output><button type="button" id="mais" aria-label="Aumentar">+</button></div></fieldset>
+    <blockquote id="msg"></blockquote>
+    <div class="acoes"><button class="botao" type="button" id="copiar">Copiar mensagem</button><a class="linha" href="https://ig.me/m/_arteem_fios">Abrir o direct</a></div>
+    <p class="nota" id="aviso" role="status">Desenho ilustrativo. Cores, tamanho e valor são confirmados na conversa.</p>
+  </form>
+</section>
+
+<section class="passos" id="encomendar">
+  <h2>Da conversa até a sua mesa</h2>
+  <div class="trilho">
+    <svg id="trilho" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path id="guia" d="M0 120C120 20 260 20 340 110S560 200 640 100 860 10 940 100s180 70 260 0" fill="none" stroke="#8f3f4a" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1"/></svg>
+    <svg id="rolando" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#bola"/></svg>
+  </div>
+  <ol>
+    <li><h3>Chame no direct</h3><p>Conte qual peça você quer, as cores e a quantidade. Foto da mesa ajuda.</p></li>
+    <li><h3>Combine os detalhes</h3><p>Tamanho, valor, prazo e entrega são acertados direto com quem faz.</p></li>
+    <li><h3>Receba a sua peça</h3><p>O crochê é feito à mão para o seu pedido, do primeiro ponto ao acabamento.</p></li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.jpg" alt="Arte em Fios, crochê feito com amor" width="150" height="150">
+  <div><h2>Vamos crochetar a sua?</h2><p>As encomendas são pelo direct do Instagram.</p></div>
+  <a class="botao" href="https://ig.me/m/_arteem_fios">Falar com @_arteem_fios</a>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="c"><circle r="54"/></clipPath>
+<g id="bola"><circle r="54" fill="#e9a9a4"/><g clip-path="url(#c)" fill="none" stroke-width="5" stroke-linecap="round"><g stroke="#cf7f7f"><path d="M-60-20Q0-70 60-10M-60 0Q0-50 60 10M-60 20Q0-30 60 30"/><path d="M-20 60Q-40 10 20-60M0 60Q-20 10 40-60M20 60Q0 10 56-50"/></g><g stroke="#f7cdc7"><path d="M-60-10Q0-60 60 0M-60 10Q0-40 60 20"/><path d="M-10 60Q-30 10 30-60M10 60Q-10 10 50-56"/></g><path d="M-50 40Q0 70 50 34M-54 28Q0 58 56 20" stroke="#b96369"/></g></g></defs></svg>
+<script src="app.js"></script>
+</body>
+</html>

@@ -10,6 +10,7 @@ Site de divulgação: sites, aplicativos, automações e serviços digitais. HTM
 - `base.css`: visual das páginas de `exemplos/`.
 - `logo/`: logo em SVG, PNG e PDF.
 - `exemplos/`: demonstrações de cardápio, painel e automação, com dados fictícios.
+- `arte-em-fios/`: site da Arte em Fios Crochê, independente do restante.
 
 ## Contador de visitas
 
