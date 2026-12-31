@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Açaí da Ilha, exemplo de venda de açaí</title>
+<meta name="description" content="Exemplo de site para venda de açaí: copo em 3D que o cliente monta escolhendo tamanho e acompanhamentos, com total e pedido prontos.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="3d/palco.css">
+<style>
+@font-face{font-family:"Unbounded";src:url(../fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--titulo:800 1rem "Unbounded","Arial Black",sans-serif;--aperto:-.045em;--barra:#2B0730;--barra-texto:#FFEFF6;--acao:#FFE04A;--acao-texto:#2B0730;--marcado:#FFE04A;--marcado-texto:#2B0730;--texto:#fff}
+body{background:#4A0F52;color:#fff}
+h1{font-size:clamp(2.3rem,7vw,6.4rem)}h2{font-size:clamp(1.75rem,3.9vw,3.1rem)}
+.topo .nome{font-size:1.1rem}
+.pilulas span{padding-inline:14px}
+.conta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px}
+.conta strong{font:var(--titulo);font-size:1.7rem}
+.frutas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.frutas figure{margin:0}.frutas .foto{aspect-ratio:1;display:block}
+.frutas figcaption{padding:18px 22px;background:#D61C4E;font-weight:700;font-size:1.1rem}
+.tam{background:#FFE04A;color:#2B0730}
+.tam ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:20px;margin-top:40px}
+.tam li{text-align:center}
+.tam svg{display:block;margin:0 auto 14px;height:auto}
+.tam b{font:var(--titulo);font-size:clamp(1.05rem,2.6vw,1.9rem);display:block}
+.tam p{font-size:1.15rem;font-weight:600}
+.tigela{display:grid;grid-template-columns:1fr 1fr;background:#000}
+.tigela .foto{max-height:680px}
+.tigela div{padding:clamp(32px,6vw,88px);align-self:center}
+.tigela p{margin:16px 0 24px;font-size:1.1rem}
+@media(max-width:760px){.tigela{grid-template-columns:minmax(0,1fr)}.tigela .foto{max-height:420px}.frutas figcaption{padding:12px;font-size:1rem}}
+</style></head><body>
+<div class="faixa"><div class="largura"><span>Demonstração, dados fictícios</span><a href="../index.html#exemplos">JR Soluções Dev</a></div></div>
+<header class="topo"><div class="largura"><a class="nome" href="#inicio">Açaí da Ilha</a><a href="#tamanhos">Tamanhos</a><a href="#onde">Onde fica</a><a class="botao" href="#monte">Montar o meu</a></div></header>
+<main>
+<div class="historia" id="inicio"><div class="fixo" aria-hidden="true"></div>
+  <section class="cap abre"><div class="largura"><h1>Gelado até a última colher</h1><div class="pe"><p>Açaí cremoso no copo, com o que você quiser por cima.</p><a class="botao" href="#monte">Montar o meu</a></div></div></section>
+  <section class="cap"><div class="largura"><h2>Fruta de verdade por cima</h2><p>Morango, banana e mirtilo cortados na hora, granola crocante e leite condensado.</p></div></section>
+  <section class="cap dir"><div class="largura"><h2>Cremoso de cima a baixo</h2><p>Tem camada no meio do copo também, para a granola não acabar antes do açaí.</p></div></section>
+  <section class="cap monta" id="monte"><div class="largura"><h2>Monte o seu</h2>
+    <fieldset><legend>Tamanho</legend><div class="pilulas" id="tam"></div></fieldset>
+    <fieldset><legend>Acompanhamentos (3 inclusos, R$ 3 cada extra)</legend><div class="pilulas" id="extras"></div></fieldset>
+    <div class="conta"><strong id="total" aria-live="polite"></strong><button class="botao" id="pedir" type="button">Ver mensagem do pedido</button></div><p class="mensagem" id="msg" role="status"></p></div></section>
+</div>
+<section class="frutas"><figure><img class="foto" src="fotos/morango.jpg" width="1000" height="800" loading="lazy" alt="Morangos maduros"><figcaption>Morango</figcaption></figure><figure><img class="foto" src="fotos/banana.jpg" width="1000" height="800" loading="lazy" alt="Cacho de bananas em fundo amarelo"><figcaption>Banana</figcaption></figure><figure><img class="foto" src="fotos/mirtilo.jpg" width="1000" height="800" loading="lazy" alt="Tigela cheia de mirtilos"><figcaption>Mirtilo</figcaption></figure></section>
+<section class="banda tam" id="tamanhos"><div class="largura"><h2>Três tamanhos</h2><ul id="copos"></ul></div></section>
+<section class="tigela"><img class="foto" src="fotos/acai.jpg" width="1200" height="1400" loading="lazy" alt="Pote de creme roxo com frutas caindo por cima"><div><h2>Leve o pote para casa</h2><p>1 litro de açaí batido por R$ 48,00, com granola à parte.</p><button class="botao" id="pote" type="button">Pedir o pote</button><p class="mensagem" id="msg2" role="status"></p></div></section>
+<section class="banda" id="onde"><div class="largura mapa"><div><h3>Onde fica</h3><p>Avenida Central, 320</p></div><div><h3>Horário</h3><p>Todos os dias, das 13h às 23h</p></div><div><h3>Entrega</h3><p>Taxa de R$ 5,00 no Centro. Pix, cartão ou dinheiro.</p></div></div></section>
+</main>
+<footer class="rodape"><div class="largura"><span>Açaí da Ilha</span><span>WhatsApp (51) 90000-0000</span></div></footer>
+<script>
+const copo={tam:"500 ml",extras:new Set(["Morango","Banana","Granola"])};
+{
+const $=i=>document.getElementById(i),reais=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const tams={"300 ml":16,"500 ml":21,"700 ml":27},extras=["Morango","Banana","Mirtilo","Granola","Leite condensado","Paçoca"];
+$("tam").innerHTML=Object.keys(tams).map(t=>`<label><input type="radio" name="tam" value="${t}"${t===copo.tam?" checked":""}><span>${t}</span></label>`).join("");
+$("extras").innerHTML=extras.map(t=>`<label><input type="checkbox" value="${t}"${copo.extras.has(t)?" checked":""}><span>${t}</span></label>`).join("");
+$("copos").innerHTML=Object.entries(tams).map(([t,v],i)=>`<li><svg viewBox="0 0 100 130" width="${[46,62,78][i]}%" style="max-width:${[130,175,220][i]}px" aria-hidden="true"><path d="M12 34h76l-10 92H22z" fill="#4A0F52"/><path d="M15.500 66h69l-1.700 16H17.200z" fill="#D61C4E"/><path d="M12 34c0-14 14-15 17-20 4-8 18-14 26-6 5 5 6 8 14 9 12 2 19 8 19 17z" fill="#6E1C78"/><circle cx="40" cy="20" r="8" fill="#D61C4E"/><circle cx="62" cy="22" r="7" fill="#fff3c0"/><rect x="8" y="31" width="84" height="7" rx="3.500" fill="#fff"/></svg><b>${t}</b><p>${reais(v)}</p></li>`).join("");
+const total=()=>tams[copo.tam]+Math.max(0,copo.extras.size-3)*3;
+const mostrar=()=>{$("total").textContent=reais(total());$("msg").textContent=""};
+$("tam").onchange=ev=>{copo.tam=ev.target.value;mostrar()};
+$("extras").onchange=ev=>{copo.extras[ev.target.checked?"add":"delete"](ev.target.value);mostrar()};
+const fim="\n\n(No site real, esta mensagem abre no WhatsApp da loja.)";
+$("pedir").onclick=()=>$("msg").textContent=`Olá! Quero um açaí de ${copo.tam}.\n${copo.extras.size?"Com: "+[...copo.extras].join(", ").toLowerCase():"Sem acompanhamentos"}\nTotal: ${reais(total())}`+fim;
+$("pote").onclick=()=>$("msg2").textContent=`Olá! Quero o pote de 1 litro.\nTotal: ${reais(48)}`+fim;
+mostrar();
+}
+</script>
+<script type="module">
+import { THREE, montar, deformar, ruido, sorteio, textura } from "./3d/palco.js";
+const mat = (cor, aspereza = .5, mais = {}) => new THREE.MeshPhysicalMaterial({ color: cor, roughness: aspereza, ...mais });
+const V2 = (l) => l.map(([x, y]) => new THREE.Vector2(x, y));
+
+function criar(grupo) {
+  const r = sorteio(23), tudo = new THREE.Group(), itens = [];
+  grupo.add(tudo);
+  const por = (m, pai = tudo) => { m.castShadow = m.receiveShadow = true; pai.add(m); return m; };
+  const raio = (y) => .74 + (y + 1.5) * .165;                       // parede do copo, de y=-1.5 a y=.3
+  const faixa = (y0, y1, cor, asp, bump) => {
+    const pts = []; for (let i = 0; i <= 20; i++) { const y = y0 + (y1 - y0) * i / 20; pts.push([raio(y) - .035, y]); }
+    const g = new THREE.LatheGeometry(V2(pts), 120);
+    if (bump) deformar(g, (v) => { const k = 1 + ruido(v.x * 14, v.z * 14, v.y * 16) * .012; v.x *= k; v.z *= k; });
+    por(new THREE.Mesh(g, mat(cor, asp, { side: THREE.DoubleSide })));
+  };
+  faixa(-1.46, -.62, "#4B1050", .4); faixa(-.62, -.52, "#FFF1D6", .3); faixa(-.52, -.3, "#C98A45", .85, true); faixa(-.3, .32, "#4B1050", .4);
+  por(new THREE.Mesh(new THREE.CircleGeometry(.72, 60).rotateX(Math.PI / 2).translate(0, -1.46, 0), mat("#4B1050")));
+  const plastico = mat("#ffffff", .06, { transparent: true, opacity: .16, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false });
+  tudo.add(new THREE.Mesh(new THREE.LatheGeometry(V2([[0, -1.52], [.7, -1.52], [.74, -1.5], [raio(.3), .3], [raio(.36), .36]]), 120), plastico));
+  const borda = por(new THREE.Mesh(new THREE.TorusGeometry(raio(.36) + .01, .035, 16, 120).rotateX(Math.PI / 2), mat("#fff", .15, { transparent: true, opacity: .75 }))); borda.position.y = .36;
+  // adesivo da marca
+  const adesivo = textura(1024, 512, (c) => {
+    c.fillStyle = "#FFE04A"; c.beginPath(); c.ellipse(512, 256, 500, 246, 0, 0, 7); c.fill();
+    c.fillStyle = "#4A0F52"; c.textAlign = "center"; c.font = "800 190px Unbounded, Arial Black, sans-serif"; c.fillText("açaí", 512, 262); c.font = "800 104px Unbounded, Arial Black, sans-serif"; c.fillText("da ilha", 512, 392);
+  });
+  const ade = new THREE.Mesh(new THREE.CylinderGeometry(raio(-.62) + .012, raio(-1.32) + .012, .7, 60, 1, true, -.72, 1.44), new THREE.MeshPhysicalMaterial({ map: adesivo, transparent: true, roughness: .5 }));
+  ade.position.y = -.97; tudo.add(ade);
+
+  // creme em espiral
+  const perfil = (h) => 1.0 * Math.pow(1 - h, .62) + .02;
+  const creme = new THREE.CylinderGeometry(1, 1, 1, 160, 90, true);
+  deformar(creme, (v) => {
+    const h = v.y + .5, a = Math.atan2(v.z, v.x), onda = Math.pow(Math.abs(Math.sin((h * 3.1 + a / 6.2832) * Math.PI)), .7);
+    const d = perfil(h) * (.86 + .16 * onda); v.set(Math.cos(a) * d + h * h * .06, .26 + h * 1.02, Math.sin(a) * d);
+  });
+  por(new THREE.Mesh(creme, mat("#5A1560", .34, { clearcoat: .45, clearcoatRoughness: .35, side: THREE.DoubleSide })));
+
+  // ponto na superfície do creme
+  const lugar = (a, h, fora = 0) => new THREE.Vector3(Math.cos(a) * (perfil(h) * .97 + fora), .28 + h * 1.02 + fora * .5, Math.sin(a) * (perfil(h) * .97 + fora));
+  const item = (nome, m, a, h, fora, gira = 0) => {
+    const g = new THREE.Group(), p = lugar(a, h, fora);
+    g.position.copy(p); g.lookAt(p.x * 3, p.y + 1.1 - h * .2, p.z * 3); m.rotateZ(gira); g.add(m); tudo.add(g);
+    m.traverse((o) => { o.castShadow = o.receiveShadow = true; });
+    itens.push({ nome, g, p, a, q: g.quaternion.clone(), v: 1, s: r() });
+  };
+  const corte = textura(256, 256, (c) => {
+    c.fillStyle = "#E4203A"; c.fillRect(0, 0, 256, 256); const g = c.createRadialGradient(128, 128, 10, 128, 128, 120);
+    g.addColorStop(0, "#FFE3DC"); g.addColorStop(.45, "#FF9C95"); g.addColorStop(1, "#E4203A"); c.fillStyle = g; c.beginPath(); c.arc(128, 128, 122, 0, 7); c.fill();
+  });
+  const forma = (h) => .3 * Math.pow(Math.sin(Math.PI * Math.pow(h, .72)), .6);
+  const casca = mat("#E0162F", .25, { clearcoat: .7 }), semente = mat("#FFD36B", .4);
+  const morango = () => {
+    const g = new THREE.Group(), pts = []; for (let i = 0; i <= 28; i++) pts.push([Math.max(.001, forma(i / 28)), i / 28 * .62 - .31]);
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(V2(pts), 32, -Math.PI / 2, Math.PI), casca));
+    const s = new THREE.Shape(V2([...pts, ...pts.slice().reverse().map(([x, y]) => [-x, y])])), sg = new THREE.ShapeGeometry(s), uv = sg.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / .66 + .5, uv.getY(i) / .7 + .5);
+    g.add(new THREE.Mesh(sg, mat("#fff", .3, { map: corte, side: THREE.DoubleSide })));
+    const sem = new THREE.InstancedMesh(new THREE.SphereGeometry(.013, 6, 5), semente, 40), o = new THREE.Object3D();
+    for (let i = 0; i < 40; i++) { const h = .15 + (i % 8) / 10, a = ((i / 8 | 0) + .5 + (i % 2) * .5) / 5.5 * Math.PI, d = forma(h) + .002; o.position.set(-Math.cos(a) * d, h * .62 - .31, Math.sin(a) * d); o.scale.set(1, 1.6, 1); o.updateMatrix(); sem.setMatrixAt(i, o.matrix); }
+    g.add(sem); return g;
+  };
+  [[.4, .3, 0], [2.2, .42, .5], [4.1, .28, -.4], [5.4, .5, .3], [1.3, .7, 2.6]].forEach(([a, h, z]) => item("Morango", morango(), a, h, .08, z + Math.PI));
+
+  const miolo = textura(256, 256, (c) => {
+    c.fillStyle = "#F7E3A0"; c.fillRect(0, 0, 256, 256); c.fillStyle = "#FFF4CB"; c.beginPath(); c.arc(128, 128, 108, 0, 7); c.fill();
+    c.fillStyle = "#F0D88B"; c.beginPath(); c.arc(128, 128, 44, 0, 7); c.fill(); c.fillStyle = "#6B4A22";
+    for (let i = 0; i < 9; i++) { c.save(); c.translate(128, 128); c.rotate(i * .698); c.beginPath(); c.ellipse(32, 0, 8, 3, 0, 0, 7); c.fill(); c.restore(); }
+  });
+  const lb = mat("#F5DC92", .5), fb = mat("#fff", .45, { map: miolo });
+  [[1.35, .22], [1.75, .32], [3.2, .24], [3.55, .36], [4.8, .22], [6, .24]].forEach(([a, h], i) => item("Banana", new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .09, 36).rotateX(Math.PI / 2), [lb, fb, fb]), a, h, .05, i));
+
+  const azul = mat("#2C3A78", .5, { sheen: 1, sheenColor: new THREE.Color("#9FB0F0") });
+  for (let i = 0; i < 13; i++) {
+    const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.SphereGeometry(.115, 20, 16), azul), new THREE.Mesh(new THREE.TorusGeometry(.04, .014, 8, 10).translate(0, 0, .108), mat("#171F48", .7)));
+    item("Mirtilo", g, i * 2.4 + .9, .12 + (i % 5) * .15, .07);
+  }
+  const aveia = [mat("#D39A52", .85), mat("#B97431", .85), mat("#EBC587", .85)];
+  for (let i = 0; i < 80; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(.055, 1), aveia[i % 3]); m.scale.set(1 + r() * .7, .8, .45 + r() * .4); item("Granola", m, r() * 6.28, .06 + r() * .75, .02, r() * 6); }
+  const pac = [mat("#D9AC68", .95), mat("#C49250", .95)];
+  for (let i = 0; i < 16; i++) { const l = .1 + r() * .1; item("Paçoca", new THREE.Mesh(deformar(new THREE.BoxGeometry(l, l, l, 3, 3, 3), (v) => v.addScalar(ruido(v.x * 40, v.y * 40, v.z * 40 + i) * .012)), pac[i % 2]), i * 2.1 + .3, .1 + r() * .7, .04, r() * 6); }
+
+  const fio = []; for (let i = 0; i <= 220; i++) { const t = i / 220, h = .97 - t * .86; fio.push(lugar(t * 9.5 + Math.sin(t * 60) * .42, h, .035)); }
+  const leite = por(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(fio), 700, .034, 10), mat("#FFF3D9", .15, { clearcoat: 1 })));
+  itens.push({ nome: "Leite condensado", leite, v: 1 });
+
+  let tam = 1; const giro = new THREE.Quaternion(), eixo = new THREE.Vector3(.4, 1, .2).normalize();
+  const inicial = new Set(["Morango", "Banana", "Mirtilo", "Granola", "Leite condensado"]);
+  return (e, t, dt) => {
+    const meu = e.passo > 2.5, quais = meu ? copo.extras : inicial, k = 1 - Math.exp(-(dt || 1) * 6);
+    tam += ((meu ? { "300 ml": .84, "500 ml": 1, "700 ml": 1.14 }[copo.tam] : 1) - tam) * k;
+    tudo.scale.set(.5 + tam * .5, tam, .5 + tam * .5); tudo.position.y = .1;
+    for (const i of itens) {
+      i.v += ((quais.has(i.nome) ? 1 : 0) - i.v) * k;
+      if (i.leite) { i.leite.visible = i.v > .02; i.leite.geometry.setDrawRange(0, Math.floor(i.v * 700) * 60); continue; }
+      i.g.visible = i.v > .02;
+      const voo = e.voa * (.45 + i.s * .8), d = 1 + voo * .75;
+      i.g.position.set(i.p.x * d, i.p.y + voo * 1.05 + (1 - i.v) * 1.4 + Math.sin(t * 1.3 + i.s * 9) * .06 * e.voa, i.p.z * d);
+      i.g.quaternion.copy(i.q).multiply(giro.setFromAxisAngle(eixo, voo * (2 + i.s * 3) + e.voa * t * .3));
+      i.g.scale.setScalar(Math.max(.001, i.v));
+    }
+  };
+}
+await document.fonts.load("800 40px Unbounded").catch(() => {});
+montar({
+  criar,
+  quadros: [
+    { fundo: "#D61C4E", x: 0, y: -.4, esc: .98, rx: .22, ry: 0, voa: 0, passo: 0, cel: { y: .3, esc: .82 } },
+    { fundo: "#7A2185", x: 1.7, y: -.5, esc: 1.05, rx: .3, ry: 1.2, voa: 1, passo: 1, cel: { x: 0, y: .55, esc: .62 } },
+    { fundo: "#D61C4E", x: -1.7, y: 0, esc: 1.5, rx: .1, ry: 3.4, rz: .1, voa: .0, passo: 2, cel: { x: 0, y: .75, esc: .86 } },
+    { fundo: "#4A0F52", x: 1.7, y: 0, esc: 1.25, rx: .32, ry: 6.28, voa: 0, passo: 3, cel: { x: 0, y: 1.42, esc: .47 } },
+  ],
+});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b80daadeba8140079448a4d7ef35f409"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

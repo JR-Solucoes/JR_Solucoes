@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xis da Praça, exemplo de lancheria</title>
+<meta name="description" content="Exemplo de site para lancheria: um xis em 3D que se desmonta na rolagem, cardápio e pedido pronto para o WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="3d/palco.css">
+<style>
+@font-face{font-family:"Bowlby";src:url(../fonts/bowlby.woff2) format("woff2");font-display:swap}
+:root{--titulo:400 1rem "Bowlby",Impact,sans-serif;--barra:#C4200F;--barra-texto:#fff;--acao:#C4200F;--acao-texto:#fff;--marcado:#2A0D06;--marcado-texto:#FFC629;--texto:#2A0D06}
+body{background:#FFC629}
+.topo .botao{background:#FFC629;color:#2A0D06}
+.historia{color:#2A0D06}
+.cardapio{background:#FFF6DF}
+.grade{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start;margin-top:36px}
+.pratos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pratos .foto{aspect-ratio:5/4;border-radius:18px}
+.item{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:2px solid #F1DDAE}
+.item div:first-child{flex:1}.item p{color:#6A4030;font-size:1rem}
+.item .valor{font-weight:800;white-space:nowrap}
+.cardapio h3{margin-top:36px;font:var(--titulo);font-size:1.5rem;color:#C4200F}
+.qtd{display:flex;align-items:center}
+.qtd button{width:44px;height:44px;border:0;border-radius:50%;background:#FFC629;font-size:1.4rem;font-weight:700;cursor:pointer}
+.qtd output{width:34px;text-align:center;font-weight:800}
+.pedido{position:sticky;top:88px;background:#C4200F;color:#fff;border-radius:22px;padding:26px}
+.pedido h2{font-size:1.6rem}
+.pedido li{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.pedido ul{margin-top:14px}
+.total{display:flex;justify-content:space-between;border-top:2px solid #ffffff55;margin:12px 0 18px;padding-top:14px;font-weight:800;font-size:1.35rem}
+.pedido .botao{width:100%;background:#FFC629;color:#2A0D06}
+.combo{background:#2A0D06;color:#fff;display:grid;grid-template-columns:1.2fr 1fr}
+.combo>div{padding:clamp(32px,6vw,88px);align-self:center}
+.combo .foto{min-height:320px}
+.combo p{margin:14px 0 22px;font-size:1.1rem}
+.combo .botao{background:#FFC629;color:#2A0D06}
+@media(max-width:900px){.grade{grid-template-columns:minmax(0,1fr)}.pedido{position:static}.combo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pratos{gap:8px}.item{flex-wrap:wrap;gap:4px 16px}.item div:first-child{flex:1 0 100%}.item .valor{margin-right:auto}}
+</style></head><body>
+<div class="faixa"><div class="largura"><span>Demonstração, dados fictícios</span><a href="../index.html#exemplos">JR Soluções Dev</a></div></div>
+<header class="topo"><div class="largura"><a class="nome" href="#inicio">Xis da Praça</a><a href="#cardapio">Cardápio</a><a href="#onde">Onde fica</a><a class="botao" href="#cardapio">Fazer pedido</a></div></header>
+<main>
+<div class="historia" id="inicio"><div class="fixo" aria-hidden="true"></div>
+  <section class="cap abre"><div class="largura"><h1>Xis de verdade</h1><div class="pe"><p>Prensado na chapa, do tamanho da sua fome.</p><a class="botao" href="#cardapio">Ver cardápio</a></div></div></section>
+  <section class="cap"><div class="largura"><h2>Olha o que vai dentro</h2><p>Oito camadas, montadas na hora do pedido. Não gosta de alguma? É só avisar que a gente tira.</p></div></section>
+  <section class="cap dir"><div class="largura"><h2>Direto da chapa</h2><p>Carne grelhada na hora, queijo derretendo por cima e ovo com a gema do seu jeito.</p></div></section>
+  <section class="cap"><div class="largura"><h2>Agora é morder</h2><p>Xis salada completo por R$ 26,00. Retire no balcão ou receba em casa.</p><p><a class="botao" href="#cardapio">Montar meu pedido</a></p></div></section>
+</div>
+<section class="banda cardapio" id="cardapio"><div class="largura"><h2>Cardápio</h2>
+  <div class="grade"><div><div class="pratos"><img class="foto" src="fotos/xis.jpg" width="1000" height="800" loading="lazy" alt="Lanche com queijo, tomate e alface"><img class="foto" src="fotos/fritas.jpg" width="1000" height="800" loading="lazy" alt="Cesta de batata frita com queijo ralado"><img class="foto" src="fotos/milkshake.jpg" width="1000" height="800" loading="lazy" alt="Milk-shake de chocolate"></div><div id="itens"></div></div>
+  <aside class="pedido" aria-label="Seu pedido"><h2>Seu pedido</h2><ul id="lista"></ul><div class="total"><span>Total</span><span id="total" aria-live="polite"></span></div><button class="botao" id="enviar" type="button">Ver mensagem do pedido</button><p class="mensagem" id="msg" role="status"></p></aside></div>
+</div></section>
+<section class="combo"><img class="foto" src="fotos/combo.jpg" width="1600" height="900" loading="lazy" alt="Lanche ao lado de um copo de batatas fritas"><div><h2>Xis, fritas e refri</h2><p>O combo da praça sai por R$ 45,00.</p><button class="botao" id="addcombo" type="button">Colocar no pedido</button></div></section>
+<section class="banda" id="onde"><div class="largura mapa"><div><h3>Onde fica</h3><p>Rua da Praça, 100, Centro</p></div><div><h3>Horário</h3><p>Terça a domingo, das 18h às 23h30</p></div><div><h3>Entrega</h3><p>Taxa de R$ 6,00 no Centro. Pix, cartão ou dinheiro.</p></div></div></section>
+</main>
+<footer class="rodape"><div class="largura"><span>Xis da Praça</span><span>WhatsApp (51) 90000-0000</span></div></footer>
+<script>
+{
+const cardapio={Xis:[["Xis salada","Hambúrguer, queijo, ovo, milho, ervilha, tomate e alface",26],["Xis coração","Coração de frango, queijo, ovo, milho e ervilha",31],["Xis bacon","Hambúrguer, bacon, queijo, ovo e tomate",30]],Porções:[["Batata frita","400 g, com queijo ralado",22],["Combo da praça","Xis salada, fritas pequena e refrigerante lata",45]],Bebidas:[["Milk-shake","Chocolate, morango ou creme, 400 ml",18],["Refrigerante lata","350 ml",7]]};
+const reais=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),$=i=>document.getElementById(i),qtd={"Xis salada":1},preco={};
+for(const [cat,its] of Object.entries(cardapio))$("itens").insertAdjacentHTML("beforeend",`<h3>${cat}</h3>`+its.map(([n,d,v])=>{qtd[n]??=0;preco[n]=v;return `<div class="item"><div><b>${n}</b><p>${d}</p></div><span class="valor">${reais(v)}</span><div class="qtd"><button type="button" data-n="${n}" data-d="-1" aria-label="Tirar ${n}">−</button><output>${qtd[n]}</output><button type="button" data-n="${n}" data-d="1" aria-label="Adicionar ${n}">+</button></div></div>`}).join(""));
+const lista=()=>Object.keys(qtd).filter(n=>qtd[n]),soma=()=>lista().reduce((s,n)=>s+qtd[n]*preco[n],0);
+const mostrar=()=>{const e=lista();$("lista").innerHTML=e.map(n=>`<li><span>${qtd[n]}x ${n}</span><span>${reais(qtd[n]*preco[n])}</span></li>`).join("")||"<li>Nenhum item ainda.</li>";$("total").textContent=reais(soma());$("enviar").disabled=!e.length;$("msg").textContent=""};
+const mudar=(n,d)=>{qtd[n]=Math.max(0,qtd[n]+d);document.querySelector(`[data-n="${n}"]`).parentNode.querySelector("output").textContent=qtd[n];mostrar()};
+$("itens").onclick=ev=>{const b=ev.target.closest("button");if(b)mudar(b.dataset.n,+b.dataset.d)};
+$("addcombo").onclick=()=>{mudar("Combo da praça",1);$("addcombo").textContent=`No pedido: ${qtd["Combo da praça"]}`};
+$("enviar").onclick=()=>{$("msg").textContent=`Olá! Quero pedir:\n${lista().map(n=>`${qtd[n]}x ${n}`).join("\n")}\nTotal: ${reais(soma())}\n\n(No site real, esta mensagem abre no WhatsApp da lancheria.)`};
+mostrar();
+}
+</script>
+<script type="module">
+import { THREE, montar, deformar, ruido, sorteio, textura } from "./3d/palco.js";
+const camadas = {};
+const mat = (cor, aspereza = .6, mais = {}) => new THREE.MeshPhysicalMaterial({ color: cor, roughness: aspereza, ...mais });
+const lathe = (pts, n = 96) => new THREE.LatheGeometry(new THREE.SplineCurve(pts.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(48), n);
+
+function criar(grupo) {
+  const r = sorteio(7), burger = new THREE.Group();
+  grupo.add(burger);
+  const camada = (nome, y, ...malhas) => {
+    const g = new THREE.Group();
+    g.add(...malhas);
+    malhas.forEach((m) => (m.castShadow = m.receiveShadow = true));
+    g.userData.y = y;
+    burger.add(g);
+    camadas[nome] = g;
+  };
+  // pão: dourado em cima, claro perto do corte
+  const pao = (geo, claro, escuro, y0, y1, mancha) => {
+    deformar(geo, (v) => { const k = 1 + ruido(v.x * 1.6, v.z * 1.6, v.y) * .018; v.x *= k; v.z *= k; });
+    const p = geo.attributes.position, cores = [], a = new THREE.Color(claro), b = new THREE.Color(escuro), c = new THREE.Color();
+    for (let i = 0; i < p.count; i++) {
+      const t = THREE.MathUtils.smoothstep(p.getY(i) + ruido(p.getX(i) * 3, p.getZ(i) * 3) * mancha, y0, y1);
+      c.lerpColors(a, b, t); cores.push(c.r, c.g, c.b);
+    }
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(cores, 3));
+    return new THREE.Mesh(geo, mat("#fff", .42, { vertexColors: true, clearcoat: .35, clearcoatRoughness: .4, side: THREE.DoubleSide }));
+  };
+  camada("Pão", 0, pao(lathe([[0, 0], [.9, 0], [1.24, .06], [1.33, .2], [1.28, .34], [1.1, .37], [0, .37]]), "#F3CF8E", "#C9741F", .4, .12, .01));
+
+  // alface: disco com babado
+  const alface = new THREE.RingGeometry(.02, 1.5, 200, 14);
+  deformar(alface, (v) => {
+    const d = Math.hypot(v.x, v.y), a = Math.atan2(v.y, v.x), q = Math.max(0, (d - .85) / .65), k = 1 + Math.sin(a * 5 + 1) * .04 * q;
+    v.set(v.x * k, (Math.sin(a * 17) * .1 + Math.sin(a * 29 + 2) * .06) * q - q * q * .1, v.y * k);
+  });
+  camada("Alface", .42, new THREE.Mesh(alface, mat("#6DB52B", .5, { side: THREE.DoubleSide, sheen: .4, sheenColor: new THREE.Color("#D6FF7A") })));
+
+  const fatia = textura(512, 512, (c) => {
+    c.fillStyle = "#D8301C"; c.fillRect(0, 0, 512, 512);
+    c.fillStyle = "#EE5A3C"; c.beginPath(); c.arc(256, 256, 222, 0, 7); c.fill();
+    for (let i = 0; i < 6; i++) {
+      c.save(); c.translate(256, 256); c.rotate(i * Math.PI / 3);
+      c.fillStyle = "#C9220F"; c.beginPath(); c.ellipse(132, 0, 66, 46, 0, 0, 7); c.fill();
+      c.fillStyle = "#F7C873"; for (let j = 0; j < 9; j++) { c.beginPath(); c.ellipse(98 + (j % 3) * 32, -24 + (j / 3 | 0) * 24, 9, 5, .5, 0, 7); c.fill(); }
+      c.restore();
+    }
+  });
+  const lado = mat("#CF2413", .25), face = mat("#fff", .22, { map: fatia, clearcoat: .6 });
+  camada("Tomate", .53, ...[0, 1, 2].map((i) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(.68, .68, .1, 48), [lado, face, face]), a = i * 2.1 + .5;
+    m.position.set(Math.cos(a) * .6, i * .012, Math.sin(a) * .6); m.rotation.set(.03 * i, a, 0);
+    return m;
+  }));
+
+  const carne = lathe([[0, 0], [1.1, 0], [1.31, .06], [1.35, .17], [1.29, .28], [1.08, .32], [0, .32]], 180);
+  deformar(carne, (v) => {
+    const n = ruido(v.x * 9, v.z * 9, v.y * 8) * .03 + ruido(v.x * 23, v.z * 21, v.y * 19) * .018, d = Math.hypot(v.x, v.z) || 1;
+    v.x += v.x / d * n * 1.3; v.z += v.z / d * n * 1.3; v.y += n;
+  });
+  camada("Hambúrguer", .6, new THREE.Mesh(carne, mat("#5B2A15", .55, { clearcoat: .3, clearcoatRoughness: .5, side: THREE.DoubleSide })));
+
+  const queijo = deformar(new THREE.BoxGeometry(2.35, .055, 2.35, 48, 1, 48), (v) => {
+    const d = Math.hypot(v.x, v.z);
+    if (d > 1.2) { const q = d - 1.2; v.y -= q * 1.05 + q * q * .6; const k = (1.2 + q * .45) / d; v.x *= k; v.z *= k; }
+  });
+  const mq = new THREE.Mesh(queijo, mat("#FFA60D", .35, { clearcoat: .4 })); mq.rotation.y = .5;
+  camada("Queijo", .97, mq);
+
+  const clara = lathe([[0, .09], [.5, .09], [.9, .06], [1.1, .035], [1.16, 0], [1.1, -.02], [0, -.02]], 120);
+  deformar(clara, (v) => { const a = Math.atan2(v.z, v.x), k = 1 + (Math.sin(a * 3 + 1) * .09 + Math.sin(a * 7) * .04); v.x *= k; v.z *= k; v.y += ruido(v.x * 4, v.z * 4) * .015; });
+  const gema = new THREE.Mesh(new THREE.SphereGeometry(.4, 40, 20, 0, 7, 0, Math.PI / 2), mat("#FF9A00", .12, { clearcoat: 1 }));
+  gema.scale.y = .55; gema.position.set(.12, .07, .2);
+  camada("Ovo", 1.04, new THREE.Mesh(clara, mat("#FFFDF4", .3, { clearcoat: .5, side: THREE.DoubleSide })), gema);
+
+  const graos = (cor, n, raio, escala) => {
+    const m = new THREE.InstancedMesh(new THREE.SphereGeometry(raio, 14, 10), mat(cor, .3, { clearcoat: .5 }), n), o = new THREE.Object3D();
+    for (let i = 0; i < n; i++) {
+      const a = r() * 6.28, d = .35 + Math.sqrt(r()) * .85;
+      o.position.set(Math.cos(a) * d, .06 + r() * .07, Math.sin(a) * d); o.rotation.set(r() * 3, r() * 3, r() * 3); o.scale.set(1, escala, .85); o.updateMatrix(); m.setMatrixAt(i, o.matrix);
+    }
+    return m;
+  };
+  camada("Milho e ervilha", 1.12, graos("#FFD21F", 75, .085, 1.15), graos("#5E9E2E", 60, .08, 1));
+
+  const cupula = [[1.12, .02], [1.3, .06], [1.37, .22], [1.27, .5], [.98, .74], [.5, .88], [0, .92]];
+  const topo = pao(lathe([[0, 0], [.7, 0], ...cupula]), "#EDB868", "#C56A17", .0, .5, .06);
+  const perfil = new THREE.SplineCurve(cupula.map(([x, y]) => new THREE.Vector2(x, y)));
+  const gerg = new THREE.InstancedMesh(new THREE.SphereGeometry(.036, 10, 8), mat("#FFF0CC", .5), 150), o = new THREE.Object3D();
+  for (let i = 0; i < 150; i++) {
+    const p = perfil.getPoint(.46 + Math.sqrt(r()) * .5), a = r() * 6.28;
+    o.position.set(p.x * Math.cos(a), p.y + .005, p.x * Math.sin(a)); o.lookAt(0, -.6, 0); o.rotateZ(r() * 6); o.scale.set(.75, 1.5, .5); o.updateMatrix(); gerg.setMatrixAt(i, o.matrix);
+  }
+  camada("Pão com gergelim", 1.2, topo, gerg);
+
+  const lista = Object.values(camadas), meio = (lista.length - 1) / 2;
+  return (e, t) => lista.forEach((g, i) => {
+    g.position.y = g.userData.y - 1.05 + e.abre * (i - meio) * .4;
+    g.rotation.y = e.abre * Math.sin(t * .6 + i) * .18;
+    g.rotation.z = e.abre * Math.sin(i * 2.4) * .05;
+  });
+}
+montar({
+  criar,
+  etiquetas: () => Object.entries(camadas).map(([texto, obj]) => ({ texto, obj, lado: 1.5, sobe: texto === "Pão com gergelim" ? .4 : .1 })),
+  quadros: [
+    { fundo: "#FFC629", x: 0, y: -.05, esc: 1.12, rx: .2, ry: 0, abre: 0, rot: 0, cel: { y: .3, esc: .8 } },
+    { fundo: "#FFC629", x: 1.1, y: 0, esc: .84, rx: .3, ry: 1.4, abre: 1, rot: 1, cel: { x: -.55, y: .75, esc: .44 } },
+    { fundo: "#F2643D", x: -1.9, y: -.1, esc: 1.35, rx: .55, ry: 3.4, abre: .32, rot: 0, cel: { x: 0, y: .75, esc: .68 } },
+    { fundo: "#FFC629", x: 1.9, y: 0, esc: 1.25, rx: .14, ry: 6.2, rz: -.08, abre: 0, rot: 0, cel: { x: 0, y: .7, esc: .76 } },
+  ],
+});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b80daadeba8140079448a4d7ef35f409"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

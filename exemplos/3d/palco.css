@@ -1,0 +1,68 @@
+/* Estrutura comum aos exemplos com produto em 3D. As cores e a letra de título vêm de cada página. */
+.topo{position:sticky;top:0;z-index:5;background:var(--barra);color:var(--barra-texto)}
+.topo .largura{display:flex;align-items:center;gap:8px 22px;min-height:64px}
+.topo .nome{font:var(--titulo);font-size:1.25rem;margin-right:auto;color:inherit;text-decoration:none;white-space:nowrap}
+.topo a:not(.nome,.botao){color:inherit;text-decoration:none;padding:12px 0;font-weight:600}
+.topo a:not(.botao):hover{text-decoration:underline;text-underline-offset:4px}
+.topo .botao{padding-inline:18px;min-height:44px;white-space:nowrap}
+main{padding:0}
+html{scroll-padding-top:72px}
+h1,h2{font:var(--titulo);letter-spacing:var(--aperto,-.02em);line-height:1.02}
+h1{font-size:clamp(2.6rem,9.2vw,8.6rem)}
+h2{font-size:clamp(2rem,4.6vw,3.6rem)}
+h3{font:700 1.2rem/1.25 var(--fonte);letter-spacing:0}
+.botao{background:var(--acao);color:var(--acao-texto)}
+.botao:hover{background:var(--acao);filter:brightness(.9)}
+.botao:disabled{opacity:.5;cursor:default;filter:none}
+:focus-visible{outline-color:currentColor}
+
+.historia{position:relative}
+.fixo{--alto:calc(100vh - 64px);position:sticky;top:64px;height:var(--alto);margin-bottom:calc(var(--alto)*-1);overflow:hidden;pointer-events:none;z-index:1}
+@supports(height:1svh){.fixo{--alto:calc(100svh - 64px)}}
+.fixo canvas{display:block;width:100%;height:100%}
+.sem3d .fixo{display:none}
+.cap{min-height:125vh;min-height:125svh;display:grid;align-items:center}
+.cap>.largura>*{max-width:min(460px,44%)}
+.cap>.largura{position:relative;z-index:2}
+.cap p{margin-top:16px;font-size:1.15rem}
+.cap.dir>.largura>*{margin-left:auto}
+.cap.abre{min-height:calc(100vh - 110px);min-height:calc(100svh - 110px);align-items:stretch}
+.cap.abre>.largura{z-index:auto;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(20px,4vh,48px)}
+.cap.abre>.largura>*{max-width:none}
+.cap.abre h1{text-align:center}
+.cap.abre .pe{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.cap.abre .pe p{max-width:24ch;margin:0;font-weight:600}
+.marca3d{position:absolute;left:0;top:0;padding-left:44px;font-weight:700;white-space:nowrap}
+.marca3d::before{content:"";position:absolute;left:0;top:50%;width:36px;height:2px;background:currentColor}
+
+.banda{padding-block:clamp(56px,8vw,112px)}
+.pilulas{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;border:0;padding:0}
+.pilulas label{position:relative;cursor:pointer}
+.pilulas input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.pilulas span{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid currentColor;font-weight:600}
+.pilulas input:checked+span{background:var(--marcado);color:var(--marcado-texto);border-color:var(--marcado)}
+.pilulas input:focus-visible+span{outline:3px solid currentColor;outline-offset:3px}
+fieldset{border:0;padding:0;margin:20px 0 0}
+legend{padding:0;font-weight:700}
+.mensagem{margin-top:16px;padding:16px;border-radius:14px;background:#E4F6DC;color:#17341C;white-space:pre-line}
+.mensagem:empty{display:none}
+.mapa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.mapa p{margin-top:6px}
+.rodape{background:var(--barra);color:var(--barra-texto);padding:28px 0}
+.rodape .largura{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.rodape a{color:inherit}
+.foto{width:100%;height:100%;object-fit:cover}
+
+@media(max-aspect-ratio:17/20),(max-width:640px){
+  .topo a:not(.nome,.botao){display:none}
+  .cap{align-items:end;min-height:120vh;min-height:120svh}
+  .cap>.largura{padding-bottom:22vh;padding-bottom:22svh}
+  .cap>.largura>*{max-width:none}
+  .cap.abre>.largura{padding-bottom:28px}
+  .cap.abre .pe{flex-direction:column;align-items:stretch}
+  .cap.abre .pe p{max-width:none}
+  .cap.monta>.largura{padding-top:44vh;padding-top:44svh;padding-bottom:32px}
+  .cap p{font-size:1.0625rem;margin-top:10px}
+  .marca3d{padding-left:30px;font-size:.95rem}.marca3d::before{width:24px}
+}
+@media(max-width:700px){.mapa{grid-template-columns:1fr}}

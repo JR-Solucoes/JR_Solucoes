@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salão Dona Íris, exemplo de salão de beleza</title>
+<meta name="description" content="Exemplo de site para salão de beleza feminino: cabelo em 3D que muda de cor e textura, serviços com preços e pedido de horário.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="3d/palco.css">
+<style>
+@font-face{font-family:"Bodoni";src:url(../fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--titulo:500 1rem "Bodoni","Didot","Bodoni MT",serif;--aperto:-.035em;--barra:#4A0D22;--barra-texto:#FFE9E6;--acao:#4A0D22;--acao-texto:#fff;--marcado:#4A0D22;--marcado-texto:#fff;--texto:#34101B}
+body{background:#fff}
+.topo .botao{background:#F6B8B4;color:#34101B}
+.topo .nome{font-size:1.5rem}
+.historia{color:#34101B}
+.cap.abre>.largura>h1{text-align:left;max-width:6.2em;margin-block:auto;position:relative;z-index:2;font-size:clamp(3rem,9.6vw,9rem);line-height:.95}
+.cap.abre .pe{justify-content:flex-start;gap:32px}
+@media(max-aspect-ratio:17/20),(max-width:640px){.cap.abre>.largura>h1{margin-bottom:18px}}
+.cor i{width:22px;height:22px;border-radius:50%;margin-left:-6px;border:1px solid #fff8}
+.servicos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.servicos>.foto{border-radius:220px 220px 0 0;max-height:760px}
+.servicos dl{margin-top:24px}
+.servicos dl div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #EBC5C4;font-size:1.15rem}
+.servicos dd{margin:0;font-weight:700;white-space:nowrap}
+.trio{display:grid;grid-template-columns:4fr 5fr 4fr}
+.trio figure{margin:0;position:relative}
+.trio .foto{aspect-ratio:1;display:block}
+.trio figcaption{background:#4A0D22;color:#fff;padding:14px 20px;font-weight:600}
+.horario{background:#F6B8B4}
+.horario .largura{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px)}
+.horario p{margin-top:14px}
+form{background:#fff;border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form label.campo{font-weight:700}
+form :is(select,input:not([type=radio])){display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid #B98A90;border-radius:12px;background:#fff;font-size:1rem;font-weight:400}
+form fieldset,form .botao,form .mensagem{grid-column:1/-1;margin:0}
+.visite{background:#4A0D22;color:#fff}
+@media(max-width:800px){.servicos,.horario .largura{grid-template-columns:minmax(0,1fr)}.servicos>.foto{max-height:420px}}
+@media(max-width:560px){.trio{grid-template-columns:1fr}.trio .foto{aspect-ratio:4/3}form{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="faixa"><div class="largura"><span>Demonstração, dados fictícios</span><a href="../index.html#exemplos">JR Soluções Dev</a></div></div>
+<header class="topo"><div class="largura"><a class="nome" href="#inicio">Dona Íris</a><a href="#servicos">Serviços</a><a href="#onde">Onde fica</a><a class="botao" href="#horario">Marcar horário</a></div></header>
+<main>
+<div class="historia" id="inicio"><div class="fixo" aria-hidden="true"></div>
+  <section class="cap abre"><div class="largura"><h1>Seu cabelo, sua vez</h1><div class="pe"><p>Corte, cor, unhas e maquiagem com hora marcada.</p><a class="botao" href="#horario">Marcar horário</a></div></div></section>
+  <section class="cap"><div class="largura"><h2>Ondas com movimento</h2><p>Corte em camadas e finalização que acompanha o seu dia, do trabalho à festa.</p></div></section>
+  <section class="cap dir"><div class="largura"><h2>Cachos com definição</h2><p>Hidratação, corte e fitagem para cada curvatura, respeitando o seu volume.</p></div></section>
+  <section class="cap monta"><div class="largura"><h2>Experimente uma cor</h2><p>Escolha o tom e a textura e veja o cabelo mudar.</p>
+    <fieldset><legend>Cor</legend><div class="pilulas" id="cores"></div></fieldset>
+    <fieldset><legend>Textura</legend><div class="pilulas" id="texturas"></div></fieldset>
+    <p><a class="botao" id="quero" href="#horario">Quero esse visual</a></p></div></section>
+</div>
+<section class="banda" id="servicos"><div class="largura servicos"><img class="foto" src="fotos/cabelo.jpg" width="1000" height="1200" loading="lazy" alt="Mulher de costas com cabelo longo e ondulado"><div><h2>Serviços e preços</h2><dl id="tabela"></dl></div></div></section>
+<section class="trio"><figure><img class="foto" src="fotos/unhas.jpg" width="1000" height="800" loading="lazy" alt="Mão com unhas decoradas em preto e âmbar"><figcaption>Unhas</figcaption></figure><figure><img class="foto" src="fotos/escova.jpg" width="1200" height="900" loading="lazy" alt="Cabeleireira fazendo escova em uma cliente"><figcaption>Corte e escova</figcaption></figure><figure><img class="foto" src="fotos/maquiagem.jpg" width="1000" height="800" loading="lazy" alt="Maquiadora aplicando batom em uma mulher"><figcaption>Maquiagem</figcaption></figure></section>
+<section class="banda horario" id="horario"><div class="largura"><div><h2>Marque seu horário</h2><p>Escolha o serviço, o dia e o período. O salão confirma a hora exata pelo WhatsApp.</p><p id="visual"></p></div>
+  <form id="agenda"><label class="campo">Seu nome<input id="nome" name="nome" autocomplete="name" required></label><label class="campo">Serviço<select id="servico" name="servico"></select></label><label class="campo">Dia<input id="dia" name="dia" type="date" required></label><label class="campo">Profissional<select id="prof" name="prof"><option>Sem preferência</option><option>Íris</option><option>Marta</option><option>Bianca</option></select></label>
+  <fieldset><legend>Período</legend><div class="pilulas"><label><input type="radio" name="periodo" value="manhã" checked><span>Manhã</span></label><label><input type="radio" name="periodo" value="tarde"><span>Tarde</span></label><label><input type="radio" name="periodo" value="início da noite"><span>Início da noite</span></label></div></fieldset>
+  <button class="botao">Ver mensagem do pedido</button><p class="mensagem" id="msg" role="status"></p></form></div></section>
+<section class="banda visite" id="onde"><div class="largura mapa"><div><h3>Onde fica</h3><p>Rua das Flores, 250, Centro</p></div><div><h3>Horário</h3><p>Terça a sexta, das 9h às 20h. Sábado, das 8h às 18h.</p></div><div><h3>Pagamento</h3><p>Pix, dinheiro e cartão</p></div></div></section>
+</main>
+<footer class="rodape"><div class="largura"><span>Salão Dona Íris</span><span>WhatsApp (51) 90000-0000</span></div></footer>
+<script>
+const cores={"Castanho":["#2A120A","#6B3218"],"Ruivo":["#5A1406","#D2521A"],"Loiro mel":["#6B3D17","#E9B465"],"Preto":["#0B0708","#2B1D20"],"Rosa":["#7A1740","#F27BA8"]};
+const texturas={"Liso":[0,0],"Ondas":[1,0],"Cachos":[1,1]};
+const visual={cor:"Loiro mel",textura:"Ondas"};
+{
+const $=i=>document.getElementById(i);
+const servicos=[["Corte feminino","R$ 80"],["Escova","R$ 55"],["Coloração","a partir de R$ 160"],["Mechas","a partir de R$ 320"],["Hidratação","R$ 90"],["Manicure e pedicure","R$ 65"],["Maquiagem","R$ 140"]];
+$("tabela").innerHTML=servicos.map(([n,v])=>`<div><dt>${n}</dt><dd>${v}</dd></div>`).join("");
+$("servico").innerHTML=servicos.map(([n])=>`<option>${n}</option>`).join("");
+$("cores").innerHTML=Object.entries(cores).map(([n,c])=>`<label class="cor"><input type="radio" name="cor" value="${n}"${n===visual.cor?" checked":""}><span><i style="background:linear-gradient(${c})"></i>${n}</span></label>`).join("");
+$("texturas").innerHTML=Object.keys(texturas).map(n=>`<label><input type="radio" name="textura" value="${n}"${n===visual.textura?" checked":""}><span>${n}</span></label>`).join("");
+for(const i of ["cores","texturas"])$(i).onchange=ev=>visual[ev.target.name]=ev.target.value;
+let escolhido="";
+$("quero").onclick=()=>{escolhido=`${visual.cor}, ${visual.textura.toLowerCase()}`;$("visual").textContent=`Visual escolhido: ${escolhido}.`;$("servico").value="Coloração"};
+const h=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+$("dia").min=iso(h);
+$("agenda").onsubmit=ev=>{ev.preventDefault();const d=new FormData(ev.target),q=new Date(d.get("dia")+"T12:00");
+if([0,1].includes(q.getDay())){$("msg").textContent="O salão não abre aos domingos e segundas. Escolha outro dia.";return}
+const sab=q.getDay()===6&&d.get("periodo")==="início da noite";if(sab){$("msg").textContent="Aos sábados o salão fecha às 18h. Escolha manhã ou tarde.";return}
+$("msg").textContent=`Olá! Sou ${d.get("nome").trim()} e quero marcar um horário.\nServiço: ${d.get("servico")}\nDia: ${q.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"})}, ${d.get("periodo")}\nProfissional: ${d.get("prof")}${escolhido?`\nVisual: ${escolhido}`:""}\n\n(No site real, esta mensagem abre no WhatsApp do salão.)`};
+}
+</script>
+<script type="module">
+import { THREE, montar, deformar, sorteio } from "./3d/palco.js";
+const u = { uOnda: { value: 0 }, uCacho: { value: 0 }, uTempo: { value: 0 }, uRaiz: { value: new THREE.Color() }, uPonta: { value: new THREE.Color() } };
+
+// Cada mecha é um tubo; a forma (liso, ondas, cachos) é calculada na placa de vídeo.
+function mechas(n) {
+  const seg = 72, lados = 7, r = sorteio(11), pos = [], ab = [], sem = [], idx = [];
+  for (let m = 0; m < n; m++) {
+    const a = r() * 6.283, d = Math.sqrt(r()), s = [Math.cos(a) * d, Math.sin(a) * d, r(), .82 + r() * .18], base = pos.length / 3;
+    for (let i = 0; i <= seg; i++) for (let j = 0; j <= lados; j++) {
+      pos.push(0, 0, 0); ab.push(j / lados, i / seg); sem.push(...s);
+      if (i < seg && j < lados) { const k = base + i * (lados + 1) + j; idx.push(k, k + lados + 1, k + 1, k + 1, k + lados + 1, k + lados + 2); }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(pos.slice(), 3));
+  g.setAttribute("aAB", new THREE.Float32BufferAttribute(ab, 2));
+  g.setAttribute("aSem", new THREE.Float32BufferAttribute(sem, 4));
+  g.setIndex(idx);
+  return g;
+}
+const glsl = `
+uniform float uOnda,uCacho,uTempo; attribute vec2 aAB; attribute vec4 aSem; varying vec2 vAB; varying float vS; varying vec3 vTan;
+vec3 eixo(float t){
+  float y=4.2-t*6.6*mix(1.,aSem.w,smoothstep(.3,1.,t)); float b=1.55-y;            // b: distância abaixo do laço
+  float abre=b<0.?mix(.27,.8,smoothstep(0.,2.6,-b)):mix(.27,1.,smoothstep(0.,1.5,b));
+  float fim=1.-.45*smoothstep(2.6,4.,b); abre*=fim*(1.+uCacho*.28);
+  vec3 p=vec3(aSem.x*.92*abre,y,aSem.y*.6*abre);
+  float k=smoothstep(.1,1.3,b); float grupo=floor(aSem.z*9.)*.7;
+  float f1=b*3.6+aSem.x*1.3+grupo*.18; p.x+=sin(f1)*.2*uOnda*(1.-uCacho)*k; p.z+=cos(f1)*.1*uOnda*(1.-uCacho)*k;
+  float f2=b*8.5+aSem.z*40.; p.x+=sin(f2)*.15*uCacho*k; p.z+=cos(f2)*.15*uCacho*k; p.y+=uCacho*b*.12*step(0.,b);
+  p.x+=sin(uTempo*.9+b*.9+aSem.z)*.05*max(b,0.); return p; }`;
+const vert = `vec3 c0=eixo(aAB.y), T=normalize(eixo(aAB.y+.006)-eixo(aAB.y-.006)), B0=normalize(cross(T,vec3(.0,.0,1.))), N0=cross(B0,T);
+float an=aAB.x*6.2832; vec3 rad=B0*cos(an)+N0*sin(an);
+float raio=(.05+.035*aSem.z)*(1.-pow(aAB.y,5.)*.93); vAB=aAB; vS=aSem.z; vTan=normalMatrix*T;`;
+function criar(grupo) {
+  const mat = new THREE.MeshPhysicalMaterial({ roughness: .5, side: THREE.DoubleSide, envMapIntensity: .9 });
+  const injeta = (s) => {
+    Object.assign(s.uniforms, u);
+    s.vertexShader = glsl + "\n" + s.vertexShader.replace("#include <beginnormal_vertex>", vert + "vec3 objectNormal=rad;").replace("#include <begin_vertex>", "vec3 transformed=c0+rad*raio;");
+  };
+  mat.onBeforeCompile = (s) => {
+    injeta(s);
+    s.fragmentShader = `uniform vec3 uRaiz,uPonta; varying vec2 vAB; varying float vS; varying vec3 vTan;
+      float h1(float x){return fract(sin(x*91.7)*4375.5);} float fio(float x){float i=floor(x),f=fract(x);return mix(h1(i),h1(i+1.),f*f*(3.-2.*f));}
+      ` + s.fragmentShader
+      .replace("#include <color_fragment>", `float fi=fio(vAB.x*34.+vS*311.); float mt=smoothstep(.38,.95,vAB.y+(vS-.5)*.45);
+        diffuseColor.rgb=mix(uRaiz,uPonta,mt)*(.55+.75*fi)*(.75+.5*h1(vS*57.));`)
+      .replace("#include <opaque_fragment>", `vec3 Tn=normalize(vTan+normal*(fi-.5)*.35), H1=normalize(normalize(vec3(-.45,.7,.6))+geometryViewDir);
+        float th=dot(Tn,H1), br=pow(sqrt(max(0.,1.-th*th)),70.); outgoingLight+=(mix(uRaiz,uPonta,.75)*.9+.08)*br*(.35+fi)*.8;
+        #include <opaque_fragment>`);
+  };
+  const cabelo = new THREE.Mesh(mechas(300), mat);
+  cabelo.frustumCulled = false; cabelo.castShadow = cabelo.receiveShadow = true;
+  cabelo.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  cabelo.customDepthMaterial.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, u);
+    s.vertexShader = glsl + "\n" + s.vertexShader.replace("#include <begin_vertex>", vert.replace("vTan=normalMatrix*T;", "vTan=T;") + "vec3 transformed=c0+rad*raio;");
+  };
+  const laco = deformar(new THREE.TorusGeometry(.36, .19, 40, 240), (v) => {
+    const a = Math.atan2(v.y, v.x), d = Math.hypot(v.x, v.y), q = Math.max(0, (d - .3) / .25), k = 1 + (Math.sin(a * 21) * .045 + Math.sin(a * 34 + 1) * .03) * q;
+    v.x *= k; v.y *= k; v.z += Math.sin(a * 13 + 2) * .06 * q;
+  });
+  const cetim = new THREE.MeshPhysicalMaterial({ color: "#C2183F", roughness: .32, sheen: 1, sheenColor: new THREE.Color("#ff9db0"), sheenRoughness: .4 });
+  const faixa = new THREE.Mesh(laco, cetim);
+  faixa.rotation.x = Math.PI / 2; faixa.position.y = 1.55; faixa.scale.set(1, .85, 1); faixa.castShadow = true;
+  grupo.add(cabelo, faixa);
+
+  const paleta = Object.fromEntries(Object.entries(cores).map(([n, c]) => [n, c.map((x) => new THREE.Color(x))]));
+  const passos = [["Castanho", "Liso"], ["Ruivo", "Ondas"], ["Preto", "Cachos"], null];
+  let pronto = false;
+  return (e, t, dt) => {
+    const p = passos[Math.round(e.passo)], [cor, tex] = p || [visual.cor, visual.textura], k = pronto ? 1 - Math.exp(-(dt || .016) * 4) : 1;
+    pronto = true;
+    u.uRaiz.value.lerp(paleta[cor][0], k); u.uPonta.value.lerp(paleta[cor][1], k);
+    u.uOnda.value += (texturas[tex][0] - u.uOnda.value) * k; u.uCacho.value += (texturas[tex][1] - u.uCacho.value) * k;
+    u.uTempo.value = t;
+  };
+}
+montar({
+  criar,
+  quadros: [
+    { fundo: "#F6B8B4", x: 1.9, y: .15, esc: 1.2, rx: 0, ry: 0, passo: 0, cel: { x: 0, y: 1.25, esc: .56 } },
+    { fundo: "#F9D9B8", x: 1.75, y: .15, esc: 1.12, rx: 0, ry: 1.2, rz: .06, passo: 1, cel: { x: 0, y: 1.05, esc: .66 } },
+    { fundo: "#E98F92", x: -1.75, y: .15, esc: 1.12, rx: 0, ry: 2.6, rz: -.06, passo: 2, cel: { x: 0, y: 1.05, esc: .66 } },
+    { fundo: "#F6B8B4", x: 1.75, y: .15, esc: 1.12, rx: 0, ry: 3.6, rz: .04, passo: 3, cel: { x: 0, y: 1.5, esc: .47 } },
+  ],
+});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b80daadeba8140079448a4d7ef35f409"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
